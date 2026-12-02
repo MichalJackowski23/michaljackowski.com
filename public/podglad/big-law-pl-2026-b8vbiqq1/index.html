@@ -101,6 +101,10 @@ th{white-space:normal;line-height:1.25;hyphens:manual;word-break:normal}td{overf
 @media(max-width:900px){table{font-size:13px}th,td{padding:6px 5px}}
 .kom{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--brand);border-radius:0 12px 12px 0;padding:14px 18px;margin:6px 0 18px;font-size:17px;max-width:none}.kom:empty{display:none}
 .panel p,.how,.warn{max-width:none}
+.tkpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:14px;margin:8px 0 6px}
+.tkpi div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.tkpi b{display:block;font-size:clamp(28px,3vw,38px);font-weight:800;color:var(--brand);line-height:1.1}
+.tkpi span{font-size:14px;color:var(--sub)}
 .grid>.lep{position:sticky;top:68px}
 @media(max-width:860px){.grid>.lep{position:static}}
 .poza{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:start}
@@ -142,8 +146,8 @@ th{white-space:normal;line-height:1.25;hyphens:manual;word-break:normal}td{overf
   <div class="toc">
     <section><div class="lab">Wstęp</div><a href="#r00"><small>00</small><b>Absolwenci prawa i rynek</b><em>Gdzie trafiają absolwenci i jaką część rynku obejmuje badanie</em></a><a href="#r01"><small>01</small><b>Najważniejsze wnioski</b><em>Osiem liczb do zapamiętania</em></a></section>
     <section><div class="lab">Ranking</div><a href="#r02"><small>02</small><b>Ranking krajowy</b><em>Na 1000 absolwentów i w liczbach bezwzględnych</em></a><a href="#r03"><small>03</small><b>Elita rynku</b><em>Największe kancelarie i praktyki wyróżnione</em></a><a href="#r04"><small>04</small><b>Regiony i Warszawa</b><em>Lokalny wydział wygrywa u siebie</em></a></section>
-    <section><div class="lab">Rynek i kariera</div><a href="#r05"><small>05</small><b>Kancelarie polskie i międzynarodowe</b><em>Dwa różne rynki pracy</em></a><a href="#r06"><small>06</small><b>Praktyki</b><em>Kto prowadzi fuzje, a kto spory</em></a><a href="#r07"><small>07</small><b>Ścieżka kariery</b><em>Co odróżnia partnerów</em></a><a href="#r08"><small>08</small><b>Stopnie naukowe i uczelnie świata</b><em>Doktoraty, pierwsza setka rankingu szanghajskiego i drugi kierunek</em></a><a href="#r09"><small>09</small><b>Roczniki</b><em>Czy coś się zmienia</em></a></section>
-    <section><div class="lab">Kontekst i wnioski</div><a href="#r10"><small>10</small><b>Egzaminy na aplikacje</b><em>Zdawalność a duże kancelarie</em></a><a href="#r11"><small>11</small><b>Zarobki absolwentów</b><em>Ekonomiczne Losy Absolwentów</em></a><a href="#r12"><small>12</small><b>Koncentracja i porównanie z USA</b><em>Jak bardzo rynek opiera się na kilku uczelniach</em></a><a href="#r13"><small>13</small><b>Przewodnik dla kandydatów i studentów</b><em>Karty dwunastu uczelni</em></a><a href="#r14"><small>14</small><b>Metodologia</b><em>Źródła, audyt, ograniczenia, słowniczek</em></a></section>
+    <section><div class="lab">Rynek i kariera</div><a href="#r05"><small>05</small><b>Kancelarie polskie i międzynarodowe</b><em>Dwa różne rynki pracy</em></a><a href="#r06"><small>06</small><b>Praktyki</b><em>Kto prowadzi fuzje, a kto spory</em></a><a href="#r07"><small>07</small><b>Ścieżka kariery</b><em>Co odróżnia partnerów</em></a><a href="#r08"><small>08</small><b>Stopnie naukowe i uczelnie świata</b><em>Doktoraty, pierwsza setka rankingu szanghajskiego i drugi kierunek</em></a><a href="#rtech"><small>09</small><b>Prawnicy a technologia</b><em>Praktyki technologiczne, wykształcenie techniczne i AI</em></a><a href="#r09"><small>10</small><b>Roczniki</b><em>Czy coś się zmienia</em></a></section>
+    <section><div class="lab">Kontekst i wnioski</div><a href="#r10"><small>11</small><b>Egzaminy na aplikacje</b><em>Zdawalność a duże kancelarie</em></a><a href="#r11"><small>12</small><b>Zarobki absolwentów</b><em>Ekonomiczne Losy Absolwentów</em></a><a href="#r12"><small>13</small><b>Koncentracja i porównanie z USA</b><em>Jak bardzo rynek opiera się na kilku uczelniach</em></a><a href="#r13"><small>14</small><b>Przewodnik dla kandydatów i studentów</b><em>Karty dwunastu uczelni</em></a><a href="#r14"><small>15</small><b>Metodologia</b><em>Źródła, audyt, ograniczenia, słowniczek</em></a></section>
   </div>
 </div></section>
 
@@ -317,8 +321,25 @@ th{white-space:normal;line-height:1.25;hyphens:manual;word-break:normal}td{overf
   </div></div>
 </div></section>
 
+<section class="ch band" id="rtech"><div class="in">
+  <div class="kick">09 · Kariera</div><h2>Big Law ma prawników od technologii, ale prawie nie ma inżynierów</h2>
+  <div class="kom" id="k_rtech"></div>
+  <div class="tkpi" id="tkpi"></div>
+  <div class="grid"><div>
+    <h3>Skąd pochodzą prawnicy praktyk technologicznych</h3>
+    <div class="scroll"><table><thead><tr><th>Grupa</th><th class="n">Osób</th><th class="n">UW</th><th class="n">UJ</th><th class="n">UAM</th><th class="n">Inne polskie</th></tr></thead><tbody id="ttab"></tbody></table></div>
+    <div class="how"><b>Jak czytać.</b> Praktyka technologiczna to prawnicy, którzy w biogramie wskazują prawo nowych technologii, TMT, własność intelektualną albo ochronę danych osobowych. Wiersze „wyróżnione” obejmują prawników tej praktyki w kancelariach, których zespoły technologiczne, IP lub ochrony danych zostały wyróżnione w rekomendacjach „Rzeczpospolitej” 2025 albo w najwyższym progu The Legal 500. Odsetki liczymy wśród prawników z ustaloną uczelnią.</div>
+    <p class="note" id="tnote"></p>
+  </div><div>
+    <h3>Na jakim etapie kariery</h3>
+    <div class="scroll"><table><thead><tr><th>Stanowisko</th><th class="n">Praktyka technologiczna</th><th class="n" id="th_ai">AI w biogramie</th></tr></thead><tbody id="tstan"></tbody></table></div>
+    <p class="note">Praktyka technologiczna: odsetek prawników, którzy podają w biogramie jakiekolwiek praktyki. AI w biogramie: odsetek wszystkich prawników w bazie.</p>
+    <div id="tai"></div>
+  </div></div>
+</div></section>
+
 <section class="ch band" id="r09"><div class="in">
-  <div class="kick">09 · Kariera</div><h2>Uczelnie niepubliczne powoli zyskują w młodszych rocznikach</h2>
+  <div class="kick">10 · Kariera</div><h2>Uczelnie niepubliczne powoli zyskują w młodszych rocznikach</h2>
   <div class="kom" id="k_r09"></div>
   <div class="grid"><div>
     <div class="fig" id="lin"></div>
@@ -331,7 +352,7 @@ th{white-space:normal;line-height:1.25;hyphens:manual;word-break:normal}td{overf
 </div></section>
 
 <section class="ch band" id="r10"><div class="in">
-  <div class="kick">10 · Kontekst</div><h2>Najlepsza zdawalność egzaminów na aplikacje nie gwarantuje miejsca w dużej kancelarii</h2>
+  <div class="kick">11 · Kontekst</div><h2>Najlepsza zdawalność egzaminów na aplikacje nie gwarantuje miejsca w dużej kancelarii</h2>
   <div class="kom" id="k_r10"></div>
   <div class="grid"><div>
     <h3>Zdawalność egzaminów a wynik w rankingu</h3>
@@ -345,7 +366,7 @@ th{white-space:normal;line-height:1.25;hyphens:manual;word-break:normal}td{overf
 </div></section>
 
 <section class="ch band" id="r11"><div class="in">
-  <div class="kick">11 · Kontekst</div><h2>Uczelnie silne w dużych kancelariach mają też najlepiej zarabiających absolwentów</h2>
+  <div class="kick">12 · Kontekst</div><h2>Uczelnie silne w dużych kancelariach mają też najlepiej zarabiających absolwentów</h2>
   <div class="kom" id="k_r11"></div>
   <div class="grid"><div>
     <h3>Zarobki absolwentów prawa a szansa na dużą kancelarię</h3>
@@ -360,7 +381,7 @@ th{white-space:normal;line-height:1.25;hyphens:manual;word-break:normal}td{overf
 </div></section>
 
 <section class="ch band" id="r12"><div class="in">
-  <div class="kick">12 · Kontekst</div><h2>Trzy uczelnie dają dwie trzecie prawników. W USA czternaście szkół daje jedną trzecią</h2>
+  <div class="kick">13 · Kontekst</div><h2>Trzy uczelnie dają dwie trzecie prawników. W USA czternaście szkół daje jedną trzecią</h2>
   <div class="kom" id="k_r12"></div>
   <div class="grid"><div>
     <div class="fig" id="krz"></div>
@@ -376,7 +397,7 @@ th{white-space:normal;line-height:1.25;hyphens:manual;word-break:normal}td{overf
 </div></section>
 
 <section class="ch band" id="r13"><div class="in">
-  <div class="kick">13 · Wnioski</div><h2>Przewodnik dla kandydatów i studentów</h2>
+  <div class="kick">14 · Wnioski</div><h2>Przewodnik dla kandydatów i studentów</h2>
   <div class="kom" id="k_r13"></div>
   <div class="grid"><div class="take">
     <h3>Wybór uczelni</h3>
@@ -391,7 +412,7 @@ th{white-space:normal;line-height:1.25;hyphens:manual;word-break:normal}td{overf
 </div></section>
 
 <section class="ch band" id="r14"><div class="in">
-  <div class="kick">14 · Metodologia</div><h2>Skąd są dane, jak je sprawdziliśmy i czego nie wiemy</h2>
+  <div class="kick">15 · Metodologia</div><h2>Skąd są dane, jak je sprawdziliśmy i czego nie wiemy</h2>
   <div class="grid"><div class="take">
     <p><b>Próba.</b> 70 największych kancelarii z Rankingu Kancelarii Prawniczych „Rzeczpospolitej” (edycje 2025 i 2026), bez kancelarii z grupy Wielkiej Czwórki. Kancelarię, której strona blokuje automatyczne pobieranie, zastąpiliśmy kolejną z rankingu.</p>
     <p><b>Źródła danych o osobach.</b> Publiczne biogramy ze stron kancelarii, pobrane botem z jawnym identyfikatorem, z poszanowaniem pliku robots.txt i bez obchodzenia zabezpieczeń. Uzupełnienie stanowią profile w rankingu The Legal 500 oraz, dla siedmiu kancelarii, dane udostępnione za ich zgodą. Nie korzystaliśmy z serwisu LinkedIn.</p>
@@ -477,9 +498,18 @@ fetch("dane_raportu.json").then(r=>r.json()).then(D=>{
    $("dk_tab").innerHTML=wr("<b>Wszyscy</b>",o)+Object.entries(K.stanowiska).map(([g,x])=>wr(g[0].toUpperCase()+g.slice(1),x)).join("")+wr("Kancelarie polskie",K.typ.polska)+wr("Kancelarie międzynarodowe",K.typ.miedzynarodowa);
    const mu=Math.max(...K.uczelnie.map(x=>x.proc||0));
    $("dk_ucz").innerHTML=K.uczelnie.map(x=>`<div class="hb"><span>${esc(U(x.u))}</span><div class="bar" style="width:${(x.proc||0)/mu*100}%"></div><span class="v">${pct(x.proc)}</span></div>`).join("");}}
-  const lep=()=>document.querySelectorAll(".grid").forEach(g=>{const c=[...g.children];c.forEach(x=>x.classList.remove("lep"));if(c.length!==2)return;
+  const lep=()=>document.querySelectorAll(".grid").forEach(g=>{const c=[...(g.children||[])];c.forEach(x=>x.classList.remove("lep"));if(c.length!==2)return;
     const h=c.map(x=>x.getBoundingClientRect().height),k=h[0]<h[1]?0:1;if(Math.abs(h[0]-h[1])>200&&h[k]<innerHeight-100)c[k].classList.add("lep")});
   setTimeout(lep,400);addEventListener("resize",()=>{clearTimeout(window.__lt);window.__lt=setTimeout(lep,300)});
+  {const T=D.technologia;if(T){const P=T.praktyka,W=T.wyksztalcenie_techniczne,A=T.ai;
+   $("tkpi").innerHTML=`<div><b>${pct(P.proc)}</b><span>prawników podaje praktykę technologiczną, IP albo ochronę danych</span></div><div><b>${W.n} z ${fmt(W.wszyscy)}</b><span>ma drugi kierunek z informatyki albo nauk ścisłych i technicznych</span></div>`+(A?`<div><b>${pct(A.proc)}</b><span>wskazuje w biogramie pracę z AI (${A.n} osób; jednoznacznie ${pct(A.proc_pewne)})</span></div>`:"");
+   const w=(l,s)=>`<tr><td>${l}</td><td class="n">${fmt(s.n)}</td><td class="n">${pct(s.UW)}</td><td class="n">${pct(s.UJ)}</td><td class="n">${pct(s.UAM)}</td><td class="n">${pct(s.inne_pl)}</td></tr>`;
+   const Wy=T.wyroznione,rz=Wy["rekomendacje „Rzeczpospolitej” 2025"],l5=Wy["Tier 1 Legal 500 (2026)"];
+   $("ttab").innerHTML=w("<b>Praktyka technologiczna</b>",P.sklad)+w("Pozostałe praktyki",P.sklad_reszta)+w(`Wyróżnione przez „Rzeczpospolitą” (${rz.firm} kancelarii)`,rz.elita)+w(`Wyróżnione w The Legal 500 (${l5.firm} kancelarii)`,l5.elita)+(A&&A.sklad.n>=20?w("Prawnicy wskazujący AI",A.sklad):"");
+   $("tnote").textContent=`Wyróżnione zespoły są skupione: największa kancelaria to ${pct(rz.top1_udzial)} prawników wyróżnionych przez „Rzeczpospolitą” i ${pct(l5.top1_udzial)} wyróżnionych w The Legal 500, więc wyniki tych dwóch wierszy zależą od kilku firm. DSK, w której jestem partnerem, jest wśród liderów kategorii TMT w rekomendacjach „Rzeczpospolitej”.`;
+   $("th_ai").hidden=!A;
+   $("tstan").innerHTML=Object.entries(P.stanowiska).map(([g,x])=>`<tr><td>${g[0].toUpperCase()+g.slice(1)}</td><td class="n">${pct(x.proc)}</td>${A?`<td class="n">${pct(A.stanowiska[g].proc)}</td>`:""}</tr>`).join("")+`<tr><td>Kancelarie polskie</td><td class="n">${pct(P.typ.polska)}</td>${A?`<td class="n">${pct(A.typ.polska.proc)}</td>`:""}</tr><tr><td>Kancelarie międzynarodowe</td><td class="n">${pct(P.typ.miedzynarodowa)}</td>${A?`<td class="n">${pct(A.typ.miedzynarodowa.proc)}</td>`:""}</tr>`;
+   if(A)$("tai").innerHTML=`<h3 style="margin-top:18px">Kto wskazuje AI</h3><p>AI jako obszar pracy wskazuje ${A.n} prawników w ${A.firm} kancelariach. W ${A.n_pewne} przypadkach biogram nie zostawia wątpliwości (${pct(A.proc_pewne)} wszystkich prawników), w pozostałych AI to jeden z wielu wymienionych tematów. Pięć kancelarii z największą liczbą takich osób skupia ${pct(A.top5_udzial)} z nich, a co najmniej pięć takich osób ma ${A.firm_5plus} kancelarii. ${pct(A.w_praktyce_tech)} z nich należy do praktyki technologicznej. Doktorat ma ${pct(A.doktorat)}, LL.M. ${pct(A.llm)}.</p><div class="how"><b>Skąd te dane.</b> Słowo „AI” pojawia się w znacznie większej liczbie biogramów, ale często pochodzi z menu strony, zapowiedzi webinarów albo opisu klientów. Każdy z ${A.kandydaci} biogramów z taką wzmianką przeczytaliśmy i liczymy tylko osoby, które same wskazują AI jako obszar doradztwa, publikacji albo wykładów.</div>`;}}
   $("poza").innerHTML=(D.kancelarie_poza||[]).map(k=>`<li>${esc(k)}</li>`).join("");
   $("lCo").textContent=Math.round(1000/((R.find(x=>x.u==="UW")||{}).na1000||1000));
   const loc=D.regiony;const r=u=>R.find(x=>x.u===u)||{};
@@ -565,6 +595,7 @@ fetch("dane_raportu.json").then(r=>r.json()).then(D=>{
    r06:`Tu dane łamią obraz jednego rynku. UW jest najmocniejszy tam, gdzie liczą się transakcje i kapitał: na rynkach kapitałowych ma o ${proc(lift("Rynki kapitałowe","UW"))}% więcej prawników, niż wynikałoby z jego udziału. W sporach, prawie pracy, zamówieniach publicznych i life sciences mocniej wypadają UAM i UJ. Absolwent UAM w zamówieniach publicznych to niemal dwa razy częstszy widok niż przeciętnie.`,
    r07:`Partnerzy to inne pokolenie i trochę inne wykształcenie. Doktorat ma ${f(pr.dr)}% partnerów, pełne studia za granicą ${f(pr.zagr)}%. Wśród associate to odpowiednio ${f(as.dr)}% i ${f(as.zagr)}%. Nie wiem jeszcze, czy to przepis na awans, czy po prostu efekt czasu. Doktorat i LL.M. robi się zwykle już w trakcie kariery.`,
    r08:`Czołowe uczelnie świata są w polskim Big Law rzadkością. Pełny stopień z pierwszej setki rankingu szanghajskiego ma ${f(pr.top100)}% partnerów. Na liście uczelni dominują wymiany i szkoły prawa niemieckiego, a nie Harvard czy Cambridge. Ciekawszy okazał się drugi kierunek. Studia poza prawem ma ${pct((D.drugi_kierunek||{ogolem:{}}).ogolem.proc)} prawników, a ponad połowa z nich wybrała ekonomię, finanse albo zarządzanie. Najczęściej drugi dyplom mają counsel i senior associate (${pct(((D.drugi_kierunek||{}).stanowiska||{})["counsel i senior associate"]?.proc)}), a nie partnerzy. Może to ludzie, którzy budują specjalizację na styku prawa i biznesu, zanim zostaną wspólnikami.`,
+   rtech:(()=>{const T=D.technologia;if(!T)return"";const P=T.praktyka,A=T.ai;return `Ten rozdział dopisałem z własnej ciekawości, bo sam zajmuję się prawem AI. Prawników od technologii w Big Law nie brakuje: praktykę technologiczną, IP albo ochronę danych podaje ${pct(P.proc)} z nich. Ale ludzi z wykształceniem technicznym jest garstka: ${T.wyksztalcenie_techniczne.n} osób na ${fmt(T.wyksztalcenie_techniczne.wszyscy)}. Prawo technologii robią więc prawnicy, którzy technologii uczyli się w praktyce, a nie na studiach.`+(A?` AI jako własny obszar pracy wskazuje od ${pct(A.proc_pewne)} do ${pct(A.proc)} prawników. To wciąż nisza, choć już nie jednej kancelarii: takie osoby są w ${A.firm} firmach.`:"")+` Zaskoczył mnie UJ. W praktykach technologicznych absolwentów UJ jest ${pct(P.sklad.UJ)}, a w pozostałych praktykach ${pct(P.sklad_reszta.UJ)}. `+(A&&A.sklad.UJ>A.sklad.UW?`Wśród prawników wskazujących AI absolwentów UJ jest nawet więcej niż absolwentów UW (${pct(A.sklad.UJ)} wobec ${pct(A.sklad.UW)}), choć w całym badaniu UW ma ich ponad dwa razy więcej. `:"")+`To w dużej części zasługa krakowskich kancelarii, które budowały ten obszar od lat.`})(),
    r09:`Ten rozdział traktuję ostrożnie. Rok ukończenia studiów podaje tylko część prawników i robią to nierówno. Jeden sygnał jest jednak wyraźny: uczelnie niepubliczne rosną. Wśród absolwentów z ostatnich lat mają ${f((ro[ro.length-1]||{}).niepubl)}% prawników dużych kancelarii, a wśród absolwentów z lat 2010–2014 ${f((ro.find(o=>o.okres==="2010–2014")||{}).niepubl)}%.`,
    r10:`Można by sądzić, że najlepiej zdający egzamin na aplikację trafią do najlepszych kancelarii. Tak nie jest. UJ ma najwyższą zdawalność, a w naszym rankingu jest daleko za UW. ALK zdaje egzaminy wyraźnie słabiej, a do dużych kancelarii trafia częściej niż większość uniwersytetów. Egzamin mierzy wiedzę. Rekrutacja do Big Law mierzy coś więcej.`,
    r11:`Związek z zarobkami jest silny. Współczynnik ${f(D.korelacje_spearman.ela_zarobki)} oznacza, że uczelnie z dobrze zarabiającymi absolwentami prawie zawsze są też wysoko w naszym rankingu. To nie przypadek: duże kancelarie płacą dobrze i same podnoszą średnią. Pamiętajmy tylko, że te dane pomijają umowy B2B, więc prawdziwe zarobki prawników są wyższe.`,

@@ -102,7 +102,7 @@ Promise.all([wczytaj(),fetch("dane_raportu.json").then(r=>r.json())]).then(([K,D
         <h3>Najczęstsze praktyki</h3><p>${k.praktyki.map(p=>`${esc(p.pr)} (${p.n})`).join(" · ")||"–"}</p>
         <h3>Wyróżnienia</h3><p>Rekomendacje „Rzeczpospolitej” 2025: ${k.rz_kategorie} kategorii (w tym jako lider: ${k.rz_liderzy}) · Legal 500 (2026): Tier 1 w ${k.l5_tier1} praktykach, w rankingach łącznie ${k.l5_rankingi}</p></section>
     </div></div>
-    <p class="note">Źródła i metoda: raport główny, rozdział 14. Dane kancelarii pochodzą z publicznych biogramów na jej stronie, z Legal 500 albo z danych udostępnionych przez kancelarię. Pokrycie poniżej 50% oznacza, że profil opisuje tylko część zespołu.</p>`}
+    <p class="note">Źródła i metoda: raport główny, rozdział 15. Dane kancelarii pochodzą z publicznych biogramów na jej stronie, z Legal 500 albo z danych udostępnionych przez kancelarię. Pokrycie poniżej 50% oznacza, że profil opisuje tylko część zespołu.</p>`}
   function porownanie(){const ids=["p1","p2","p3"].map(i=>$(i).value),ks=ids.map(i=>K.find(k=>k.id===i)).filter(Boolean);
     $("tytul").textContent="Porównanie kancelarii";$("kpis").innerHTML="";
     $("tresc").innerHTML=`<section class="box"><h2>Skład uczelni</h2>${leg}${ks.map(k=>pasek(esc(k.kancelaria),sk(k.sklad_pelny,k.z_uczelnia),`${fmt(k.z_uczelnia)} osób`)).join("")}${pasek("Wszystkie 70 kancelarii",rynek)}</section>
