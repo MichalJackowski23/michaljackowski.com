@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>Big Law PL 2026 – uczelnie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--page:light-dark(#f8f9fb,#0b1510);--card:light-dark(#ffffff,#10201a);--ink:light-dark(#020617,#e8f2ec);--sub:light-dark(#475569,#a3b8ad);--line:light-dark(#e2e8f0,#22382d);--deep:#052c1a;--brand:light-dark(#0e5938,#6bd48d);--acc:light-dark(#0a8c50,#3fbf7a);--tint:light-dark(#f0fdf6,#11291f);--soft:light-dark(#a0e6b4,#1d5a3b);--pale:light-dark(#d2f0dc,#173826);--warn:light-dark(#b45309,#f5b067)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.65 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:0 auto}
+.hero{background:var(--deep);color:#e8f5ec}.hero a{color:#a0e6b4}
+h1{font-size:clamp(28px,4vw,46px);line-height:1.08;margin:8px 0;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(20px,2.3vw,26px);margin:0 0 10px;font-weight:800;text-wrap:balance}
+h3{font-size:16px;margin:12px 0 6px;font-weight:700}
+p{max-width:70ch;margin:0 0 10px;text-wrap:pretty}
+select{font:inherit;font-size:16px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
+.modes{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.modes button{font:inherit;font-weight:700;border:1px solid #0e5938;background:transparent;color:#d2f0dc;padding:8px 14px;border-radius:999px;cursor:pointer}
+.modes button.on{background:#0a8c50;border-color:#0a8c50;color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:1px;background:#0e5938;margin-top:18px;border:1px solid #0e5938}
+.kpi{background:var(--deep);padding:12px}.kpi b{display:block;font-size:26px;font-weight:800;color:#fff;line-height:1.1;white-space:nowrap}.kpi span{font-size:13px;color:#a0e6b4}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px}
+.hb{display:grid;grid-template-columns:minmax(7em,12em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px;padding:4px 0;border-bottom:1px solid var(--line)}
+.hb .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:12px;border-radius:3px;background:var(--acc)}.bar.b2{background:var(--soft)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:700;border-bottom:2px solid var(--ink)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+td.n{white-space:nowrap}
+.sortable th{cursor:pointer}
+.scroll{overflow-x:auto}
+.how{background:var(--tint);border-left:4px solid var(--acc);padding:10px 14px;font-size:14px;margin-top:10px;border-radius:0 8px 8px 0}
+.note{font-size:14px;color:var(--sub)}
+.kom{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--brand);border-radius:0 12px 12px 0;padding:14px 18px;margin:0 0 18px;font-size:17px}
+.kom small{display:block;font-size:13px;color:var(--sub);font-weight:700}
+.up{color:var(--acc);font-weight:700}.down{color:#c2410c;font-weight:700}
+@media(max-width:600px){.hb{grid-template-columns:7em minmax(0,1fr) 3.6em}table{font-size:13px}th,td{padding:6px 4px}}
+</style></head>
+<body>
+<header class="hero band"><div class="in">
+  <a href="./" id="wstecz">← Raport główny Big Law PL 2026</a>
+  <h1 id="tytul">Uczelnie</h1>
+  <p style="color:#c9e9d4">Profil każdego wydziału prawa: pozycja w rankingu, gdzie pracują absolwenci, w jakich praktykach, jak wygląda ich kariera i jak uczelnia wypada w danych publicznych o absolwentach.</p>
+  <div class="modes"><button id="m1" class="on">Profil uczelni</button><button id="m2">Porównanie</button><button id="m3">Wszystkie uczelnie</button></div>
+  <div id="wybor"></div>
+  <div class="kpis" id="kpis"></div>
+</div></header>
+<main class="band"><div class="in" id="tresc"></div></main>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const f=x=>x==null?"–":String(x).replace(".",",");const pct=x=>x==null?"–":f(x)+"%";const fmt=x=>Number(x).toLocaleString("pl-PL");
+const $=id=>document.getElementById(id);
+const NZ={"UW":"Uniwersytet Warszawski","UJ":"Uniwersytet Jagielloński","UAM":"Uniwersytet im. Adama Mickiewicza w Poznaniu","UWr":"Uniwersytet Wrocławski","UKSW":"Uniwersytet Kardynała Stefana Wyszyńskiego","UŚ":"Uniwersytet Śląski","UG":"Uniwersytet Gdański","UMK":"Uniwersytet Mikołaja Kopernika w Toruniu","UŁ":"Uniwersytet Łódzki","UMCS":"Uniwersytet Marii Curie-Skłodowskiej","ALK":"Akademia Leona Koźmińskiego","KUL":"Katolicki Uniwersytet Lubelski","UwB":"Uniwersytet w Białymstoku","Łazarski":"Uczelnia Łazarskiego","SWPS":"Uniwersytet SWPS"};
+const MIASTO={"UW":"Warszawa","UKSW":"Warszawa","ALK":"Warszawa","SWPS":"Warszawa","Łazarski":"Warszawa","UJ":"Kraków","UAM":"Poznań","UWr":"Wrocław","UG":"Gdańsk","UŚ":"Katowice","UŁ":"Łódź","UMK":"Toruń","UMCS":"Lublin","KUL":"Lublin","UwB":"Białystok"};
+const SN={partner:"Partnerzy",counsel:"Counsel",senior_associate:"Senior associate",associate:"Associate",junior:"Junior",aplikant:"Aplikanci",inny_prawnik:"Inni prawnicy",brak:"Bez stanowiska"};
+const CE=[["llm","LL.M."],["spo","Szkoła prawa obcego"],["zagr","Pełne studia za granicą"],["wymiana","Wymiana studencka"],["dr","Doktorat"],["top100","Stopień z pierwszej setki ARWU"]];
+const roz=(a,b)=>{if(a==null||b==null)return"";const d=a-b;return Math.abs(d)<1?`<span class="note">jak średnia</span>`:`<span class="${d>0?"up":"down"}">${d>0?"+":""}${f(d.toFixed(1))} pkt proc.</span>`};
+fetch("dane_raportu.json").then(r=>r.json()).then(D=>{
+  const UP=D.uczelnie_profile.filter(u=>u.u!=="inna polska"),RK=Object.fromEntries(D.ranking.map((r,i)=>[r.u,{...r,miejsce:i+1}]));
+  const KT=Object.fromEntries(D.kontekst.map(k=>[k.u,k])),MS=Object.fromEntries(D.ms_vs_bl.map(m=>[m.u,m])),MS24=Object.fromEntries(D.ms_przystepujacy_2024.map(m=>[m.u,m]));
+  const WAR=D.warianty,EL=D.elita_udzialy,MIG=Object.fromEntries(D.migracja.map(m=>[m.u,m]));
+  const elU=(def,u)=>(EL[def].uczelnie.find(x=>x.u===u)||{});
+  const nazwa=u=>NZ[u]||u;
+  const opts=UP.map(u=>`<option value="${esc(u.u)}">${esc(nazwa(u.u))}</option>`).join("");
+  let tryb="profil";
+  function kom(u){const r=RK[u.u]||{},m=MIG[u.u]||{},mi=MIASTO[u.u];
+    const zost=mi&&mi!=="Warszawa"?((u.regiony.find(x=>x.r===(mi==="Gdańsk"?"Trójmiasto":mi==="Katowice"?"Śląsk":mi))||{}).udzial):null;
+    let t=`${esc(nazwa(u.u))} ma ${f(r.na1000)} młodszych prawników w dużych kancelariach na 1000 absolwentów, co daje ${r.miejsce||"–"}. miejsce w rankingu. `;
+    t+=mi==="Warszawa"?`Absolwenci pracują niemal wyłącznie w kancelariach warszawskich. `:zost!=null?`W kancelariach z regionu uczelni pracuje ${f(zost)}% absolwentów, a w warszawskich ${f(m.w_warszawie)}%. `:`Do dużych kancelarii trafiają przede wszystkim przez Warszawę (${f(m.w_warszawie)}%). `;
+    const lp=Object.entries(u.praktyki_lift).sort((a,b)=>b[1]-a[1])[0];if(lp&&lp[1]>1.1)t+=`Najmocniejsza praktyka absolwentów to ${esc(lp[0].toLowerCase())}: o ${Math.round((lp[1]-1)*100)}% więcej osób, niż wynikałoby z udziału uczelni w rynku.`;
+    return `<div class="kom"><small>Komentarz autora</small>${t}</div>`}
+  function profil(u){const r=RK[u.u]||{},k=KT[u.u]||{},ms=MS[u.u]||{},m24=MS24[u.u];
+    $("tytul").textContent=nazwa(u.u);
+    $("kpis").innerHTML=[[f(r.na1000),`na 1000 absolwentów · ${r.miejsce||"–"}. miejsce`],[pct(u.udzial),"udział wśród prawników dużych kancelarii"],[pct(u.udzial_partnerzy),"udział wśród partnerów"],[fmt(u.n),"absolwentów w bazie"],[k.ela_zarobki?fmt(Math.round(k.ela_zarobki))+" zł":"–","zarobki brutto absolwentów prawa"]].map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join("");
+    const reg=u.regiony,mr=Math.max(...reg.map(x=>x.udzial||0),1);
+    const fm=Math.max(...u.firmy.map(x=>x.n),1);
+    $("tresc").innerHTML=kom(u)+`<div class="grid"><div>
+      <section class="box"><h2>Pozycja w rankingu</h2>
+        <div class="scroll"><table><thead><tr><th>Grupa kancelarii</th><th class="n">Wynik na 1000 absolwentów</th><th class="n">Udział wśród prawników</th></tr></thead><tbody>${["10","25","50","70"].map(g=>`<tr><td>${g==="70"?"Wszystkie 70":g+" największych"}</td><td class="n">${f(WAR[g].uczelnie[u.u]?.v)}</td><td class="n">${pct((D.udzial_grupy.find(x=>x.u===u.u)||{})[g])}</td></tr>`).join("")}</tbody></table></div>
+        <p class="note" style="margin-top:8px">Przedział ufności wyniku dla wszystkich 70 kancelarii: ${f(r.lo)}–${f(r.hi)}. Młodsi prawnicy z tej uczelni w bazie: ${fmt(r.mlodsi||0)}, absolwenci prawa z lat 2014–2024: ${fmt(r.ela||0)}.</p></section>
+      <section class="box"><h2>Gdzie pracują absolwenci</h2>
+        ${reg.map(x=>`<div class="hb"><span>${esc(x.r==="inne"?"inne miasta":x.r)}</span><div class="bar" style="width:${(x.udzial||0)/mr*100}%"></div><span class="v">${pct(x.udzial)}</span></div>`).join("")}
+        <p class="note" style="margin-top:8px">Według siedziby kancelarii. W kancelariach krajowych ${pct(u.typ.polska)}, w międzynarodowych ${pct(u.typ.miedzynarodowa)}.</p>
+        <h3>Udział w praktykach elitarnych</h3>
+        <p>Rekomendacje „Rzeczpospolitej” 2025: ${pct(elU("rekomendacje „Rzeczpospolitej” 2025",u.u).elita)} prawników tych praktyk · Tier 1 Legal 500: ${pct(elU("Tier 1 Legal 500 (2026)",u.u).elita)}.</p></section>
+      <section class="box"><h2>Kancelarie, w których pracuje co najmniej 5 absolwentów</h2>
+        ${u.firmy.length?u.firmy.map(x=>`<div class="hb" style="grid-template-columns:minmax(10em,18em) minmax(0,1fr) 3em"><span>${esc(x.k)}</span><div class="bar b2" style="width:${x.n/fm*100}%"></div><span class="v">${x.n}</span></div>`).join(""):"<p class='note'>Żadna kancelaria nie ma co najmniej 5 absolwentów tej uczelni.</p>"}
+        <p class="note" style="margin-top:8px">Liczba absolwentów w bazie, z ustaloną uczelnią. Mniejsze grupy pomijamy.</p></section>
+    </div><div>
+      <section class="box"><h2>Praktyki</h2>
+        <div class="scroll"><table><thead><tr><th>Praktyka</th><th class="n">Wskaźnik</th></tr></thead><tbody>${Object.entries(u.praktyki_lift).sort((a,b)=>b[1]-a[1]).map(([p,l])=>`<tr><td>${esc(p)}</td><td class="n ${l>=1.1?"up":l<=0.9?"down":""}">${f(l.toFixed(2))}</td></tr>`).join("")}</tbody></table></div>
+        <div class="how"><b>Jak czytać.</b> Wartość powyżej 1 oznacza, że absolwenci tej uczelni pracują w danej praktyce częściej, niż wynikałoby z ich udziału w całym rynku (1,30 to o 30% częściej). Pokazujemy praktyki z co najmniej 5 absolwentami.</div></section>
+      <section class="box"><h2>Kariera</h2>
+        <h3>Stanowiska absolwentów w bazie</h3><p>${Object.entries(u.stanowiska).sort((a,b)=>b[1]-a[1]).map(([s,n])=>`${SN[s]||esc(s)}: ${n}`).join(" · ")}</p>
+        <p>Adwokaci wśród adwokatów i radców prawnych: ${pct(u.adwokaci)}.</p>
+        <div class="scroll"><table><thead><tr><th>Cecha</th><th class="n">Absolwenci</th><th class="n">Wszyscy</th><th class="n">Różnica</th></tr></thead><tbody>${CE.map(([kk,l])=>`<tr><td>${l}</td><td class="n">${pct(u.cechy[kk])}</td><td class="n">${pct(D.cechy_ogolem[kk])}</td><td class="n">${roz(u.cechy[kk],D.cechy_ogolem[kk])}</td></tr>`).join("")}</tbody></table></div></section>
+      <section class="box"><h2>Uczelnia w danych publicznych</h2>
+        <div class="scroll"><table><tbody>
+          <tr><td>Absolwenci prawa 2014–2024 (Ekonomiczne Losy Absolwentów)</td><td class="n">${fmt(r.ela||0)}</td></tr>
+          <tr><td>Średnie wynagrodzenie brutto absolwentów prawa, bez B2B</td><td class="n">${k.ela_zarobki?fmt(Math.round(k.ela_zarobki))+" zł":"–"}</td></tr>
+          <tr><td>Względne ryzyko bezrobocia (1 = średnia w powiecie)</td><td class="n">${f(k.ela_wwb)}</td></tr>
+          <tr><td>Zdawalność egzaminów na aplikacje (2020, 2024, 2025)</td><td class="n">${pct(ms.zdawalnosc)}</td></tr>
+          <tr><td>Absolwenci z 2024 r., którzy od razu przystąpili do egzaminu</td><td class="n">${m24?f(m24.odsetek)+"%":"–"}</td></tr>
+        </tbody></table></div></section>
+      <section class="box"><h2>Roczniki</h2>
+        ${u.roczniki.map(x=>`<div class="hb"><span>${esc(x.okres)}</span><div class="bar b2" style="width:${(x.udzial||0)*1.5}%"></div><span class="v">${pct(x.udzial)}</span></div>`).join("")}
+        <p class="note" style="margin-top:8px">Udział absolwentów tej uczelni wśród prawników, którzy podali rok ukończenia studiów, w kolejnych okresach. Rok podaje tylko część prawników i nierówno między uczelniami, więc to sygnał, nie pomiar.</p></section>
+    </div></div>`}
+  function porownanie(){const us=["p1","p2","p3"].map(i=>UP.find(u=>u.u===$(i).value)).filter(Boolean);
+    $("tytul").textContent="Porównanie uczelni";$("kpis").innerHTML="";
+    const w=[["Wynik na 1000 absolwentów",u=>f(RK[u.u]?.na1000)],["Miejsce w rankingu",u=>RK[u.u]?.miejsce||"–"],["Udział wśród prawników",u=>pct(u.udzial)],["Udział wśród partnerów",u=>pct(u.udzial_partnerzy)],["W 10 największych kancelariach",u=>pct((D.udzial_grupy.find(x=>x.u===u.u)||{})["10"])],["W kancelariach międzynarodowych",u=>pct(u.typ.miedzynarodowa)],["Elita Legal 500 (udział)",u=>pct(elU("Tier 1 Legal 500 (2026)",u.u).elita)],["Elita „Rzeczpospolitej” (udział)",u=>pct(elU("rekomendacje „Rzeczpospolitej” 2025",u.u).elita)],...CE.map(([kk,l])=>[l,u=>pct(u.cechy[kk])]),["Adwokaci wśród adwokatów i radców",u=>pct(u.adwokaci)],["Zarobki brutto absolwentów prawa",u=>KT[u.u]?.ela_zarobki?fmt(Math.round(KT[u.u].ela_zarobki))+" zł":"–"],["Zdawalność egzaminów na aplikacje",u=>pct(MS[u.u]?.zdawalnosc)]];
+    $("tresc").innerHTML=`<section class="box"><div class="scroll"><table><thead><tr><th>Cecha</th>${us.map(u=>`<th class="n">${esc(u.u)}</th>`).join("")}</tr></thead><tbody>${w.map(([l,fn])=>`<tr><td>${l}</td>${us.map(u=>`<td class="n">${fn(u)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>`}
+  let sK="na1000",sD=-1;
+  function wszystkie(){$("tytul").textContent="Wszystkie uczelnie";$("kpis").innerHTML="";
+    const rows=UP.map(u=>({u:u.u,na1000:RK[u.u]?.na1000??null,udzial:u.udzial,part:u.udzial_partnerzy,mi:u.typ.miedzynarodowa,llm:u.cechy.llm,zar:KT[u.u]?.ela_zarobki??null,ms:MS[u.u]?.zdawalnosc??null}));
+    rows.sort((a,b)=>(typeof a[sK]==="string"?a[sK].localeCompare(b[sK],"pl"):((a[sK]??-1)-(b[sK]??-1)))*sD);
+    const kol=[["u","Uczelnia"],["na1000","Na 1000 absolwentów"],["udzial","Udział wśród prawników"],["part","Udział wśród partnerów"],["mi","W kancelariach międzynarodowych"],["llm","LL.M."],["zar","Zarobki absolwentów"],["ms","Zdawalność egzaminów"]];
+    $("tresc").innerHTML=`<section class="box"><p class="note">Kliknij nagłówek, aby posortować. Kliknij nazwę, aby otworzyć profil.</p><div class="scroll"><table class="sortable"><thead><tr>${kol.map(([k,l],i)=>`<th data-k="${k}" class="${i?"n":""}">${l}</th>`).join("")}</tr></thead><tbody>${rows.map(x=>`<tr><td><a href="#" data-u="${esc(x.u)}">${esc(nazwa(x.u))}</a></td><td class="n">${f(x.na1000)}</td><td class="n">${pct(x.udzial)}</td><td class="n">${pct(x.part)}</td><td class="n">${pct(x.mi)}</td><td class="n">${pct(x.llm)}</td><td class="n">${x.zar?fmt(Math.round(x.zar))+" zł":"–"}</td><td class="n">${pct(x.ms)}</td></tr>`).join("")}</tbody></table></div></section>`;
+    $("tresc").querySelectorAll("th").forEach(th=>th.onclick=()=>{const k=th.dataset.k;sD=(k===sK)?-sD:(k==="u"?1:-1);sK=k;wszystkie()});
+    $("tresc").querySelectorAll("a[data-u]").forEach(a=>a.onclick=e=>{e.preventDefault();ustaw("profil");$("wu").value=a.dataset.u;pokaz()})}
+  function ustaw(t){tryb=t;["m1","m2","m3"].forEach((id,i)=>$(id).classList.toggle("on",["profil","por","all"][i]===t));
+    $("wybor").innerHTML=t==="profil"?`<label class="note" style="color:#a0e6b4">Uczelnia: <select id="wu">${opts}</select></label>`:t==="por"?`<div style="display:flex;gap:8px;flex-wrap:wrap">${["p1","p2","p3"].map(i=>`<select id="${i}" aria-label="Uczelnia">${opts}</select>`).join("")}</div>`:"";
+    if(t==="profil"){$("wu").onchange=pokaz}
+    if(t==="por"){["UW","UJ","UAM"].forEach((v,i)=>{$(["p1","p2","p3"][i]).value=v;$(["p1","p2","p3"][i]).onchange=pokaz})}}
+  function pokaz(){tryb==="profil"?profil(UP.find(u=>u.u===$("wu").value)):tryb==="por"?porownanie():wszystkie();scrollTo(0,0)}
+  $("m1").onclick=()=>{ustaw("profil");pokaz()};$("m2").onclick=()=>{ustaw("por");pokaz()};$("m3").onclick=()=>{ustaw("all");pokaz()};
+  ustaw("profil");pokaz();
+  $("wstecz").addEventListener("click",e=>{let z=false;try{z=document.referrer&&new URL(document.referrer).origin===location.origin}catch(x){}if(z&&history.length>1){e.preventDefault();history.back()}});
+}).catch(e=>{$("tresc").innerHTML="<p>Nie udało się wczytać danych.</p>"});
+}
+</script>
+</body></html>

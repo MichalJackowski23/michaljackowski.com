@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Big Law PL 2026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: research report in the PromptEye report format, AnyLawyer partner colours
+   IDEA a published market report: dark hero, author and partner strip, grouped contents, numbered chapters
+   PICTURE the national ranking: dots with 95% intervals, young lawyers per 1000 law graduates
+   COLOUR page #f8f9fb, cards white, deep green #052c1a hero, accent #0a8c50, brand #0e5938, ink #020617
+   TYPE Manrope throughout (author's choice)
+   LAYOUT hero full-bleed; contents in four blocks; chapters as bands, chart left and explanation right; phone: stacked */
+:root{color-scheme:light dark;--page:light-dark(#f8f9fb,#0b1510);--card:light-dark(#ffffff,#10201a);--ink:light-dark(#020617,#e8f2ec);--sub:light-dark(#475569,#a3b8ad);--line:light-dark(#e2e8f0,#22382d);--deep:#052c1a;--brand:light-dark(#0e5938,#6bd48d);--acc:light-dark(#0a8c50,#3fbf7a);--tint:light-dark(#f0fdf6,#11291f);--soft:light-dark(#a0e6b4,#1d5a3b);--pale:light-dark(#d2f0dc,#173826);--warn:light-dark(#b45309,#f5b067);--neg:light-dark(#fde8e8,#3a1717)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.65 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.06;margin:0;font-weight:800;letter-spacing:-.025em;max-width:18ch}
+h2{font-size:clamp(25px,3vw,34px);line-height:1.15;margin:0 0 12px;font-weight:800;letter-spacing:-.02em;max-width:30ch}
+h3{font-size:18px;margin:0 0 8px;font-weight:700}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--acc)}
+.in{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--deep);color:#d2f0dc;font-size:14px;border-bottom:1px solid #0b4a2e}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--deep);z-index:6}
+.top .in{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.top b{color:#fff;font-size:15px}.top nav{display:flex;gap:16px;flex-wrap:wrap}.top nav a{color:#a0e6b4;text-decoration:none}
+.hero{background:var(--deep);color:#e8f5ec}
+.crumb{font-size:14px;color:#6bd48d;margin-bottom:18px}
+.lede{font-size:clamp(17px,1.6vw,20px);max-width:62ch;color:#c9e9d4;margin:18px 0 26px}
+.cta{display:inline-block;background:#0a8c50;color:#fff;text-decoration:none;font-weight:700;padding:12px 18px;border-radius:8px}
+.date{display:inline-block;margin-left:16px;color:#a0e6b4}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:1px;background:#0e5938;margin-top:38px;border:1px solid #0e5938}
+.kpi{background:var(--deep);padding:16px}
+.kpi b{display:block;font-size:clamp(28px,3vw,38px);font-weight:800;color:#fff;line-height:1.1;white-space:nowrap}
+.kpi span{font-size:14px;color:#a0e6b4}
+.strip{background:var(--card);border-bottom:1px solid var(--line)}
+.strip .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:28px}
+@media(max-width:760px){.strip .in{grid-template-columns:minmax(0,1fr)}}
+.lab{font-size:13px;color:var(--sub);margin-bottom:8px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px;background:var(--page)}
+.chip.main{background:var(--tint);border-color:var(--soft);color:var(--brand);font-weight:700}
+.letter{display:grid;grid-template-columns:72px minmax(0,1fr);gap:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.ava{width:72px;height:72px;border-radius:50%;background:var(--deep);color:#6bd48d;display:grid;place-items:center;font-weight:800;font-size:22px}
+.letter blockquote{margin:4px 0 10px;font-size:21px;line-height:1.3;font-weight:700}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.toc section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.toc a{display:block;text-decoration:none;color:var(--ink);padding:9px 0;border-top:1px solid var(--line)}
+.toc a:first-of-type{border-top:0}
+.toc small{display:block;font-size:13px;color:var(--acc);font-weight:700}
+.toc b{font-weight:700}.toc em{display:block;font-style:normal;color:var(--sub);font-size:14px}
+.ch{border-top:1px solid var(--line)}
+.ch:nth-of-type(even){background:var(--card)}
+.kick{font-size:14px;color:var(--acc);font-weight:700;margin-bottom:6px}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(22px,3.5vw,52px);align-items:start;margin-top:18px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.how{background:var(--tint);border-left:4px solid var(--acc);padding:10px 14px;font-size:14.5px;margin:10px 0 14px;border-radius:0 8px 8px 0}
+.how b{color:var(--brand)}
+.note{font-size:14px;color:var(--sub)}
+.take{font-size:16.5px}
+.take li{margin-bottom:8px}
+.row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 6.5em;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.row .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.row .v small{color:var(--sub)}
+.trk{position:relative;height:22px}
+.ci{position:absolute;top:10px;height:3px;border-radius:2px;background:var(--soft)}
+.dot{position:absolute;top:4px;width:14px;height:14px;border-radius:50%;background:var(--acc);transform:translateX(-50%)}
+.lead .dot{background:var(--brand);box-shadow:0 0 0 3px var(--pale)}
+.ax{display:grid;grid-template-columns:8.5em minmax(0,1fr) 6.5em;gap:10px;font-size:13px;color:var(--sub)}
+.ticks{position:relative;height:18px}.ticks span{position:absolute;transform:translateX(-50%)}
+.hb{display:grid;grid-template-columns:10.5em minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:14px;padding:5px 0;border-bottom:1px solid var(--line)}
+.hb .v{text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:12px;border-radius:3px;background:var(--acc)}.bar.b2{background:var(--soft)}
+.stack{display:flex;height:16px;border-radius:3px;overflow:hidden;background:var(--line)}
+.stack i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--sub);margin:6px 0 10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:700;border-bottom:2px solid var(--ink)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.heat td.c{text-align:center;font-variant-numeric:tabular-nums;font-size:13px}
+.big{font-size:clamp(36px,4.5vw,56px);font-weight:800;line-height:1;color:var(--brand)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:18px;margin:12px 0 20px}
+.fig{position:relative;min-height:330px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.panel{background:var(--tint);border:1px solid var(--pale);border-radius:12px;padding:16px}
+.warn{border-left:4px solid var(--warn);background:var(--card);padding:10px 14px;font-size:14px;margin-top:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:14px}
+.cards .card{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:6px;align-content:start}.cards .card p{margin:0}.card h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.card h3 span{color:var(--brand);font-size:22px}
+dl{display:grid;grid-template-columns:minmax(8em,max-content) minmax(0,1fr);gap:6px 16px;margin:0}dt{font-weight:700}dd{margin:0}
+footer{background:var(--deep);color:#c9e9d4;font-size:14px}
+footer .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px}
+footer b{color:#fff}footer a{color:#a0e6b4}
+@media(max-width:600px){.row,.ax{grid-template-columns:5.8em minmax(0,1fr) 5em}.row .v small{display:none}.hb{grid-template-columns:7.5em minmax(0,1fr) 3.4em}table{font-size:13px}th,td{padding:6px 4px}.date{display:block;margin:12px 0 0}dl{grid-template-columns:minmax(0,1fr)}}
+th{white-space:normal;line-height:1.25;hyphens:manual;word-break:normal}td{overflow-wrap:normal;word-break:normal;hyphens:manual}td.n{white-space:nowrap}td.krotkie{white-space:nowrap}table{table-layout:auto}h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}
+@media(max-width:900px){table{font-size:13px}th,td{padding:6px 5px}}
+.kom{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--brand);border-radius:0 12px 12px 0;padding:14px 18px;margin:6px 0 18px;font-size:17px;max-width:82ch}.kom:empty{display:none}.kom small{display:block;font-size:13px;color:var(--sub);font-weight:700;margin-bottom:4px}
+.mapa{position:relative;min-height:520px;background:var(--card);border:1px solid var(--line);border-radius:14px}.mapa svg{position:absolute;inset:0;width:100%;height:100%}
+.strip .in{display:block}.credits{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.cr{padding:16px 20px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:6px}.cr:first-child{border-left:0;padding-left:0}.cr .lab{margin:0}.cr-main{display:flex;align-items:center;gap:10px;min-height:40px}.cr-name{font-size:20px;font-weight:800;letter-spacing:-.01em;line-height:1.15}.lg-al{height:28px;width:auto;max-width:100%}.lg-eq{height:34px;width:auto}:root[data-theme=dark] .lg-al{filter:brightness(0) invert(1)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lg-al{filter:brightness(0) invert(1)}}@media(max-width:860px){.credits{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cr:nth-child(3){border-left:0;padding-left:0}.cr:nth-child(n+3){border-top:1px solid var(--line)}}@media(max-width:480px){.credits{grid-template-columns:minmax(0,1fr)}.cr{border-left:0;padding-left:0;border-top:1px solid var(--line)}.cr:first-child{border-top:0}}
+</style>
+
+<div class="top band" style="padding-block:10px"><div class="in"><b>Big Law PL 2026</b><nav><a href="#spis">Spis treści</a><a href="#r02">Ranking</a><a href="regiony.html">Raporty regionalne</a><a href="uczelnie.html">Uczelnie</a><a href="#r14">Metodologia</a></nav></div></div>
+
+<header class="hero band"><div class="in">
+  <div class="crumb">Raporty · Big Law PL 2026 · wersja robocza do weryfikacji</div>
+  <h1>Skąd pochodzą prawnicy największych kancelarii w Polsce.</h1>
+  <p class="lede">Zbadaliśmy wykształcenie ponad 4,4 tys. prawników z 70 największych kancelarii. Sprawdzamy, absolwenci których wydziałów prawa najczęściej trafiają do dużych kancelarii, gdzie potem pracują i co odróżnia partnerów od reszty zespołu.</p>
+  <a class="cta" href="#r02">Zobacz ranking uczelni</a><span class="date">Dane z <b>listopada i grudnia 2026 r.</b></span>
+  <div class="kpis" id="kpis"></div>
+</div></header>
+
+<section class="strip band" style="padding-block:26px"><div class="in"><div class="credits">
+  <div class="cr"><div class="lab">Autor raportu</div><div class="cr-main"><span class="cr-name">prof. Michał Jackowski</span></div><div class="note">Uniwersytet SWPS · Akademia Leona Koźmińskiego</div></div>
+  <div class="cr"><div class="lab">Partner raportu</div><div class="cr-main"><img src="logos/anylawyer.svg" alt="AnyLawyer" class="lg lg-al"></div></div>
+  <div class="cr"><div class="lab">Partner medialny</div><div class="cr-main"><span class="cr-name">Monday&nbsp;Bagel</span></div></div>
+  <div class="cr"><div class="lab">Partner</div><div class="cr-main"><img src="logos/eqif.png" alt="" class="lg lg-eq"><span class="cr-name">EQIF</span></div></div>
+</div><div class="note" style="margin-top:14px">Partnerzy nie mają dostępu do danych osobowych użytych w badaniu.</div></div></section>
+
+<section class="band"><div class="in">
+  <div class="lab">Od autora · szkic do akceptacji</div>
+  <div class="letter"><div class="ava">MJ</div><div>
+    <blockquote>Mniej więcej co <span id="lCo">23</span>. absolwent prawa Uniwersytetu Warszawskiego pracuje dziś w dużej kancelarii. Na większości uczelni rzadziej niż co setny.</blockquote>
+    <p>Studenci w Stanach Zjednoczonych od lat wiedzą, które szkoły prawa prowadzą do największych kancelarii. W Polsce opieraliśmy się dotąd na anegdotach. Policzyliśmy to na publicznych biogramach prawników, tą samą metodą, której użyto w amerykańskim badaniu prawników z kancelarii Vault 100, i odnieśliśmy wyniki do liczby absolwentów każdej uczelni.</p>
+    <div class="note">prof. Michał Jackowski</div>
+  </div></div>
+</div></section>
+
+<section class="band" id="spis" style="padding-top:0"><div class="in">
+  <h2>Spis treści</h2>
+  <div class="toc">
+    <section><div class="lab">Wstęp</div><a href="#r00"><small>00</small><b>Absolwenci prawa i rynek</b><em>Gdzie trafiają absolwenci i jaką część rynku obejmuje badanie</em></a><a href="#r01"><small>01</small><b>Najważniejsze wnioski</b><em>Osiem liczb do zapamiętania</em></a></section>
+    <section><div class="lab">Ranking</div><a href="#r02"><small>02</small><b>Ranking krajowy</b><em>Na 1000 absolwentów i w liczbach bezwzględnych</em></a><a href="#r03"><small>03</small><b>Elita rynku</b><em>Największe kancelarie i praktyki wyróżnione</em></a><a href="#r04"><small>04</small><b>Regiony i Warszawa</b><em>Lokalny wydział wygrywa u siebie</em></a></section>
+    <section><div class="lab">Rynek i kariera</div><a href="#r05"><small>05</small><b>Kancelarie polskie i międzynarodowe</b><em>Dwa różne rynki pracy</em></a><a href="#r06"><small>06</small><b>Praktyki</b><em>Kto prowadzi fuzje, a kto spory</em></a><a href="#r07"><small>07</small><b>Ścieżka kariery</b><em>Co odróżnia partnerów</em></a><a href="#r08"><small>08</small><b>Stopnie naukowe i uczelnie świata</b><em>Doktoraty, pierwsza setka rankingu szanghajskiego i drugi kierunek</em></a><a href="#r09"><small>09</small><b>Roczniki</b><em>Czy coś się zmienia</em></a></section>
+    <section><div class="lab">Kontekst i wnioski</div><a href="#r10"><small>10</small><b>Egzaminy na aplikacje</b><em>Zdawalność a duże kancelarie</em></a><a href="#r11"><small>11</small><b>Zarobki absolwentów</b><em>Ekonomiczne Losy Absolwentów</em></a><a href="#r12"><small>12</small><b>Koncentracja i porównanie z USA</b><em>Jak bardzo rynek opiera się na kilku uczelniach</em></a><a href="#r13"><small>13</small><b>Przewodnik dla kandydatów i studentów</b><em>Karty dwunastu uczelni</em></a><a href="#r14"><small>14</small><b>Metodologia</b><em>Źródła, audyt, ograniczenia, słowniczek</em></a></section>
+  </div>
+</div></section>
+
+<section class="ch band" id="r00"><div class="in">
+  <div class="kick">00 · Wstęp</div><h2>Duże kancelarie zatrudniają mniej niż 3% absolwentów prawa</h2>
+  <div class="kom" id="k_r00"></div>
+  <div class="grid"><div>
+    <h3>Gdzie trafiają absolwenci prawa</h3>
+    <div id="losy"></div>
+    <div class="how"><b>Jak czytać.</b> Pierwszy pasek to wszyscy absolwenci jednolitych studiów prawniczych z lat 2014–2024. Kolejne pokazują, ilu z nich szacunkowo pracuje dziś jako młodsi prawnicy w kancelariach z rankingu „Rzeczpospolitej” i w 70 badanych kancelariach. Liczbę młodszych prawników szacujemy z ich udziału w naszej bazie (<span id="l_udz"></span>) i z liczby prawników podanej przez „Rzeczpospolitą”.</div>
+  </div><div class="take">
+    <p>W latach 2014–2024 polskie wydziały prawa ukończyło <b id="l_abs"></b> osób. Wszystkie <span id="l_rzf"></span> kancelarie z rankingu „Rzeczpospolitej” zatrudniają łącznie <b id="l_rzp"></b> prawników, w tym szacunkowo <b id="l_ml"></b> młodszych. To około <b id="l_proc"></b> absolwentów z tych jedenastu roczników. Duże kancelarie są więc wąską ścieżką, nawet gdyby jedna uczelnia obsadzała wszystkie miejsca.</p>
+    <p>Pozostali absolwenci prawie wszyscy pracują. Według Ekonomicznych Losów Absolwentów <b id="l_pr"></b> absolwentów prawa pracowało po uzyskaniu dyplomu, <span id="l_et"></span> na umowę o pracę, a <span id="l_sa"></span> miało za sobą samozatrudnienie, typowe dla prawników współpracujących z kancelariami. Mniej więcej połowa absolwentów (<span id="l_ms"></span> w 2024 r.) od razu przystępuje do egzaminu na aplikację. Większość z nich pracuje potem w małych i średnich kancelariach albo prowadzi własną praktykę: sam rejestr radców prawnych ma około <span id="l_kirp"></span> wpisów. Pozostali trafiają do działów prawnych firm, administracji, sądów i prokuratury, notariatu, doradztwa podatkowego, bankowości albo pracują poza prawem. <span id="l_st"></span> podjęło kolejne studia, a <span id="l_dr"></span> studia doktoranckie.</p>
+    <p class="note">Ekonomiczne Losy Absolwentów nie podają, kto jest pracodawcą absolwenta, dlatego nie da się dokładnie rozdzielić tych ścieżek.</p>
+  </div></div>
+  <div class="panel" style="margin-top:22px"><h3>Kancelarie, których nie udało się opisać</h3>
+    <p>Części kancelarii z próby nie pokazujemy osobno: ich strony nie publikują biogramów, biogramy nie podają uczelni albo znamy wykształcenie zbyt małej części zespołu (mniej niż 20 osób lub mniej niż 30% prawników). Ich prawnicy, o ile ich mamy, są uwzględnieni w wynikach zbiorczych. Dotyczy to kancelarii: <span id="poza"></span>.</p>
+    <p style="margin:0"><b>Zapraszamy do kontaktu.</b> Jeśli Twoja kancelaria chce zostać ujęta w raporcie albo chce skorygować dane, które zebraliśmy z publicznie dostępnych źródeł, napisz do mnie: <a href="mailto:michal.jackowski@anylawyer.com">michal.jackowski@anylawyer.com</a>.</p></div>
+  <h3 style="margin-top:26px">Jaką część dużych kancelarii obejmuje badanie</h3>
+  <div class="grid" style="margin-top:6px"><div>
+    <h3>Od rynku do danych</h3>
+    <div id="lejek"></div>
+    <div class="how"><b>Jak czytać.</b> Każdy pasek to liczba prawników. Pierwszy pokazuje wszystkich prawników z 327 kancelarii ujętych w rankingu „Rzeczpospolitej”, kolejne zawężają się do badanej próby, do osób, które mamy w bazie, i do osób, u których znamy uczelnię, na której ukończyły studia prawnicze.</div>
+  </div><div class="take">
+    <p>Ranking Kancelarii Prawniczych „Rzeczpospolitej” obejmuje 327 kancelarii, które zatrudniają łącznie <b id="t_rz"></b> prawników. Badaliśmy 70 największych z nich, z wyłączeniem kancelarii prawnych firm doradczych z tzw. Wielkiej Czwórki (PwC, Deloitte, EY, KPMG), które publikują zbyt mało biogramów, by opisać je rzetelnie.</p>
+    <p>Spośród <b id="t_pr"></b> prawników badanych kancelarii mamy w bazie <b id="t_baza"></b>, a uczelnię znamy u <b id="t_u"></b>. Brakujące osoby to głównie prawnicy kancelarii, które nie publikują biogramów albo pokazują tylko część zespołu.</p>
+  </div></div>
+</div></section>
+
+<section class="ch band" id="r01"><div class="in">
+  <div class="kick">01 · Wstęp</div><h2>Najważniejsze wnioski</h2>
+  <div class="kom" id="k_r01"></div>
+  <div class="figs" id="exec"></div>
+  <ol class="take" id="execlist"></ol>
+</div></section>
+
+<section class="ch band" id="r02"><div class="in">
+  <div class="kick">02 · Ranking</div><h2>Uniwersytet Warszawski daleko przed resztą, UJ i UAM obok siebie</h2>
+  <div class="kom" id="k_r02"></div>
+  <div class="grid"><div>
+    <h3>Młodsi prawnicy na 1000 absolwentów prawa z lat 2014–2024</h3>
+    <div class="legend"><span><i style="background:var(--acc)"></i>wynik uczelni</span><span><i style="background:var(--soft)"></i>95-procentowy przedział ufności</span></div>
+    <div id="rank"></div>
+    <div class="how"><b>Jak liczymy.</b> Dla każdej uczelni dzielimy liczbę młodszych prawników (associate, junior, aplikant) z jej dyplomem, którzy pracują w badanych kancelariach, przez liczbę jej absolwentów prawa z jedenastu roczników 2014–2024, a wynik mnożymy przez 1000. Przykład: <span class="pUW"></span>. absolwent UW z tych roczników pracuje dziś jako młodszy prawnik w dużej kancelarii. Liczymy tylko młodszych prawników, bo to oni kończyli studia w tych samych latach co osoby w mianowniku.</div>
+    <div class="how"><b>Jak czytać.</b> Kropka to wynik uczelni, pozioma kreska to zakres, w którym z 95-procentowym prawdopodobieństwem leży prawdziwa wartość. Gdy kreski dwóch uczelni na siebie zachodzą, nie da się ich uczciwie uszeregować.</div>
+  </div><div>
+    <h3>Ranking w czterech grupach kancelarii</h3>
+    <div class="scroll"><table><thead><tr><th>Uczelnia</th><th class="n">10 największych</th><th class="n">25</th><th class="n">50</th><th class="n">70</th></tr></thead><tbody id="war"></tbody></table></div>
+    <p class="note">Ten sam wskaźnik policzony tylko dla 10, 25, 50 i wszystkich 70 największych kancelarii, jak warianty Vault 20, 50 i 100 w badaniu amerykańskim. W węższych grupach wynik jest niższy, bo licznik obejmuje mniej kancelarii.</p>
+    <h3 style="margin-top:18px">Pytanie 1: skąd pochodzą prawnicy dużych kancelarii</h3>
+    <div class="scroll"><table><thead><tr><th>Uczelnia</th><th class="n">Prawników w bazie</th><th class="n">10 największych</th><th class="n">25</th><th class="n">50</th><th class="n">Wszystkie 70</th></tr></thead><tbody id="raw"></tbody><tfoot><tr><td class="note">Prawników z ustaloną uczelnią</td><td></td><td class="n note" id="ng10"></td><td class="n note" id="ng25"></td><td class="n note" id="ng50"></td><td class="n note" id="ng70"></td></tr></tfoot></table></div>
+    <div class="how"><b>Jak czytać.</b> W pierwszej kolumnie liczba prawników z dyplomem danej uczelni w całej bazie, na wszystkich stanowiskach i ze wszystkich roczników. W kolejnych kolumnach ich odsetek wśród prawników z ustaloną uczelnią w 10, 25, 50 i wszystkich 70 największych kancelariach. Przykład: absolwenci UW to 54% prawników w 10 największych kancelariach i <span id="uw70"></span> we wszystkich 70, czyli co trzeci prawnik dużej kancelarii. Kreska oznacza grupę poniżej 5 osób.</div>
+    <h3 style="margin-top:18px">Pytanie 2: jaką szansę ma absolwent danej uczelni</h3>
+    <div class="scroll"><table><thead><tr><th>Uczelnia</th><th class="n">Młodsi prawnicy</th><th class="n">Absolwenci 2014–2024</th><th class="n">Wynik na 1000</th><th class="n">Mniej więcej co</th></tr></thead><tbody id="szansa"></tbody></table></div>
+    <div class="how"><b>Jak czytać.</b> Młodsi prawnicy (associate, junior, aplikant) z dyplomem danej uczelni, którzy pracują w badanych kancelariach, w porównaniu z liczbą absolwentów prawa tej uczelni z lat 2014–2024. Porównujemy tylko młodszych, bo to oni kończyli studia w tych latach. Przykład: <span class="pUW"></span>. absolwent. To jest wskaźnik z wykresu powyżej.</div>
+  </div></div>
+</div></section>
+
+<section class="ch band" id="r03"><div class="in">
+  <div class="kick">03 · Ranking</div><h2>Im większa kancelaria, tym więcej absolwentów UW. Ale polska i zagraniczna ocena praktyk nagradzają inne zespoły</h2>
+  <div class="kom" id="k_r03"></div>
+  <div class="grid"><div>
+    <h3>Skład uczelni według wielkości kancelarii</h3>
+    <div class="legend"><span><i style="background:var(--brand)"></i>UW</span><span><i style="background:var(--acc)"></i>UJ</span><span><i style="background:#6bd48d"></i>UAM</span><span><i style="background:var(--pale)"></i>pozostałe polskie</span><span><i style="background:var(--warn)"></i>zagraniczne</span></div>
+    <div id="sklad"></div>
+    <div class="how"><b>Jak czytać.</b> Każdy pasek to 100% prawników z ustaloną uczelnią w danej grupie kancelarii. Kolory pokazują, jaką część stanowią absolwenci poszczególnych uczelni, a liczby pod paskiem podają te odsetki. Pierwszy pasek to 10 największych kancelarii, ostatni wszystkie 70.</div>
+    <h3 style="margin-top:16px">Uczelnie według wielkości kancelarii</h3>
+    <div class="scroll"><table><thead><tr><th>Uczelnia</th><th class="n">10 największych</th><th class="n">25</th><th class="n">50</th><th class="n">Wszystkie 70</th></tr></thead><tbody id="grtab"></tbody></table></div>
+    <p class="note">Odsetek absolwentów danej uczelni wśród prawników z ustaloną uczelnią w każdej grupie kancelarii (ta sama tabela co w rozdziale 02).</p>
+    <h3 style="margin-top:20px">Praktyki elitarne według dwóch ocen</h3>
+    <div id="elita"></div>
+    <h3 style="margin-top:16px">Elita w podziale na kancelarie krajowe i międzynarodowe</h3>
+    <div class="scroll"><table><thead><tr><th>Definicja elity</th><th>Kancelarie</th><th class="n">Firm</th><th class="n">Osób</th><th class="n">UW</th><th class="n">UJ</th><th class="n">UAM</th></tr></thead><tbody id="elitatyp"></tbody></table></div>
+    <p class="note">Dla porównania wszyscy prawnicy kancelarii polskich: UW <span id="rp_uw"></span>, a międzynarodowych: UW <span id="rm_uw"></span>.</p>
+    <div id="elitatab"></div>
+    <div class="how"><b>Jak definiujemy elitę.</b> Praktyka elitarna to zespół kancelarii wyróżnionej w danej dziedzinie: (1) w rekomendacjach Rankingu Kancelarii „Rzeczpospolitej” z 2025 r. dla kancelarii powyżej 50 prawników albo (2) w najwyższym progu (Tier 1) rankingu The Legal 500 dla Polski. Do elity zaliczamy prawników tej kancelarii, którzy deklarują praktykę w tej dziedzinie.</div>
+  </div><div class="take">
+    <p>W dziesięciu największych kancelariach absolwenci UW to ponad połowa prawników. W całej grupie 70 kancelarii to nieco ponad jedna trzecia. Ten sam wzór opisuje badanie amerykańskie: czternaście najlepszych szkół prawa ma 36% prawników w Vault 100 i 51% w praktykach elitarnych.</p>
+    <p>W Polsce wynik zależy jednak od tego, kto ocenia. W praktykach z najwyższego progu Legal 500 absolwentów UW jest dwa razy więcej niż w pozostałych. W praktykach wyróżnionych przez „Rzeczpospolitą” jest ich mniej niż w reszcie rynku, a więcej absolwentów UJ i uczelni regionalnych.</p>
+    <p>Różnica nie wynika tylko z tego, że „Rzeczpospolita” wyróżnia prawie wyłącznie kancelarie krajowe (19 z 20 firm). Także wśród samych kancelarii krajowych elita według Legal 500 ma znacznie więcej absolwentów UW niż elita według „Rzeczpospolitej”. Zagraniczny ranking premiuje warszawskie zespoły transakcyjne, polski docenia także kancelarie z Krakowa, Poznania i Wrocławia.</p>
+    <p class="note" id="dsknote"></p>
+  </div></div>
+</div></section>
+
+<section class="ch band" id="r04"><div class="in">
+  <div class="kick">04 · Ranking</div><h2>Lokalny wydział wygrywa w swoim mieście, a Warszawa przyciąga absolwentów z całego kraju</h2>
+  <div class="kom" id="k_r04"></div>
+  <h3>Mapa przepływów: skąd dokąd trafiają absolwenci</h3>
+  <div class="legend"><span><i style="background:var(--brand);border-radius:50%"></i>miasto uczelni (wielkość koła: liczba absolwentów w dużych kancelariach)</span><span><i style="background:var(--acc)"></i>przepływ do kancelarii w innym mieście (grubość: liczba osób)</span></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:8px"><label class="note"><input type="checkbox" id="mapmale"> pokaż też małe przepływy (5–9 osób)</label><span class="note" id="mapsel">Kliknij miasto, aby zobaczyć tylko jego przepływy.</span></div>
+  <div class="mapa" id="mapa"></div>
+  <div class="how"><b>Jak czytać.</b> Koło to miasto, w którym działa wydział prawa. Jego wielkość odpowiada liczbie absolwentów tej uczelni (lub uczelni z tego miasta) w badanych kancelariach, a liczba w środku to odsetek, który pracuje w kancelariach z tego samego miasta. Linie prowadzą do miast, w których mają siedziby kancelarie zatrudniające pozostałych. Grubość linii odpowiada liczbie osób. Domyślnie pokazujemy przepływy co najmniej 10 osób. Miasto kancelarii to jej siedziba, więc prawnik biura regionalnego kancelarii warszawskiej liczy się do Warszawy.</div>
+  <div class="scroll" style="margin:14px 0 26px"><table><thead><tr><th>Miasto uczelni</th><th>Uczelnie</th><th class="n">Absolwentów w dużych kancelariach</th><th class="n">Zostaje w mieście</th><th class="n">Trafia do Warszawy</th><th>Inne kierunki</th></tr></thead><tbody id="maptab"></tbody></table></div>
+  <div class="grid"><div>
+    <h3>Udział lokalnej uczelni w kancelariach z danego regionu</h3>
+    <div class="legend"><span><i style="background:var(--acc)"></i>w kancelariach z regionu</span><span><i style="background:var(--soft)"></i>w całym kraju</span></div>
+    <div id="lok"></div>
+    <div class="how"><b>Jak czytać.</b> Dla każdego regionu dwa paski: jaką część prawników kancelarii z siedzibą w tym regionie stanowią absolwenci lokalnego wydziału i jaki jest udział tej uczelni w całym badaniu. Duża różnica oznacza silną przewagę lokalnej uczelni u siebie.</div>
+    <p><a href="regiony.html">Osobne raporty dla Warszawy, Krakowa, Poznania, Wrocławia, Trójmiasta i Śląska →</a></p>
+  </div><div>
+    <h3>Gdzie pracują absolwenci</h3>
+    <div class="scroll"><table><thead><tr><th>Uczelnia</th><th class="n">W kancelariach z Warszawy</th><th class="n">W kancelariach z miasta uczelni</th></tr></thead><tbody id="mig"></tbody></table></div>
+    <p class="note">Odsetek absolwentów danej uczelni pracujących w dużych kancelariach według siedziby kancelarii. Absolwenci UŁ, UMCS i UMK trafiają do dużych kancelarii prawie wyłącznie przez Warszawę.</p>
+  </div></div>
+</div></section>
+
+<section class="ch band" id="r05"><div class="in">
+  <div class="kick">05 · Rynek</div><h2>W kancelariach międzynarodowych ponad połowa prawników to absolwenci UW</h2>
+  <div class="kom" id="k_r05"></div>
+  <div class="grid"><div>
+    <div class="legend"><span><i style="background:var(--acc)"></i>kancelarie międzynarodowe</span><span><i style="background:var(--soft)"></i>kancelarie polskie</span></div>
+    <div id="typ"></div>
+    <div class="how"><b>Jak czytać.</b> Dla każdej uczelni dwa paski: udział jej absolwentów wśród prawników kancelarii międzynarodowych i polskich. Długość paska odpowiada odsetkowi.</div>
+  </div><div class="take"><p>W kancelariach polskich trzy największe wydziały mają zbliżone udziały. Pozycję UAM budują głównie kancelarie założone w Poznaniu. W kancelariach międzynarodowych UW ma <span id="uwmi"></span>, a UAM <span id="uammi"></span>.</p><p class="note" id="typn"></p></div></div>
+</div></section>
+
+<section class="ch band" id="r06"><div class="in">
+  <div class="kick">06 · Rynek</div><h2>UW dominuje w rynkach kapitałowych i fuzjach, inne uczelnie w sporach i sektorze publicznym</h2>
+  <div class="kom" id="k_r06"></div>
+  <div class="scroll"><table class="heat"><thead id="heath"></thead><tbody id="heatb"></tbody></table></div>
+  <div class="how"><b>Jak czytać.</b> Wiersze to grupy praktyk, kolumny to uczelnie. Liczba w komórce mówi, ile razy częściej (powyżej 1) albo rzadziej (poniżej 1) absolwenci danej uczelni pracują w tej praktyce, niż wynikałoby z ich udziału w całym badaniu. Wartość 1,30 oznacza, że uczelnia ma w tej praktyce o 30% więcej prawników, niż się spodziewamy. Kolor zielony oznacza nadreprezentację, różowy niedoreprezentację. Puste pole to grupa poniżej 5 osób.</div>
+  <p class="note">Praktyki ujednoliciliśmy do 15 grup na podstawie opisów w biogramach. Jedna osoba może mieć kilka praktyk.</p>
+</div></section>
+
+<section class="ch band" id="r07"><div class="in">
+  <div class="kick">07 · Kariera</div><h2>Partnerzy częściej mają za sobą pełne studia za granicą, szkołę prawa obcego i doktorat</h2>
+  <div class="kom" id="k_r07"></div>
+  <h3>Od partnerów do aplikantów: z jakich uczelni pochodzi każdy szczebel</h3>
+  <div class="mapa" id="sankey" style="min-height:560px"></div>
+  <div class="how"><b>Jak czytać.</b> Po lewej szczeble kariery, od partnerów na górze do juniorów i aplikantów, a na samym dole adwokaci i radcowie, których biogram nie podaje stanowiska w kancelarii (np. tylko „adwokat” albo „radca prawny”). Po prawej uczelnie. Wysokość każdego bloku odpowiada liczbie osób z ustaloną uczelnią, a szerokość pasma między nimi liczbie osób z danego szczebla, które ukończyły daną uczelnię. Kliknij szczebel albo uczelnię, aby podświetlić tylko jej pasma. Pomijamy połączenia poniżej 5 osób.</div>
+  <div class="scroll" style="margin:12px 0 26px"><table><thead id="sankh"></thead><tbody id="sankb"></tbody></table></div>
+  <div class="grid"><div>
+    <h3>Profil prawnika według stanowiska</h3>
+    <div class="legend"><span><i style="background:var(--brand)"></i>partner</span><span><i style="background:var(--acc)"></i>counsel</span><span><i style="background:#6bd48d"></i>senior associate</span><span><i style="background:var(--pale)"></i>associate</span></div>
+    <div id="prof"></div>
+    <div class="how"><b>Jak czytać.</b> Dla każdej cechy cztery paski: jaki odsetek partnerów, counsel, senior associate i associate ją ma. Studia za granicą to pełne studia (LL.M. albo magisterium), bez wymian. Wymiana to Erasmus lub semestr za granicą.</div>
+  </div><div>
+    <h3>Adwokaci i radcowie prawni według uczelni</h3>
+    <div id="adw"></div>
+    <p class="note">Odsetek adwokatów wśród osób z tytułem adwokata albo radcy prawnego. Średnio w badaniu: <b id="adwog"></b>.</p>
+    <h3 style="margin-top:18px">Odsetek partnerów wśród absolwentów</h3>
+    <div id="part"></div>
+    <p class="note">Wysoki odsetek absolwentów UAM wśród partnerów wynika z kancelarii założonych w Poznaniu przez absolwentów tej uczelni.</p>
+  </div></div>
+</div></section>
+
+<section class="ch band" id="r08"><div class="in">
+  <div class="kick">08 · Kariera</div><h2>Co siódmy partner ma doktorat, a co dwudziesty stopień z czołowej uczelni świata</h2>
+  <div class="kom" id="k_r08"></div>
+  <div class="grid"><div>
+    <div class="scroll"><table><thead><tr><th>Stanowisko</th><th class="n">Doktorat</th><th class="n">Habilitacja</th><th class="n">Studia za granicą</th><th class="n">Stopień z pierwszej setki ARWU</th></tr></thead><tbody id="st"></tbody></table></div>
+    <p class="note">Studia za granicą: pełne studia (LL.M. albo magisterium), bez wymian. Pierwsza setka ARWU: uczelnie z pierwszej setki Akademickiego Rankingu Uniwersytetów Świata, tzw. rankingu szanghajskiego, w 2025 r. Kreska oznacza grupę poniżej 5 osób.</p>
+    <h3 style="margin-top:18px">Kancelarie największe są najbardziej międzynarodowe</h3>
+    <div class="scroll"><table><thead><tr><th>Kancelarie</th><th class="n">Studia za granicą</th><th class="n">Wymiana</th><th class="n">Pierwsza setka ARWU</th><th class="n">Doktorat</th></tr></thead><tbody id="stg"></tbody></table></div>
+  </div><div>
+    <h3>Uczelnie z pierwszej setki ARWU w biogramach</h3>
+    <div id="t100"></div>
+    <div class="how"><b>Jak czytać.</b> Liczba prawników, którzy studiowali na danej uczelni (pełny stopień albo wymiana). Na górze listy są głównie uczelnie niemieckie i holenderskie, co odzwierciedla wymiany i szkoły prawa obcego. Uczelnie amerykańskie i brytyjskie to zwykle LL.M.</div>
+  </div></div>
+  <h3 style="margin-top:30px" id="dk_h"></h3>
+  <div class="grid"><div>
+    <div id="dk_kat"></div>
+    <div class="how"><b>Jak czytać.</b> Odsetek wszystkich prawników w bazie, którzy w biogramie podają ukończone studia z danej dziedziny poza prawem. Jedna osoba może mieć dwie dziedziny. Nie liczymy wymian, kursów ani prawniczych studiów podyplomowych (na przykład z prawa spółek czy ochrony danych). Studia podyplomowe z finansów, podatków albo MBA liczymy jako ekonomię.</div>
+  </div><div>
+    <div class="scroll"><table style="font-size:13px"><thead><tr><th>Grupa</th><th class="n">Osób</th><th class="n">Drugi kierunek</th><th class="n">W tym ekonomia</th></tr></thead><tbody id="dk_tab"></tbody></table></div>
+    <h3 style="margin-top:18px">Według uczelni, na której ukończyli prawo</h3>
+    <div id="dk_ucz"></div>
+    <p class="note">Uczelnie z co najmniej 60 absolwentami w bazie. To dolna granica: biogram nie zawsze wymienia drugi kierunek, a kancelarie piszą biogramy z różną starannością.</p>
+  </div></div>
+</div></section>
+
+<section class="ch band" id="r09"><div class="in">
+  <div class="kick">09 · Kariera</div><h2>Uczelnie niepubliczne powoli zyskują w młodszych rocznikach</h2>
+  <div class="kom" id="k_r09"></div>
+  <div class="grid"><div>
+    <div class="fig" id="lin"></div>
+    <div class="how"><b>Jak czytać.</b> Oś pozioma to okres ukończenia studiów, oś pionowa to udział absolwentów danej uczelni wśród prawników z tego okresu. Osobne linie pokazują UW, UJ, UAM i łącznie uczelnie niepubliczne (ALK, SWPS, Uczelnię Łazarskiego i inne).</div>
+  </div><div>
+    <div class="warn">Rok ukończenia studiów podaje tylko część prawników i robi to nierówno: często absolwenci UW i UJ, rzadko absolwenci UAM i UWr. Spadek udziału UAM na wykresie wynika głównie z tego zniekształcenia. Wzrost uczelni niepublicznych traktujemy jako sygnał, nie pomiar.</div>
+    <h3 style="margin-top:14px">Jaki odsetek absolwentów podaje rok ukończenia</h3>
+    <div id="rokp"></div>
+  </div></div>
+</div></section>
+
+<section class="ch band" id="r10"><div class="in">
+  <div class="kick">10 · Kontekst</div><h2>Najlepsza zdawalność egzaminów na aplikacje nie gwarantuje miejsca w dużej kancelarii</h2>
+  <div class="kom" id="k_r10"></div>
+  <div class="grid"><div>
+    <h3>Zdawalność egzaminów a wynik w rankingu</h3>
+    <div class="fig" id="scms"></div>
+    <div class="how"><b>Jak czytać.</b> Każda kropka to uczelnia. Oś pozioma pokazuje odsetek kandydatów z danej uczelni, którzy zdali egzamin wstępny na aplikację adwokacką, radcowską lub notarialną (łącznie lata 2020, 2024 i 2025, dane Ministerstwa Sprawiedliwości). Oś pionowa to wynik w rankingu z rozdziału 02. Uczelnie u góry po lewej słabiej zdają egzaminy, ale dobrze trafiają do dużych kancelarii.</div>
+  </div><div>
+    <h3>Ilu absolwentów w ogóle przystępuje do egzaminu</h3>
+    <div class="scroll"><table><thead><tr><th>Uczelnia</th><th class="n">Absolwenci 2024</th><th class="n">Przystąpili w 2024</th><th class="n">Odsetek</th></tr></thead><tbody id="ms24"></tbody></table></div>
+    <p class="note">Absolwenci wydziałów prawa z 2024 r., którzy przystąpili do egzaminu wstępnego na aplikację w tym samym roku. Źródło: analiza Ministerstwa Sprawiedliwości.</p>
+  </div></div>
+</div></section>
+
+<section class="ch band" id="r11"><div class="in">
+  <div class="kick">11 · Kontekst</div><h2>Uczelnie silne w dużych kancelariach mają też najlepiej zarabiających absolwentów</h2>
+  <div class="kom" id="k_r11"></div>
+  <div class="grid"><div>
+    <h3>Zarobki absolwentów prawa a szansa na dużą kancelarię</h3>
+    <div class="fig" id="scela"></div>
+    <div class="how"><b>Jak czytać.</b> Każda kropka to jedna uczelnia.<br><b>Oś pozioma:</b> średnie miesięczne wynagrodzenie <b>brutto</b> absolwentów prawa tej uczelni po uzyskaniu dyplomu, roczniki 2014–2022, według Ekonomicznych Losów Absolwentów. Obejmuje umowy o pracę i inne umowy zgłoszone do ZUS, ale <b>nie obejmuje samozatrudnienia (B2B)</b>, bo ZUS nie zna dochodów osób samozatrudnionych.<br><b>Oś pionowa:</b> liczba młodszych prawników z dyplomem tej uczelni w dużych kancelariach na 1000 jej absolwentów prawa z lat 2014–2024, czyli wynik z rankingu w rozdziale 02. Im wyżej kropka, tym większa szansa absolwenta na dużą kancelarię.<br>Kropki układają się od lewego dołu do prawej góry: uczelnie, których absolwenci więcej zarabiają, częściej wysyłają absolwentów do dużych kancelarii.</div>
+    <div class="scroll"><table><thead><tr><th>Uczelnia</th><th class="n">Zarobki brutto</th><th class="n">Wynik na 1000</th></tr></thead><tbody id="elatab"></tbody></table></div>
+  </div><div>
+    <div class="figs" id="kor"></div>
+    <div class="how"><b>Jak czytać współczynnik.</b> Współczynnik korelacji rang mierzy, czy uczelnie wysoko w jednym zestawieniu są też wysoko w drugim. Wartość 1 oznacza identyczną kolejność, 0 brak związku, a wartość ujemna kolejność odwrotną.</div>
+    <div class="warn">Trzy zastrzeżenia. Po pierwsze, zarobki dotyczą wszystkich absolwentów prawa danej uczelni, nie tylko tych z dużych kancelarii. Po drugie, nie obejmują samozatrudnienia, a wielu prawników, także w dużych kancelariach, pracuje na umowach B2B, więc rzeczywiste zarobki są wyższe. Po trzecie, zarobki absolwentów uczelni niepublicznych zawyżają osoby, które studiowały, już pracując.</div>
+  </div></div>
+</div></section>
+
+<section class="ch band" id="r12"><div class="in">
+  <div class="kick">12 · Kontekst</div><h2>Trzy uczelnie dają dwie trzecie prawników. W USA czternaście szkół daje jedną trzecią</h2>
+  <div class="kom" id="k_r12"></div>
+  <div class="grid"><div>
+    <div class="fig" id="krz"></div>
+    <div class="how"><b>Jak czytać.</b> Oś pozioma to kolejne uczelnie, od tej z największym udziałem. Oś pionowa to łączny odsetek prawników, których wykształciły uczelnie do danego miejsca włącznie. Im szybciej krzywa rośnie, tym bardziej rynek opiera się na kilku uczelniach.</div>
+  </div><div>
+    <h3>Ile zespołu ma dominująca uczelnia w kancelarii</h3>
+    <div id="fk"></div>
+    <p class="note" id="fkn"></p>
+    <h3 style="margin-top:20px">Która uczelnia dominuje w zespołach</h3>
+    <div class="scroll"><table><thead><tr><th>Uczelnia dominująca</th><th class="n">Kancelarii</th><th class="n">w tym krajowych</th><th class="n">w tym międzynarodowych</th><th class="n">Typowy udział w zespole</th><th class="n">Zakres</th></tr></thead><tbody id="domtab"></tbody></table></div>
+    <div class="how"><b>Jak czytać.</b> Dla każdej kancelarii ustaliliśmy uczelnię, która ma w jej zespole najwięcej absolwentów. Tabela pokazuje, w ilu kancelariach dominuje dana uczelnia, jaką część zespołu zwykle stanowią jej absolwenci (mediana) i w jakim zakresie się to waha. Liczymy kancelarie z co najmniej 20 prawnikami z ustaloną uczelnią. Uczelnie dominujące w mniej niż trzech kancelariach łączymy w grupę „inne uczelnie”, żeby nie dało się wskazać konkretnej firmy.</div>
+  </div></div>
+</div></section>
+
+<section class="ch band" id="r13"><div class="in">
+  <div class="kick">13 · Wnioski</div><h2>Przewodnik dla kandydatów i studentów</h2>
+  <div class="kom" id="k_r13"></div>
+  <div class="grid"><div class="take">
+    <h3>Wybór uczelni</h3>
+    <ul><li><b>Cel: kancelaria międzynarodowa w Warszawie.</b> Statystycznie największą szansę daje UW. Wysoko są też ALK i UKSW.</li><li><b>Cel: duża kancelaria w swoim regionie.</b> Lokalny wydział jest równie dobrą drogą: UAM w Poznaniu, UJ w Krakowie, UWr we Wrocławiu, UŚ na Śląsku.</li><li><b>Cel: konkretna praktyka.</b> Rynki kapitałowe i fuzje są zdominowane przez absolwentów UW. Spory, prawo pracy i sektor publiczny są otwarte szerzej.</li></ul>
+  </div><div class="take">
+    <h3>Co robić na studiach</h3>
+    <ul><li>Szkoła prawa obcego i pełne studia za granicą są częstsze u partnerów niż u associate.</li><li>LL.M. ma co dziesiąty partner. W kancelariach międzynarodowych jest dwa razy częstszy niż w polskich.</li><li>Doktorat ma co siódmy partner i counsel, ale wśród associate prawie się nie zdarza. To raczej skutek kariery niż warunek wejścia.</li></ul>
+  </div></div>
+  <h3 style="margin-top:22px">Karty uczelni</h3>
+  <div class="cards" id="karty"></div>
+  <p class="note">Wynik to liczba młodszych prawników na 1000 absolwentów (rozdział 02). Pokazujemy grupy kancelarii, nie nazwy firm.</p>
+</div></section>
+
+<section class="ch band" id="r14"><div class="in">
+  <div class="kick">14 · Metodologia</div><h2>Skąd są dane, jak je sprawdziliśmy i czego nie wiemy</h2>
+  <div class="grid"><div class="take">
+    <p><b>Próba.</b> 70 największych kancelarii z Rankingu Kancelarii Prawniczych „Rzeczpospolitej” (edycje 2025 i 2026), bez kancelarii z grupy Wielkiej Czwórki. Kancelarię, której strona blokuje automatyczne pobieranie, zastąpiliśmy kolejną z rankingu.</p>
+    <p><b>Źródła danych o osobach.</b> Publiczne biogramy ze stron kancelarii, pobrane botem z jawnym identyfikatorem, z poszanowaniem pliku robots.txt i bez obchodzenia zabezpieczeń. Uzupełnienie stanowią profile w rankingu The Legal 500 oraz, dla siedmiu kancelarii, dane udostępnione za ich zgodą. Nie korzystaliśmy z serwisu LinkedIn.</p>
+    <p><b>Ekstrakcja.</b> Uczelnię, stopień, rok ukończenia, LL.M., doktorat, stanowisko i praktyki wyodrębnił z biogramów model językowy według jednego polecenia. Nazwy uczelni sprowadziliśmy do 22 grup zgodnych z Ekonomicznymi Losami Absolwentów.</p>
+    <p><b>Audyt.</b> Trzech niezależnych audytorów porównało 300 losowych rekordów z oryginałami.</p>
+    <p><b>Prywatność.</b> Publikujemy wyłącznie dane zbiorcze. Grupy poniżej 5 osób pomijamy. Nie pokazujemy wyników pojedynczych kancelarii. Dane identyfikujące przechowujemy osobno i usuniemy je do 30 czerwca 2027 r.</p>
+    <p><b>Konflikt interesów.</b> Autor jest partnerem DSK Kancelaria, która jest w badanej próbie i wśród kancelarii wyróżnionych w rekomendacjach „Rzeczpospolitej”. Została zaklasyfikowana według tych samych reguł co pozostałe kancelarie.</p>
+  </div><div>
+    <div class="panel"><h3>Trafność ekstrakcji w audycie</h3><div class="scroll"><table><thead><tr><th>Pole</th><th class="n">Trafność</th><th class="n">95% przedział</th></tr></thead><tbody id="aud"></tbody></table></div></div>
+    <div class="panel" style="margin-top:14px"><h3>Odporność wyniku</h3><div class="scroll"><table><thead><tr><th>Wariant</th><th class="n">UW</th><th class="n">UJ</th><th class="n">UAM</th><th class="n">ALK</th></tr></thead><tbody id="odp"></tbody></table></div><p class="note">Wynik na 1000 absolwentów po wyłączeniu poszczególnych źródeł. Kolejność czołówki się nie zmienia.</p></div>
+    <div class="panel" style="margin-top:14px"><h3>Źródła rekordów z uczelnią</h3><div id="src"></div></div>
+  </div></div>
+  <h3 style="margin-top:24px">Słowniczek</h3>
+  <dl>
+    <dt>Ekonomiczne Losy Absolwentów</dt><dd>rządowy system monitorowania zarobków i bezrobocia absolwentów na podstawie danych ZUS; źródło liczby absolwentów prawa każdej uczelni.</dd>
+    <dt>Na 1000 absolwentów</dt><dd>liczba młodszych prawników w dużych kancelariach na 1000 absolwentów prawa danej uczelni z lat 2014–2024.</dd>
+    <dt>Przedział ufności</dt><dd>zakres, w którym z 95-procentowym prawdopodobieństwem leży prawdziwa wartość wskaźnika; liczony metodą losowania kancelarii ze zwracaniem.</dd>
+    <dt>ARWU</dt><dd>Academic Ranking of World Universities, tzw. ranking szanghajski.</dd>
+    <dt>LL.M.</dt><dd>Master of Laws, roczne studia prawnicze drugiego stopnia, zwykle za granicą.</dd>
+    <dt>Szkoła prawa obcego</dt><dd>program wprowadzający do prawa innego kraju prowadzony przez polską uczelnię we współpracy z uczelnią zagraniczną.</dd>
+    <dt>Tier 1</dt><dd>najwyższy próg w rankingu praktyk The Legal 500.</dd>
+    <dt>Wielka Czwórka</dt><dd>PwC, Deloitte, EY i KPMG; ich kancelarie prawne wyłączyliśmy z badania.</dd>
+  </dl>
+</div></section>
+
+<section class="ch band" id="poufne" hidden style="background:light-dark(#fffbeb,#211a08);border-top:4px solid var(--warn)"><div class="in">
+  <div class="kick" style="color:var(--warn)">Wersja testowa · tylko dla autora</div>
+  <h2>Profile i porównanie kancelarii</h2>
+  <p>Profile <span id="npub">kilkudziesięciu</span> kancelarii na tle rynku, porównanie kancelarii obok siebie i pełna tabela są w osobnej zakładce. Profil pojedynczej kancelarii można jej przekazać na jej prośbę, a za jej zgodą opublikować.</p>
+  <p><a class="cta" href="kancelarie.html">Otwórz zakładkę „Kancelarie” →</a></p>
+</div></section>
+
+<footer class="band"><div class="in">
+  <div><b>Big Law PL 2026</b><p>Raport roboczy, wersja do weryfikacji. Dane z listopada i grudnia 2026 r. Wyłącznie dane zbiorcze, grupy co najmniej 5 osób.</p></div>
+  <div><b>Projekt</b><p><a href="https://michaljackowski.com/pl/nauka/big-law-pl/">Nota informacyjna</a><br>Kontakt: mjackowski@swps.edu.pl</p></div>
+  <div><b>Źródła</b><p>Strony kancelarii, The Legal 500, dane od kancelarii za ich zgodą, Ekonomiczne Losy Absolwentów, Ministerstwo Sprawiedliwości, ShanghaiRanking (ARWU 2025), Ranking Kancelarii Prawniczych „Rzeczpospolitej”.</p></div>
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const f=x=>x==null?"–":String(x).replace(".",",");const pct=x=>x==null?"–":f(x)+"%";const fmt=x=>Number(x).toLocaleString("pl-PL");
+const $=id=>document.getElementById(id);
+const U=u=>({"Łazarski":"Uczelnia Łazarskiego","zagraniczna":"uczelnie zagraniczne"}[u]||u);
+const SN={partner:"Partner",counsel:"Counsel",senior_associate:"Senior associate",associate:"Associate",junior:"Junior",aplikant:"Aplikant"};
+function scatter(box,pts,xk,yk,xl,yl,xmin,xmax,xfmt){const draw=()=>{const W=box.clientWidth,H=box.clientHeight,m={l:48,r:18,t:18,b:42};const ymax=50;
+  const X=v=>m.l+(v-xmin)/(xmax-xmin)*(W-m.l-m.r),Y=v=>H-m.b-(v/ymax)*(H-m.t-m.b);let s=`<svg viewBox="0 0 ${W} ${H}">`;
+  for(const t of [0,10,20,30,40,50])s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/><text x="${m.l-8}" y="${Y(t)+4}" text-anchor="end" font-size="12" fill="var(--sub)">${t}</text>`;
+  const st=(xmax-xmin)/4;for(let i=0;i<=4;i++){const t=xmin+st*i;s+=`<text x="${X(t)}" y="${H-m.b+18}" text-anchor="middle" font-size="12" fill="var(--sub)">${xfmt(t)}</text>`}
+  s+=`<text x="${W-m.r}" y="${H-6}" text-anchor="end" font-size="12" fill="var(--sub)">${xl}</text><text x="${m.l}" y="${m.t-6}" font-size="12" fill="var(--sub)">${yl}</text>`;
+  for(const p of pts){const big=p.u==="UW";s+=`<circle cx="${X(p[xk])}" cy="${Y(p[yk])}" r="${big?7:5}" fill="${big?"var(--brand)":"var(--acc)"}"/>`}
+  // podpisy bez nachodzenia: dla każdej kropki próbujemy czterech pozycji, zajęte pomijamy (pełne dane są w tabeli obok)
+  const zaj=pts.map(p=>({x0:X(p[xk])-6,x1:X(p[xk])+6,y0:Y(p[yk])-6,y1:Y(p[yk])+6}));const kol=(a,b)=>a.x0<b.x1&&a.x1>b.x0&&a.y0<b.y1&&a.y1>b.y0;
+  for(const p of [...pts].sort((a,b)=>b[yk]-a[yk])){const t=p.u,w=t.length*7+4,cx=X(p[xk]),cy=Y(p[yk]);
+    const opcje=[[cx+9,cy+4,"start"],[cx-9,cy+4,"end"],[cx,cy-10,"middle"],[cx,cy+18,"middle"]];
+    for(const [tx,ty,an] of opcje){const x0=an==="start"?tx:an==="end"?tx-w:tx-w/2,b={x0,x1:x0+w,y0:ty-11,y1:ty+3};
+      if(b.x0<m.l||b.x1>W-2||b.y0<0||b.y1>H-m.b)continue;if(zaj.some(z=>kol(z,b)))continue;
+      zaj.push(b);s+=`<text x="${tx}" y="${ty}" text-anchor="${an}" font-size="12" fill="var(--ink)" style="paint-order:stroke;stroke:var(--page);stroke-width:4px">${esc(t)}</text>`;break}}
+  box.innerHTML=s+"</svg>"};const ro=new ResizeObserver(draw);ro.observe(box)}
+// powrót w to samo miejsce: strona buduje treść po wczytaniu danych, więc przeglądarka sama nie odtworzy przewinięcia
+try{history.scrollRestoration="manual"}catch(e){}
+const zapiszPozycje=()=>{try{sessionStorage.setItem("bl_scroll",String(scrollY))}catch(e){}};
+addEventListener("pagehide",zapiszPozycje);document.addEventListener("click",e=>{if(e.target.closest("a[href^='regiony.html'],a[href^='kancelarie.html'],a[href^='uczelnie.html']"))zapiszPozycje()});
+const przywroc=()=>{let y=null;try{y=sessionStorage.getItem("bl_scroll")}catch(e){}if(y!==null&&!location.hash)requestAnimationFrame(()=>requestAnimationFrame(()=>scrollTo(0,+y)))};
+fetch("dane_raportu.json").then(r=>r.json()).then(D=>{
+  const N=D.n,R=D.ranking,RY=D.rynek,K=D.korelacje_spearman;
+  $("kpis").innerHTML=[[fmt(RY.w_bazie),"prawników w bazie"],["70","kancelarii w próbie"],[fmt(RY.z_uczelnia),"z ustaloną uczelnią"],[pct(D.koncentracja.top3),"z trzech uczelni"],["98%","trafność w audycie"]].map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join("");
+  $("t_rz").textContent=fmt(RY.prawnikow_rz);$("t_pr").textContent=fmt(RY.proba_prawnikow);$("t_baza").textContent=`${fmt(RY.w_bazie)} (${Math.round(RY.w_bazie/RY.proba_prawnikow*100)}%)`;$("t_u").textContent=`${fmt(RY.z_uczelnia)} (${Math.round(RY.z_uczelnia/RY.proba_prawnikow*100)}%)`;
+  const lj=[["Prawnicy w 327 kancelariach z rankingu",RY.prawnikow_rz],["Prawnicy w 70 badanych kancelariach",RY.proba_prawnikow],["Prawnicy w naszej bazie",RY.w_bazie],["Prawnicy z ustaloną uczelnią",RY.z_uczelnia]];
+  $("lejek").innerHTML=lj.map(([k,v],i)=>`<div class="hb" style="grid-template-columns:minmax(8em,16em) minmax(0,1fr) 4.5em"><span>${k}</span><div class="bar${i?"":" b2"}" style="width:${v/RY.prawnikow_rz*100}%"></div><span class="v">${fmt(v)}</span></div>`).join("");
+  {const L=D.losy,E=L.ela,mx=L.absolwenci_2014_2024;
+   $("losy").innerHTML=[["Absolwenci prawa 2014–2024",L.absolwenci_2014_2024,""],["Młodsi prawnicy w 327 kancelariach z rankingu (szacunek)",L.mlodsi_rz_szac,` · ${f(L.proc_absolwentow_w_rz)}%`],["Młodsi prawnicy w 70 badanych kancelariach (szacunek)",L.mlodsi_70_szac,` · ${f(L.proc_absolwentow_w_70)}%`]].map(([k,v,p],i)=>`<div class="hb" style="grid-template-columns:minmax(8em,17em) minmax(0,1fr) 6.5em"><span>${k}</span><div class="bar${i?"":" b2"}" style="width:${Math.max(.8,v/mx*100)}%"></div><span class="v">${fmt(v)}${p}</span></div>`).join("");
+   $("l_udz").textContent=f(L.udzial_mlodszych)+"%";$("l_abs").textContent=fmt(L.absolwenci_2014_2024);$("l_rzf").textContent=L.rz_firm;$("l_rzp").textContent=fmt(L.rz_prawnikow);$("l_ml").textContent=fmt(L.mlodsi_rz_szac);$("l_proc").textContent=f(L.proc_absolwentow_w_rz)+"%";
+   $("l_pr").textContent=f(E.P_CZY_PRACA)+"%";$("l_et").textContent=f(E.P_CZY_ETAT)+"%";$("l_sa").textContent=f(E.P_CZY_SAMOZ)+"%";$("l_ms").textContent=f(L.ms_przystepuje_proc)+"%";$("l_kirp").textContent=fmt(Math.round(L.kirp_wpisow/500)*500);$("l_st").textContent=f(E.P_PROC_STUDIA)+"%";$("l_dr").textContent=f(E.P_PROC_DOKTORANCKIE)+"%";}
+  {const w=D.ranking.find(x=>x.u==="UW");document.querySelectorAll(".pUW").forEach(e=>e.textContent=`${w.mlodsi} młodszych prawników z dyplomem UW na ${fmt(w.ela)} absolwentów to ${f(w.na1000)} na 1000, czyli mniej więcej co ${Math.round(1000/w.na1000)}`);
+   const g=D.udzial_grupy.find(x=>x.u==="UW");if(g)$("uw70").textContent=pct(g["70"]);
+   const ty=u=>(D.typ.find(x=>x.u===u)||{}).miedzynarodowa;$("uwmi").textContent=pct(ty("UW"));$("uammi").textContent=pct(ty("UAM"));}
+  fetch("kancelarie_pub.json").then(r=>r.ok?r.json():null).then(k=>{if(k)$("npub").textContent=k.length}).catch(()=>{});
+  {const K=D.drugi_kierunek;if(K){const o=K.ogolem;$("dk_h").textContent=`Drugi kierunek: ${pct(o.proc)} prawników studiowało coś poza prawem, najczęściej ekonomię`;
+   const mx=Math.max(...K.kategorie.map(k=>k.proc));
+   $("dk_kat").innerHTML=K.kategorie.map((k,i)=>`<div class="hb" style="grid-template-columns:minmax(9em,17em) minmax(0,1fr) 3.6em"><span>${esc(k.k)}</span><div class="bar${i?"":" b2"}" style="width:${k.proc/mx*100}%"></div><span class="v">${pct(k.proc)}</span></div>`).join("");
+   const wr=(l,x)=>`<tr><td>${l}</td><td class="n">${fmt(x.n)}</td><td class="n">${pct(x.proc)}</td><td class="n">${pct(x.ekon)}</td></tr>`;
+   $("dk_tab").innerHTML=wr("<b>Wszyscy</b>",o)+Object.entries(K.stanowiska).map(([g,x])=>wr(g[0].toUpperCase()+g.slice(1),x)).join("")+wr("Kancelarie polskie",K.typ.polska)+wr("Kancelarie międzynarodowe",K.typ.miedzynarodowa);
+   const mu=Math.max(...K.uczelnie.map(x=>x.proc||0));
+   $("dk_ucz").innerHTML=K.uczelnie.map(x=>`<div class="hb"><span>${esc(U(x.u))}</span><div class="bar" style="width:${(x.proc||0)/mu*100}%"></div><span class="v">${pct(x.proc)}</span></div>`).join("");}}
+  $("poza").textContent=(D.kancelarie_poza||[]).join(", ");
+  $("lCo").textContent=Math.round(1000/((R.find(x=>x.u==="UW")||{}).na1000||1000));
+  const loc=D.regiony;const r=u=>R.find(x=>x.u===u)||{};
+  $("exec").innerHTML=[[f(r("UW").na1000),"młodszych prawników z UW na 1000 absolwentów"],[pct(D.sklad_grupy["top 10"].UW),"absolwentów UW w 10 największych kancelariach"],[pct(loc["Poznań"].lokalna_udzial),"absolwentów UAM w kancelariach z Poznania"],[pct(D.koncentracja.top3),"prawników z trzech uczelni"]].map(([b,s])=>`<div><div class="big">${b}</div><div class="note">${s}</div></div>`).join("");
+  const el=D.elita,eR=el["rekomendacje „Rzeczpospolitej” 2025"],eL=el["Tier 1 Legal 500 (2026)"];
+  $("execlist").innerHTML=[`Mniej więcej co 23. absolwent prawa UW z lat 2014–2024 pracuje dziś jako młodszy prawnik w dużej kancelarii. Wynik UW (${f(r("UW").na1000)} na 1000) jest prawie dwa razy wyższy niż UJ (${f(r("UJ").na1000)}) i UAM (${f(r("UAM").na1000)}).`,
+   `Akademia Leona Koźmińskiego i UKSW mają wyższy wynik niż duże wydziały regionalne: na 1000 swoich absolwentów mają w dużych kancelariach odpowiednio ${f(r("ALK").na1000)} i ${f(r("UKSW").na1000)} młodszych prawników, a UWr ${f(r("UWr").na1000)} i UŚ ${f(r("UŚ").na1000)}. Absolwent tych mniejszych uczelni częściej trafia do dużej kancelarii niż absolwent dużego uniwersytetu regionalnego.`,
+   `W dziesięciu największych kancelariach absolwenci UW to ${pct(D.sklad_grupy["top 10"].UW)} prawników, w całej grupie 70 kancelarii ${pct(D.sklad_grupy["wszystkie 70"].UW)}.`,
+   `Polska i zagraniczna ocena kancelarii nagradzają inne zespoły: w praktykach z najwyższego progu Legal 500 absolwenci UW to ${pct(eL.elita.UW)}, a w praktykach wyróżnionych przez „Rzeczpospolitą” ${pct(eR.elita.UW)}.`,
+   `Lokalny wydział dominuje w swoim regionie: UAM ma ${pct(loc["Poznań"].lokalna_udzial)} prawników kancelarii poznańskich, UŚ ${pct(loc["Śląsk"].lokalna_udzial)} śląskich, UJ ${pct(loc["Kraków"].lokalna_udzial)} krakowskich.`,
+   `Trzy uczelnie wykształciły ${pct(D.koncentracja.top3)} prawników dużych kancelarii. W USA czternaście najlepszych szkół prawa wykształciło 36%.`,
+   `Co siódmy partner ma doktorat, a co dwudziesty pełny stopień z uczelni z pierwszej setki rankingu szanghajskiego.`,
+   `Wynik uczelni w dużych kancelariach silniej wiąże się z zarobkami jej absolwentów (współczynnik ${f(K.ela_zarobki)}) niż ze zdawalnością egzaminów na aplikacje (${f(K.ms_zdawalnosc)}).`].map(t=>`<li>${t}</li>`).join("");
+  const MAX=60,P=v=>Math.min(100,v/MAX*100);
+  $("rank").innerHTML=`<div class="ax"><span></span><div class="ticks">${[0,10,20,30,40,50,60].map(t=>`<span style="left:${P(t)}%">${t}</span>`).join("")}</div><span></span></div>`+R.map((x,i)=>`<div class="row${i?"":" lead"}"><span>${esc(U(x.u))}</span><div class="trk"><span class="ci" style="left:${P(x.lo)}%;width:${P(x.hi)-P(x.lo)}%"></span><span class="dot" style="left:${P(x.na1000)}%"></span></div><span class="v"><b>${f(x.na1000)}</b> <small>n=${x.mlodsi}</small></span></div>`).join("");
+  const W=D.warianty;$("war").innerHTML=R.slice(0,10).map(x=>`<tr><td>${esc(U(x.u))}</td>${["10","25","50","70"].map(k=>`<td class="n">${f(W[k].uczelnie[x.u]?.v)}</td>`).join("")}</tr>`).join("");
+  $("raw").innerHTML=D.udzial_grupy.map(x=>`<tr><td>${esc(U(x.u))}</td><td class="n">${fmt(x.n70)}</td>${["10","25","50","70"].map(k=>`<td class="n">${pct(x[k])}</td>`).join("")}</tr>`).join("");
+  ["10","25","50","70"].forEach(k=>$("ng"+k).textContent=fmt(D.n_grupy[k]));
+  $("grtab").innerHTML=D.udzial_grupy.map(x=>`<tr><td>${esc(U(x.u))}</td>${["10","25","50","70"].map(k=>`<td class="n">${pct(x[k])}</td>`).join("")}</tr>`).join("");
+  $("szansa").innerHTML=R.slice(0,12).map(x=>`<tr><td>${esc(U(x.u))}</td><td class="n">${fmt(x.mlodsi)}</td><td class="n">${fmt(x.ela)}</td><td class="n">${f(x.na1000)}</td><td class="n">${Math.round(1000/x.na1000)}. absolwent</td></tr>`).join("");
+  const C=["var(--brand)","var(--acc)","#6bd48d","var(--pale)","var(--warn)"];
+  const stk=(lab,s)=>`<div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;gap:8px;font-size:14px"><b>${esc(lab)}</b><span class="note">${fmt(s.n)} osób</span></div><div class="stack">${["UW","UJ","UAM","inne_pl","zagr"].map((k,i)=>`<i style="width:${s[k]||0}%;background:${C[i]}"></i>`).join("")}</div><div class="note" style="margin-top:3px">UW ${pct(s.UW)} · UJ ${pct(s.UJ)} · UAM ${pct(s.UAM)} · pozostałe polskie ${pct(s.inne_pl)} · zagraniczne ${pct(s.zagr)}</div></div>`;
+  $("sklad").innerHTML=Object.entries(D.sklad_grupy).map(([k,s])=>stk(k==="wszystkie 70"?"Wszystkie 70 kancelarii":k.replace("top","Największe"),s)).join("");
+  $("elita").innerHTML=Object.entries(el).map(([k,v])=>stk(`Elita: ${k}`,v.elita)+stk(`Pozostali: ${k}`,v.reszta)).join("");
+  $("elitatyp").innerHTML=Object.entries(D.elita_typ).flatMap(([k,v])=>[["polska","krajowe"],["miedzynarodowa","międzynarodowe"]].map(([t,l])=>`<tr><td>${esc(k)}</td><td>${l}</td><td class="n">${v[t].firm}</td><td class="n">${fmt(v[t].n)}</td><td class="n">${pct(v[t].UW)}</td><td class="n">${pct(v[t].UJ)}</td><td class="n">${pct(v[t].UAM)}</td></tr>`)).join("");
+  $("elitatab").innerHTML=Object.entries(D.elita_udzialy).map(([k,v])=>`<h3 style="margin-top:18px">Uczelnie w praktykach elitarnych: ${esc(k)}</h3><div class="scroll"><table><thead><tr><th>Uczelnia</th><th class="n">Elita razem</th><th class="n">Elita w kancelariach krajowych</th><th class="n">Elita w kancelariach międzynarodowych</th><th class="n">Pozostali prawnicy</th></tr></thead><tbody>${v.uczelnie.map(x=>`<tr><td>${esc(U(x.u))}</td><td class="n">${pct(x.elita)}</td><td class="n">${pct(x.elita_krajowe)}</td><td class="n">${pct(x.elita_miedzynarodowe)}</td><td class="n">${pct(x.reszta)}</td></tr>`).join("")}</tbody><tfoot><tr><td class="note">Liczba osób</td>${["elita","elita_krajowe","elita_miedzynarodowe","reszta"].map(g=>`<td class="n note">${fmt(v.n[g])}</td>`).join("")}</tr></tfoot></table></div>`).join("")+`<div class="how"><b>Jak czytać.</b> Odsetek absolwentów danej uczelni wśród prawników praktyk elitarnych (razem oraz osobno w kancelariach krajowych i międzynarodowych) i wśród pozostałych prawników z ustaloną uczelnią i praktyką. Kreska oznacza grupę poniżej 5 osób. W rekomendacjach „Rzeczpospolitej” elita w kancelariach międzynarodowych to tylko 48 osób z jednej kancelarii, więc ta kolumna jest mało miarodajna.</div>`;
+  $("rp_uw").textContent=pct(D.reszta_typ.polska.UW);$("rm_uw").textContent=pct(D.reszta_typ.miedzynarodowa.UW);
+  $("dsknote").textContent=`DSK Kancelaria, w której autor jest partnerem, ma wyróżnienia „Rzeczpospolitej” w grupach: ${D.elita_dsk.join(", ")}. Została zaliczona do elity według tej samej reguły co pozostałe kancelarie.`;
+  $("lok").innerHTML=Object.entries(loc).sort((a,b)=>b[1].n-a[1].n).map(([k,l])=>`<div style="margin-bottom:10px"><div style="font-size:14px"><b>${esc(k)}</b> · lokalna uczelnia: ${esc(l.lokalna)} <span class="note">(${fmt(l.n)} osób)</span></div><div class="hb"><span>w regionie</span><div class="bar" style="width:${l.lokalna_udzial}%"></div><span class="v">${pct(l.lokalna_udzial)}</span></div><div class="hb"><span>w kraju</span><div class="bar b2" style="width:${l.lokalna_udzial_kraj}%"></div><span class="v">${pct(l.lokalna_udzial_kraj)}</span></div></div>`).join("");
+  $("mig").innerHTML=D.migracja.map(m=>`<tr><td>${esc(U(m.u))}</td><td class="n">${pct(m.w_warszawie)}</td><td class="n">${pct(m.w_miescie_uczelni)}</td></tr>`).join("");
+  $("typ").innerHTML=D.typ.filter(t=>t.u!=="zagraniczna").map(t=>`<div style="margin-bottom:8px"><div style="font-size:14px"><b>${esc(U(t.u))}</b></div><div class="hb"><span>międzynarodowe</span><div class="bar" style="width:${(t.miedzynarodowa||0)*1.6}%"></div><span class="v">${pct(t.miedzynarodowa)}</span></div><div class="hb"><span>polskie</span><div class="bar b2" style="width:${(t.polska||0)*1.6}%"></div><span class="v">${pct(t.polska)}</span></div></div>`).join("");
+  $("typn").textContent=`Prawnicy z ustaloną uczelnią: w kancelariach polskich ${fmt(RY.typ.polska.uczelnia)}, w międzynarodowych ${fmt(RY.typ.miedzynarodowa.uczelnia)}.`;
+  const HU=["UW","UJ","UAM","UWr","UKSW","ALK","UŚ","UG"];
+  $("heath").innerHTML=`<tr><th>Praktyka</th><th class="n">Osób</th>${HU.map(u=>`<th class="n">${u}</th>`).join("")}</tr>`;
+  const col=v=>v==null?"transparent":v>=1?`color-mix(in srgb,var(--acc) ${Math.min(70,(v-1)*90)}%,transparent)`:`color-mix(in srgb,#e88 ${Math.min(70,(1-v)*110)}%,transparent)`;
+  $("heatb").innerHTML=D.praktyki_top5.map(p=>`<tr><td>${esc(p.praktyka)}</td><td class="n">${fmt(p.n)}</td>${HU.map(u=>`<td class="c" style="background:${col(p.lift[u])}">${p.lift[u]==null?"":f(p.lift[u].toFixed(2))}</td>`).join("")}</tr>`).join("");
+  const PR=D.profil,PC=["var(--brand)","var(--acc)","#6bd48d","var(--pale)"],cech=[["llm","LL.M."],["spo","Szkoła prawa obcego"],["zagr","Pełne studia za granicą"],["wymiana","Wymiana studencka"],["dr","Doktorat"],["top100","Stopień z pierwszej setki ARWU"],["ekon","Drugi kierunek ekonomiczny"]];
+  $("prof").innerHTML=cech.map(([k,l])=>`<div style="margin-bottom:10px"><div style="font-size:14px;font-weight:700">${l}</div>${PR.map((s,i)=>`<div class="hb" style="padding:2px 0;border:0"><span class="note">${SN[s.stanowisko]}</span><div class="bar" style="background:${PC[i]};width:${(s[k]||0)*4}%"></div><span class="v">${pct(s[k])}</span></div>`).join("")}</div>`).join("");
+  $("adw").innerHTML=D.adw_radca.map(x=>`<div class="hb"><span>${esc(U(x.u))}</span><div class="bar" style="width:${x.adwokaci}%"></div><span class="v">${pct(x.adwokaci)}</span></div>`).join("");$("adwog").textContent=pct(D.adw_radca_ogolem);
+  $("part").innerHTML=D.kariera.filter(k=>k.partnerzy!=null&&k.u!=="zagraniczna").map(k=>`<div class="hb"><span>${esc(U(k.u))}</span><div class="bar b2" style="width:${k.partnerzy*2.5}%"></div><span class="v">${pct(k.partnerzy)}</span></div>`).join("");
+  $("st").innerHTML=["partner","counsel","senior_associate","associate","junior","aplikant"].map(k=>D.stopnie_stanowisko.find(s=>s.stanowisko===k)).filter(Boolean).map(s=>`<tr><td>${SN[s.stanowisko]}</td><td class="n">${pct(s.doktorat)}</td><td class="n">${pct(s.habilitacja)}</td><td class="n">${pct(s.studia_zagr)}</td><td class="n">${pct(s.top100_stopien)}</td></tr>`).join("");
+  $("stg").innerHTML=D.stopnie_ranga.map(s=>`<tr><td>${esc(s.grupa==="top 10"?"10 największych":s.grupa==="11–25"?"miejsca 11–25":"miejsca 26–70")}</td><td class="n">${pct(s.studia_zagr)}</td><td class="n">${pct(s.wymiana)}</td><td class="n">${pct(s.top100)}</td><td class="n">${pct(s.doktorat)}</td></tr>`).join("");
+  const mx=Math.max(...D.top100_uczelnie.map(t=>t.n));
+  $("t100").innerHTML=D.top100_uczelnie.slice(0,13).map(t=>`<div class="hb" style="grid-template-columns:minmax(8em,15em) minmax(0,1fr) 3em"><span>${esc(t.u.replace("The University of ","University of "))}</span><div class="bar" style="width:${t.n/mx*100}%"></div><span class="v">${t.n}</span></div>`).join("");
+  {const box=$("lin"),Y=D.roczniki,ser=[["UW","var(--brand)"],["UJ","var(--acc)"],["UAM","#6bd48d"],["niepubl","var(--warn)"]];const draw=()=>{const W=box.clientWidth,H=box.clientHeight,m={l:44,r:90,t:16,b:40};const X=i=>m.l+i/(Y.length-1)*(W-m.l-m.r),YY=v=>H-m.b-(v/60)*(H-m.t-m.b);let s=`<svg viewBox="0 0 ${W} ${H}">`;
+    for(const t of [0,20,40,60])s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${YY(t)}" y2="${YY(t)}" stroke="var(--line)"/><text x="${m.l-8}" y="${YY(t)+4}" text-anchor="end" font-size="12" fill="var(--sub)">${t}%</text>`;
+    Y.forEach((o,i)=>s+=`<text x="${X(i)}" y="${H-m.b+18}" text-anchor="middle" font-size="12" fill="var(--sub)">${esc(o.okres)}</text>`);
+    for(const [k,c] of ser){const pts=Y.map((o,i)=>o[k]==null?null:[X(i),YY(o[k])]).filter(Boolean);if(!pts.length)continue;s+=`<polyline fill="none" stroke="${c}" stroke-width="3" points="${pts.map(p=>p.join(",")).join(" ")}"/>`+pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${c}"/>`).join("");const l=pts[pts.length-1];s+=`<text x="${l[0]+8}" y="${l[1]+4}" font-size="12" fill="var(--ink)">${k==="niepubl"?"niepubliczne":k}</text>`}
+    box.innerHTML=s+"</svg>"};const ro=new ResizeObserver(draw);ro.observe(box)}
+  $("rokp").innerHTML=D.rok_podaje.map(x=>`<div class="hb"><span>${esc(x.u)}</span><div class="bar b2" style="width:${x.proc}%"></div><span class="v">${x.proc}%</span></div>`).join("");
+  scatter($("scms"),D.ms_vs_bl.map(x=>({u:x.u.replace("Uczelnia Łazarskiego","Łazarski"),x:x.zdawalnosc,y:x.na1000})),"x","y","zdawalność egzaminów na aplikacje","młodsi prawnicy w dużych kancelariach na 1000 absolwentów",40,85,t=>Math.round(t)+"%");
+  $("elatab").innerHTML=D.kontekst.filter(k=>k.ela_zarobki).sort((a,b)=>b.ela_zarobki-a.ela_zarobki).map(k=>`<tr><td>${esc(U(k.u))}</td><td class="n">${fmt(Math.round(k.ela_zarobki))} zł</td><td class="n">${f(k.na1000)}</td></tr>`).join("");
+  $("ms24").innerHTML=D.ms_przystepujacy_2024.slice(0,14).map(x=>`<tr><td>${esc(U(x.u))}</td><td class="n">${fmt(x.absolwenci_2024)}</td><td class="n">${fmt(x.przystapili)}</td><td class="n">${f(x.odsetek)}%</td></tr>`).join("");
+  scatter($("scela"),D.kontekst.filter(k=>k.ela_zarobki).map(k=>({u:k.u,x:k.ela_zarobki,y:k.na1000})),"x","y","średnie miesięczne wynagrodzenie brutto absolwentów prawa (bez B2B)","młodsi prawnicy w dużych kancelariach na 1000 absolwentów",3600,6800,t=>fmt(Math.round(t/100)*100)+" zł");
+  $("kor").innerHTML=[["zarobki absolwentów",K.ela_zarobki],["ryzyko bezrobocia absolwentów",K.ela_wwb],["zdawalność egzaminów na aplikacje",K.ms_zdawalnosc],["liczba absolwentów wydziału",K.ela]].map(([s,v])=>`<div><div class="big" style="font-size:38px">${f(v)}</div><div class="note">${s}</div></div>`).join("");
+  {const box=$("krz"),Kz=D.krzywa;const draw=()=>{const W=box.clientWidth,H=box.clientHeight,m={l:44,r:18,t:16,b:40};const X=i=>m.l+(i-1)/(Kz.length-1)*(W-m.l-m.r),Y=v=>H-m.b-(v/100)*(H-m.t-m.b);let s=`<svg viewBox="0 0 ${W} ${H}">`;
+    for(const t of [0,25,50,75,100])s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/><text x="${m.l-8}" y="${Y(t)+4}" text-anchor="end" font-size="12" fill="var(--sub)">${t}%</text>`;
+    s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(80)}" y2="${Y(80)}" stroke="var(--warn)" stroke-dasharray="4 4"/><text x="${W-m.r}" y="${Y(80)-6}" text-anchor="end" font-size="12" fill="var(--warn)">80% prawników</text>`;
+    s+=`<polyline fill="none" stroke="var(--brand)" stroke-width="3" points="${Kz.map(k=>X(k.i)+","+Y(k.skum)).join(" ")}"/>`;
+    Kz.forEach((k,j)=>{s+=`<circle cx="${X(k.i)}" cy="${Y(k.skum)}" r="4" fill="var(--acc)"/>`;if(j<5)s+=`<text x="${X(k.i)+6}" y="${Y(k.skum)+16}" font-size="12" fill="var(--ink)">${esc(k.u)}</text>`});
+    s+=`<text x="${W-m.r}" y="${H-6}" text-anchor="end" font-size="12" fill="var(--sub)">kolejne uczelnie (1–20)</text>`;box.innerHTML=s+"</svg>"};const ro=new ResizeObserver(draw);ro.observe(box)}
+  const FK=D.firmy_koncentracja,rz_=Object.entries(FK.rozklad_top1),mf=Math.max(...rz_.map(x=>x[1]));
+  const lab=k=>k.replace("(","").replace("]","").replace(", ","–")+"%";
+  $("fk").innerHTML=rz_.map(([k,v])=>`<div class="hb"><span>${lab(k)}</span><div class="bar" style="width:${v/mf*100}%"></div><span class="v">${v}</span></div>`).join("");
+  $("fkn").textContent=`Liczba kancelarii według udziału uczelni, która ma w nich najwięcej absolwentów (kancelarie z co najmniej 20 osobami z ustaloną uczelnią, ${FK.n_firm} firm). W typowej kancelarii dominująca uczelnia ma ${f(FK.mediana_top1)}% zespołu, a w ${FK.firmy_top1_ponad_50} kancelariach ponad połowę.`;
+  $("domtab").innerHTML=D.dominujace.uczelnie.map(x=>`<tr><td>${esc(U(x.u))}</td><td class="n">${x.firm}</td><td class="n">${x.krajowe}</td><td class="n">${x.miedzynarodowe}</td><td class="n">${f(x.mediana_udzialu)}%</td><td class="n">${x.min}–${x.max}%</td></tr>`).join("")+`<tr><td class="note">Razem</td><td class="n note">${D.dominujace.n_firm}</td><td colspan="4"></td></tr>`;
+  $("karty").innerHTML=D.karty.map(k=>`<div class="card"><h3>${esc(U(k.u))} <span>${f(k.na1000)}</span></h3><div class="note">wynik na 1000 absolwentów · ${fmt(k.n)} prawników w bazie</div><p style="margin:8px 0 4px"><b>Gdzie pracują:</b> ${k.regiony.map(x=>`${esc(x.r)} ${pct(x.udzial)}`).join(", ")}; w kancelariach międzynarodowych ${pct(k.miedzynarodowe)}.</p><p style="margin:0 0 4px"><b>Najczęstsze praktyki:</b> ${k.praktyki.map(x=>esc(x.pr)).join(", ")}.</p><p style="margin:0"><b>Kariera:</b> partnerzy ${pct(k.partnerzy)}, LL.M. ${pct(k.llm)}, szkoła prawa obcego ${pct(k.spo)}.</p></div>`).join("");
+  $("aud").innerHTML=[["Uczelnia magisterium","98,0%","95,6–99,1"],["Przypisanie uczelni do grupy","97,6%","95,2–98,9"],["Czy osoba jest prawnikiem","97,6%","95,1–98,8"],["Stanowisko","95,6%","92,6–97,4"],["LL.M.","100%","98,7–100"],["Doktorat","100%","98,7–100"]].map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td></tr>`).join("");
+  $("odp").innerHTML=[["Wszystkie dane",Object.fromEntries(R.map(x=>[x.u,x.na1000]))]].concat(Object.entries(D.odpornosc)).map(([k,v])=>`<tr><td>${esc(k)}</td>${["UW","UJ","UAM","ALK"].map(u=>`<td class="n">${f(v[u])}</td>`).join("")}</tr>`).join("");
+  const SR={strona:"Strony kancelarii",zgoda_kancelarii:"Dane za zgodą kancelarii",legal500:"The Legal 500"},tot=Object.values(N.zrodla).reduce((a,b)=>a+b,0);
+  $("src").innerHTML=Object.entries(N.zrodla).map(([k,v])=>`<div class="hb"><span>${SR[k]||esc(k)}</span><div class="bar" style="width:${v/tot*100}%"></div><span class="v">${fmt(v)}</span></div>`).join("");
+  // KOMENTARZE AUTORA (ton: Michał Jackowski) – liczby wstawiane z danych, żeby tekst nie rozjechał się z wykresami
+  {const L=D.losy,r=u=>R.find(x=>x.u===u)||{},rg=D.regiony,el=D.elita_udzialy,mu=D.miasta_uczelni,mm=m=>mu.find(x=>x.miasto===m)||{},
+    pr=D.profil.find(s=>s.stanowisko==="partner")||{},as=D.profil.find(s=>s.stanowisko==="associate")||{},lift=(p,u)=>{const x=D.praktyki_top5.find(q=>q.praktyka===p);return x&&x.lift[u]},
+    proc=v=>Math.round((v-1)*100),ro=D.roczniki,eRz=el["rekomendacje „Rzeczpospolitej” 2025"],eL5=el["Tier 1 Legal 500 (2026)"],uwE=o=>(o.uczelnie.find(x=>x.u==="UW")||{});
+  const K2={
+   r00:`Zacznijmy od proporcji. Z ${fmt(L.absolwenci_2014_2024)} absolwentów prawa z ostatnich jedenastu lat w kancelariach z rankingu „Rzeczpospolitej” pracuje jako młodszy prawnik mniej więcej ${f(L.proc_absolwentow_w_rz)}%. Reszta nie przepadła. Pracują prawie wszyscy, tylko w małych kancelariach, firmach, sądach i administracji. Ten raport opisuje więc szczyt piramidy, a nie cały zawód. Warto o tym pamiętać przy każdej kolejnej liczbie.`,
+   r01:`Jeśli masz na ten raport minutę, przeczytaj tylko tę stronę. Resztę napisałem po to, żeby każdą z tych liczb dało się sprawdzić i rozłożyć na czynniki.`,
+   r02:`Wynik UW mnie nie zaskoczył. Skala już tak. ${f(r("UW").na1000)} na 1000 absolwentów to prawie dwa razy więcej niż UJ (${f(r("UJ").na1000)}) i UAM (${f(r("UAM").na1000)}). Tych dwóch uczelni nie da się od siebie odróżnić, bo ich przedziały ufności w dużej części się pokrywają. Ciekawsze jest to, co dzieje się niżej. ALK i UKSW, choć mają mniejsze wydziały, mają wyższy wynik niż duże uniwersytety regionalne. Z Wrocławia do dużej kancelarii trafia mniej więcej co ${Math.round(1000/r("UWr").na1000)}. absolwent, z Katowic co ${Math.round(1000/r("UŚ").na1000)}.`,
+   r03:`Im wyżej w hierarchii rynku, tym bardziej warszawski dyplom. W dziesięciu największych kancelariach absolwenci UW to ${f(D.sklad_grupy["top 10"].UW)}% zespołu. Najbardziej zaskoczyło mnie jednak zestawienie dwóch rankingów. Legal 500 nagradza zespoły, w których absolwenci UW to ${f(uwE(eL5).elita)}%. „Rzeczpospolita” wyróżnia praktyki, w których jest ich tylko ${f(uwE(eRz).elita)}%, mniej niż w całym rynku. To dwie różne definicje elity i dobrze, że istnieją obie.`,
+   r04:`Mapa pokazuje coś, co w branży wszyscy czują, ale mało kto policzył. Warszawa wciąga absolwentów z całego kraju: z Łodzi trafia tu ${f(mm("Łódź").warszawa)}% tych, którzy dostali się do dużych kancelarii, z Lublina ${f(mm("Lublin").warszawa)}%. Poznań, Kraków i Wrocław mają jednak własne, silne rynki. W Poznaniu zostaje ${f(mm("Poznań").zostaje)}% absolwentów UAM, a we Wrocławiu ${f(mm("Wrocław").zostaje)}% absolwentów UWr. Lokalny wydział wygrywa u siebie, i to wyraźnie.`,
+   r05:`Kancelarie międzynarodowe i krajowe to w praktyce dwa różne rynki pracy. W międzynarodowych prawie sześciu na dziesięciu prawników skończyło UW. W krajowych trzy największe wydziały mają zbliżone udziały, a UAM jest tam niemal tak silny jak UJ.`,
+   r06:`Tu dane łamią obraz jednego rynku. UW jest najmocniejszy tam, gdzie liczą się transakcje i kapitał: na rynkach kapitałowych ma o ${proc(lift("Rynki kapitałowe","UW"))}% więcej prawników, niż wynikałoby z jego udziału. W sporach, prawie pracy, zamówieniach publicznych i life sciences mocniej wypadają UAM i UJ. Absolwent UAM w zamówieniach publicznych to niemal dwa razy częstszy widok niż przeciętnie.`,
+   r07:`Partnerzy to inne pokolenie i trochę inne wykształcenie. Doktorat ma ${f(pr.dr)}% partnerów, pełne studia za granicą ${f(pr.zagr)}%. Wśród associate to odpowiednio ${f(as.dr)}% i ${f(as.zagr)}%. Nie wiem jeszcze, czy to przepis na awans, czy po prostu efekt czasu. Doktorat i LL.M. robi się zwykle już w trakcie kariery.`,
+   r08:`Czołowe uczelnie świata są w polskim Big Law rzadkością. Pełny stopień z pierwszej setki rankingu szanghajskiego ma ${f(pr.top100)}% partnerów. Na liście uczelni dominują wymiany i szkoły prawa niemieckiego, a nie Harvard czy Cambridge. Ciekawszy okazał się drugi kierunek. Studia poza prawem ma ${pct((D.drugi_kierunek||{ogolem:{}}).ogolem.proc)} prawników, a ponad połowa z nich wybrała ekonomię, finanse albo zarządzanie. Najczęściej drugi dyplom mają counsel i senior associate (${pct(((D.drugi_kierunek||{}).stanowiska||{})["counsel i senior associate"]?.proc)}), a nie partnerzy. Może to ludzie, którzy budują specjalizację na styku prawa i biznesu, zanim zostaną wspólnikami.`,
+   r09:`Ten rozdział traktuję ostrożnie. Rok ukończenia studiów podaje tylko część prawników i robią to nierówno. Jeden sygnał jest jednak wyraźny: uczelnie niepubliczne rosną. Wśród absolwentów z ostatnich lat mają ${f((ro[ro.length-1]||{}).niepubl)}% prawników dużych kancelarii, a wśród absolwentów z lat 2010–2014 ${f((ro.find(o=>o.okres==="2010–2014")||{}).niepubl)}%.`,
+   r10:`Można by sądzić, że najlepiej zdający egzamin na aplikację trafią do najlepszych kancelarii. Tak nie jest. UJ ma najwyższą zdawalność, a w naszym rankingu jest daleko za UW. ALK zdaje egzaminy wyraźnie słabiej, a do dużych kancelarii trafia częściej niż większość uniwersytetów. Egzamin mierzy wiedzę. Rekrutacja do Big Law mierzy coś więcej.`,
+   r11:`Związek z zarobkami jest silny. Współczynnik ${f(D.korelacje_spearman.ela_zarobki)} oznacza, że uczelnie z dobrze zarabiającymi absolwentami prawie zawsze są też wysoko w naszym rankingu. To nie przypadek: duże kancelarie płacą dobrze i same podnoszą średnią. Pamiętajmy tylko, że te dane pomijają umowy B2B, więc prawdziwe zarobki prawników są wyższe.`,
+   r12:`To bardzo skoncentrowany rynek. Trzy uczelnie dają ${f(D.koncentracja.top3)}% prawników dużych kancelarii. W Stanach czternaście najlepszych szkół prawa daje 36%. W typowej kancelarii jedna uczelnia ma ponad połowę zespołu. Moim zdaniem to mówi więcej o sieciach kontaktów i rekrutacji z polecenia niż o jakości kształcenia.`,
+   r13:`Jeśli wybierasz studia i myślisz o dużej kancelarii, nie musisz jechać do Warszawy. Musisz za to wiedzieć, gdzie chcesz pracować. Lokalny wydział daje najlepszy dostęp do lokalnego rynku. A jeśli celem jest kancelaria międzynarodowa, statystyka mówi jasno: UW.`};
+  for(const [k,v] of Object.entries(K2)){const el_=$("k_"+k);if(el_)el_.innerHTML=`<small>Komentarz autora</small>${v}`}}
+  // MAPA PRZEPŁYWÓW
+  {const C={"Warszawa":[21.01,52.23],"Kraków":[19.94,50.06],"Poznań":[16.93,52.41],"Wrocław":[17.04,51.11],"Gdańsk":[18.65,54.35],"Katowice":[19.02,50.26],"Łódź":[19.46,51.76],"Toruń":[18.6,53.01],"Lublin":[22.57,51.25],"Białystok":[23.16,53.13],"Rzeszów":[22.0,50.04],"Szczecin":[14.55,53.43],"Olsztyn":[20.49,53.78],"Opole":[17.93,50.67],"Zielona Góra":[15.5,51.94]};
+   const PL=[[14.2,53.9],[15.0,54.1],[16.2,54.5],[17.0,54.7],[18.0,54.8],[18.6,54.45],[19.4,54.4],[20.5,54.4],[21.5,54.33],[22.8,54.36],[23.5,54.0],[23.8,53.3],[23.9,52.7],[23.2,52.3],[23.6,51.6],[24.1,50.9],[23.6,50.4],[22.7,49.5],[22.5,49.1],[21.6,49.4],[20.9,49.3],[20.0,49.2],[19.4,49.6],[18.8,49.5],[18.6,49.9],[17.9,50.0],[17.6,50.2],[16.9,50.4],[16.3,50.7],[15.3,50.9],[14.8,51.0],[15.0,51.3],[14.7,51.7],[14.6,52.2],[14.1,52.8],[14.4,53.3],[14.2,53.9]];
+   const MU=Object.fromEntries(D.miasta_uczelni.map(m=>[m.miasto,m])),box=$("mapa");let wyb=null;
+   const nazwyU=u=>u.map(x=>U(x)).join(", ");
+   $("maptab").innerHTML=[...D.miasta_uczelni].sort((a,b)=>b.n-a.n).map(m=>{const inne=D.przeplywy.filter(p=>p.skad===m.miasto&&p.dokad!==m.miasto&&p.dokad!=="Warszawa").sort((a,b)=>b.n-a.n).map(p=>`${esc(p.dokad)} ${Math.round(p.n/m.n*100)}%`).join(", ");return `<tr><td>${esc(m.miasto)}</td><td>${esc(nazwyU(m.uczelnie))}</td><td class="n">${fmt(m.n)}</td><td class="n">${m.miasto==="Warszawa"?pct(m.zostaje):(m.zostaje==null?"0% (brak dużych kancelarii)":pct(m.zostaje))}</td><td class="n">${m.miasto==="Warszawa"?"–":pct(m.warszawa)}</td><td>${inne||"–"}</td></tr>`}).join("");
+   const draw=()=>{const W=box.clientWidth,H=box.clientHeight,pad=24,kx=Math.cos(52*Math.PI/180);
+     const xs=PL.map(p=>(p[0]-14)*kx),ys=PL.map(p=>55-p[1]);const sx=(W-2*pad)/Math.max(...xs),sy=(H-2*pad)/Math.max(...ys),s=Math.min(sx,sy),ox=(W-Math.max(...xs)*s)/2,oy=(H-Math.max(...ys)*s)/2;
+     const P=([lo,la])=>[ox+(lo-14)*kx*s,oy+(55-la)*s];
+     const male=$("mapmale").checked;const fl=D.przeplywy.filter(p=>p.skad!==p.dokad&&C[p.skad]&&C[p.dokad]&&(male||p.n>=10)&&(!wyb||p.skad===wyb));
+     const mx=Math.max(...D.przeplywy.filter(p=>p.skad!==p.dokad).map(p=>p.n));
+     let o=`<svg viewBox="0 0 ${W} ${H}"><defs><marker id="gr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--acc)"/></marker></defs>`;
+     o+=`<polygon points="${PL.map(P).map(p=>p.join(",")).join(" ")}" fill="var(--tint)" stroke="var(--soft)" stroke-width="1.5"/>`;
+     for(const p of fl.sort((a,b)=>b.n-a.n)){const [x1,y1]=P(C[p.skad]),[x2,y2]=P(C[p.dokad]);const dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy)||1;const cx=(x1+x2)/2-dy*0.18,cy=(y1+y2)/2+dx*0.18;
+       const w=1.5+12*Math.sqrt(p.n/mx);const r2=8+3;const ex=x2-dx/len*r2,ey=y2-dy/len*r2;
+       o+=`<path d="M${x1},${y1} Q${cx},${cy} ${ex},${ey}" fill="none" stroke="var(--acc)" stroke-opacity="${wyb?0.85:0.5}" stroke-width="${w}" stroke-linecap="round" marker-end="url(#gr)"><title>${esc(p.skad)} → ${esc(p.dokad)}: ${p.n} osób</title></path>`;
+       if(wyb||p.n>=40)o+=`<text x="${cx}" y="${cy}" font-size="12" text-anchor="middle" fill="var(--ink)" style="paint-order:stroke;stroke:var(--card);stroke-width:4px">${p.n}</text>`}
+     const nmax=Math.max(...D.miasta_uczelni.map(m=>m.n));
+     for(const [m,ll] of Object.entries(C)){const [x,y]=P(ll),u=MU[m];const r=u?6+20*Math.sqrt(u.n/nmax):4;const dim=wyb&&wyb!==m&&!fl.some(p=>p.dokad===m);
+       o+=`<g data-m="${esc(m)}" style="cursor:${u?"pointer":"default"};opacity:${dim?0.35:1}"><circle cx="${x}" cy="${y}" r="${r}" fill="${u?"var(--brand)":"var(--soft)"}" stroke="var(--card)" stroke-width="2"/>`;
+       if(u&&r>=13)o+=`<text x="${x}" y="${y+4}" font-size="11" text-anchor="middle" fill="#fff" font-weight="700">${u.zostaje==null?"0%":Math.round(u.zostaje)+"%"}</text>`;
+       o+=`<text x="${x}" y="${y-r-5}" font-size="12.5" text-anchor="middle" font-weight="700" fill="var(--ink)" style="paint-order:stroke;stroke:var(--card);stroke-width:4px">${esc(m)}</text></g>`}
+     box.innerHTML=o+"</svg>";
+     box.querySelectorAll("g[data-m]").forEach(g=>g.onclick=()=>{const m=g.dataset.m;if(!MU[m])return;wyb=wyb===m?null:m;$("mapsel").textContent=wyb?`Pokazujemy przepływy absolwentów uczelni z miasta ${wyb}. Kliknij ponownie, aby wrócić do całości.`:"Kliknij miasto, aby zobaczyć tylko jego przepływy.";draw()})};
+   $("mapmale").onchange=draw;const ro=new ResizeObserver(draw);ro.observe(box);}
+
+
+  // DIAGRAM PRZEPŁYWU: szczebel kariery -> uczelnia
+  {const S=D.sankey,LG=["Partnerzy","Counsel","Senior associate","Associate","Junior i aplikanci","Bez podanego stanowiska"],RU=["UW","UJ","UAM","UWr","UKSW","UŚ","ALK","pozostałe polskie","zagraniczne"];
+   const sumL=Object.fromEntries(LG.map(g=>[g,S.filter(x=>x.g===g).reduce((a,x)=>a+x.n,0)])),sumR=Object.fromEntries(RU.map(u=>[u,S.filter(x=>x.u===u).reduce((a,x)=>a+x.n,0)]));
+   const tot=Object.values(sumL).reduce((a,b)=>a+b,0),KOL={"UW":"var(--brand)","UJ":"var(--acc)","UAM":"#6bd48d","zagraniczne":"var(--warn)"};
+   $("sankh").innerHTML=`<tr><th>Szczebel</th><th class="n">Osób</th>${RU.map(u=>`<th class="n">${esc(U(u))}</th>`).join("")}</tr>`;
+   $("sankb").innerHTML=LG.map(g=>`<tr><td>${g}</td><td class="n">${fmt(sumL[g])}</td>${RU.map(u=>{const c=(S.find(x=>x.g===g&&x.u===u)||{}).n;return `<td class="n">${c?Math.round(c/sumL[g]*100)+"%":"–"}</td>`}).join("")}</tr>`).join("");
+   const box=$("sankey");let sel=null;
+   const draw=()=>{const W=box.clientWidth,H=box.clientHeight,m={t:16,b:16},nw=14,lx=Math.min(190,W*.3),rx=W-Math.min(150,W*.27)-nw,gap=8;
+     const sc=(H-m.t-m.b-gap*(RU.length-1))/tot;let y=m.t,LY={},RY={};
+     const gapL=(H-m.t-m.b-tot*sc)/(LG.length-1);for(const g of LG){LY[g]={y,h:sumL[g]*sc,off:0};y+=sumL[g]*sc+gapL}
+     y=m.t;for(const u of RU){RY[u]={y,h:sumR[u]*sc,off:0};y+=sumR[u]*sc+gap}
+     let o=`<svg viewBox="0 0 ${W} ${H}">`;
+     for(const g of LG)for(const u of RU){const x=S.find(q=>q.g===g&&q.u===u);if(!x)continue;const h=x.n*sc,y1=LY[g].y+LY[g].off,y2=RY[u].y+RY[u].off;LY[g].off+=h;RY[u].off+=h;
+       const on=!sel||sel===g||sel===u;const c=KOL[u]||"var(--soft)";const x1=lx+nw,x2=rx,mx=(x1+x2)/2;
+       o+=`<path d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2} L${x2},${y2+h} C${mx},${y2+h} ${mx},${y1+h} ${x1},${y1+h} Z" fill="${c}" fill-opacity="${on?0.55:0.08}"><title>${g} → ${U(u)}: ${x.n} osób (${Math.round(x.n/sumL[g]*100)}% szczebla)</title></path>`}
+     for(const g of LG){const n=LY[g];o+=`<g data-k="${g}" style="cursor:pointer"><rect x="${lx}" y="${n.y}" width="${nw}" height="${Math.max(2,n.h)}" fill="var(--ink)"/><text x="${lx-8}" y="${n.y+n.h/2}" text-anchor="end" font-size="13" font-weight="700" fill="var(--ink)">${g==="Bez podanego stanowiska"?'<tspan x="'+(lx-8)+'" dy="-8">Bez podanego</tspan><tspan x="'+(lx-8)+'" dy="15">stanowiska</tspan>':g}</text><text x="${lx-8}" y="${n.y+n.h/2+(g==="Bez podanego stanowiska"?24:15)}" text-anchor="end" font-size="12" fill="var(--sub)">${fmt(sumL[g])} osób</text></g>`}
+     for(const u of RU){const n=RY[u];o+=`<g data-k="${u}" style="cursor:pointer"><rect x="${rx}" y="${n.y}" width="${nw}" height="${Math.max(2,n.h)}" fill="${KOL[u]||"var(--soft)"}"/><text x="${rx+nw+8}" y="${n.y+n.h/2+4}" font-size="13" font-weight="700" fill="var(--ink)">${esc(U(u))} <tspan font-weight="400" fill="var(--sub)">${fmt(sumR[u])}</tspan></text></g>`}
+     box.innerHTML=o+"</svg>";box.querySelectorAll("g[data-k]").forEach(gg=>gg.onclick=()=>{sel=sel===gg.dataset.k?null:gg.dataset.k;draw()})};
+   const ro=new ResizeObserver(draw);ro.observe(box);}
+  przywroc();
+}).catch(()=>{$("kpis").innerHTML='<div class="kpi"><span>Nie udało się wczytać danych raportu.</span></div>'});
+fetch("kancelarie.json",{method:"HEAD"}).then(r=>{if(!r.ok)throw 0;$("poufne").hidden=false;document.querySelector(".top nav").insertAdjacentHTML("beforeend",'<a href="kancelarie.html" style="color:#f5b067">Kancelarie (test)</a>')}).catch(()=>fetch("kancelarie_pub.json",{method:"HEAD"}).then(r=>{if(!r.ok)throw 0;document.querySelector(".top nav").insertAdjacentHTML("beforeend",'<a href="kancelarie.html">Kancelarie</a>')}).catch(()=>{}));
+}
+</script>

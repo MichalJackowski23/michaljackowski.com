@@ -46,3 +46,9 @@
   from = "/"
   to = "/en/"
   status = 302
+
+# niejawne podglądy (np. raport Big Law PL przed publikacją): nie indeksować
+[[headers]]
+  for = "/podglad/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

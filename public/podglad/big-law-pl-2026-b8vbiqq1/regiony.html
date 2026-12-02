@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>Big Law PL 2026 – regiony</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--page:light-dark(#f8f9fb,#0b1510);--card:light-dark(#ffffff,#10201a);--ink:light-dark(#020617,#e8f2ec);--sub:light-dark(#475569,#a3b8ad);--line:light-dark(#e2e8f0,#22382d);--deep:#052c1a;--brand:light-dark(#0e5938,#6bd48d);--acc:light-dark(#0a8c50,#3fbf7a);--tint:light-dark(#f0fdf6,#11291f);--soft:light-dark(#a0e6b4,#1d5a3b);--pale:light-dark(#d2f0dc,#173826);--warn:light-dark(#b45309,#f5b067)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.65 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:0 auto}
+.hero{background:var(--deep);color:#e8f5ec}
+.hero a{color:#a0e6b4}
+h1{font-size:clamp(30px,4.5vw,50px);line-height:1.08;margin:8px 0 10px;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(22px,2.6vw,30px);margin:0 0 10px;font-weight:800;letter-spacing:-.015em}
+h3{font-size:17px;margin:0 0 8px;font-weight:700}
+p{max-width:68ch;margin:0 0 10px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tabs a{border:1px solid #0e5938;color:#d2f0dc;text-decoration:none;padding:8px 14px;border-radius:999px;font-weight:700;font-size:15px}
+.tabs a.on{background:#0a8c50;border-color:#0a8c50;color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:1px;background:#0e5938;margin-top:24px;border:1px solid #0e5938}
+.kpi{background:var(--deep);padding:14px}.kpi b{display:block;font-size:30px;font-weight:800;color:#fff;line-height:1.1}.kpi span{font-size:14px;color:#a0e6b4}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,3.5vw,48px);align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.hb{display:grid;grid-template-columns:10em minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:14px;padding:5px 0;border-bottom:1px solid var(--line)}
+.hb .v{text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:12px;border-radius:3px;background:var(--acc)}.bar.b2{background:var(--soft)}
+.stack{display:flex;height:16px;border-radius:3px;overflow:hidden;background:var(--line)}.stack i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--sub);margin:6px 0 10px}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.how{background:var(--tint);border-left:4px solid var(--acc);padding:10px 14px;font-size:14.5px;margin:12px 0 0;border-radius:0 8px 8px 0}
+.note{font-size:14px;color:var(--sub)}
+@media(max-width:600px){.hb{grid-template-columns:7.5em minmax(0,1fr) 3.4em}}
+th{white-space:normal;line-height:1.25;hyphens:manual;word-break:normal}td{overflow-wrap:normal;word-break:normal;hyphens:manual}td.n{white-space:nowrap}td.krotkie{white-space:nowrap}table{table-layout:auto}h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}
+@media(max-width:900px){table{font-size:13px}th,td{padding:6px 5px}}
+</style></head>
+<body>
+<header class="hero band"><div class="in">
+  <a href="./">← Raport główny Big Law PL 2026</a>
+  <h1 id="tytul">Raporty regionalne</h1>
+  <p id="lede" style="color:#c9e9d4"></p>
+  <nav class="tabs" id="tabs"></nav>
+  <div class="kpis" id="kpis"></div>
+</div></header>
+<main class="band"><div class="in">
+  <div class="grid">
+    <section class="box"><h2>Absolwenci których uczelni pracują w regionie</h2><div id="sklad"></div>
+      <div class="how"><b>Jak czytać.</b> Odsetek prawników kancelarii z siedzibą w regionie (spośród osób z ustaloną uczelnią), którzy ukończyli daną uczelnię. Pokazujemy uczelnie z co najmniej 5 absolwentami.</div></section>
+    <section class="box"><h2>Partnerzy i młodsi prawnicy</h2>
+      <div class="legend"><span><i style="background:var(--brand)"></i>UW</span><span><i style="background:var(--acc)"></i>UJ</span><span><i style="background:#6bd48d"></i>UAM</span><span><i style="background:var(--pale)"></i>pozostałe polskie</span><span><i style="background:var(--warn)"></i>zagraniczne</span></div>
+      <div id="szczeble"></div>
+      <div class="how"><b>Jak czytać.</b> Każdy pasek to 100% prawników danego szczebla w kancelariach z regionu. Porównanie pokazuje, czy młodsze pokolenie pochodzi z tych samych uczelni co partnerzy. Młodsi to associate, junior i aplikanci.</div></section>
+    <section class="box"><h2>Dokąd trafiają absolwenci lokalnej uczelni</h2><div id="odplyw"></div>
+      <div class="how"><b>Jak czytać.</b> Odsetek absolwentów lokalnego wydziału pracujących w dużych kancelariach według regionu siedziby kancelarii. Wysoki udział Warszawy oznacza odpływ do stolicy.</div></section>
+    <section class="box"><h2>Najczęstsze praktyki w regionie</h2><div id="prak"></div>
+      <p class="note" id="dod" style="margin-top:12px"></p></section>
+  </div>
+  <p class="note" style="margin-top:20px">Wyłącznie dane zbiorcze, grupy co najmniej 5 osób. Region to siedziba kancelarii, nie miejsce pracy konkretnej osoby; biura regionalne kancelarii warszawskich liczą się do Warszawy. Metodologia i źródła: <a href="./#r14">rozdział 14 raportu głównego</a>.</p>
+</div></main>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const f=x=>x==null?"–":String(x).replace(".",",");const pct=x=>x==null?"–":f(x)+"%";const fmt=x=>Number(x).toLocaleString("pl-PL");
+const $=id=>document.getElementById(id);
+const ORD=["Warszawa","Kraków","Poznań","Wrocław","Trójmiasto","Śląsk"],SLUG={"Warszawa":"warszawa","Kraków":"krakow","Poznań":"poznan","Wrocław":"wroclaw","Trójmiasto":"trojmiasto","Śląsk":"slask"};
+const C=["var(--brand)","var(--acc)","#6bd48d","var(--pale)","var(--warn)"];
+fetch("dane_raportu.json").then(r=>r.json()).then(D=>{
+  const REG=D.regiony;
+  const show=()=>{const h=location.hash.slice(1);const rg=ORD.find(k=>SLUG[k]===h)||"Warszawa";const R=REG[rg];
+    $("tabs").innerHTML=ORD.filter(k=>REG[k]).map(k=>`<a href="#${SLUG[k]}" class="${k===rg?"on":""}">${k}</a>`).join("");
+    $("tytul").textContent=`${rg}: skąd pochodzą prawnicy dużych kancelarii`;
+    $("lede").textContent=`${R.lokalna} ma ${pct(R.lokalna_udzial)} prawników kancelarii z siedzibą w regionie, a w całym kraju ${pct(R.lokalna_udzial_kraj)}.`;
+    $("kpis").innerHTML=[[fmt(R.n),"prawników z ustaloną uczelnią"],[R.firm,"kancelarii"],[pct(R.lokalna_udzial),`absolwentów ${R.lokalna}`],[pct(R.llm),"z LL.M."],[pct(R.doktorat),"z doktoratem"]].map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join("");
+    const mx=Math.max(...R.sklad.map(s=>s.udzial||0));
+    $("sklad").innerHTML=R.sklad.map(s=>`<div class="hb"><span>${esc(s.u==="zagraniczna"?"uczelnie zagraniczne":s.u.replace("Łazarski","Uczelnia Łazarskiego"))}</span><div class="bar" style="width:${(s.udzial||0)/mx*100}%"></div><span class="v">${pct(s.udzial)}</span></div>`).join("");
+    const stk=(l,s)=>`<div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;font-size:14px"><b>${l}</b><span class="note">${fmt(s.n)} osób</span></div><div class="stack">${["UW","UJ","UAM","inne_pl","zagr"].map((k,i)=>`<i style="width:${s[k]||0}%;background:${C[i]}"></i>`).join("")}</div><div class="note">UW ${pct(s.UW)} · UJ ${pct(s.UJ)} · UAM ${pct(s.UAM)} · pozostałe polskie ${pct(s.inne_pl)}</div></div>`;
+    $("szczeble").innerHTML=stk("Partnerzy",R.partnerzy)+stk("Młodsi prawnicy",R.mlodsi);
+    $("odplyw").innerHTML=(R.odplyw||[]).map(o=>`<div class="hb"><span>${esc(o.region==="inne"?"inne miasta":o.region)}</span><div class="bar b2" style="width:${o.udzial||0}%"></div><span class="v">${pct(o.udzial)}</span></div>`).join("")+`<p class="note" style="margin-top:8px">Absolwenci: ${esc(R.lokalna)}.</p>`;
+    const pm=Math.max(...R.praktyki.map(p=>p.n));
+    $("prak").innerHTML=R.praktyki.map(p=>`<div class="hb"><span>${esc(p.pr)}</span><div class="bar" style="width:${p.n/pm*100}%"></div><span class="v">${fmt(p.n)}</span></div>`).join("");
+    $("dod").textContent="Liczba prawników deklarujących daną praktykę; jedna osoba może mieć kilka.";
+    document.title=`Big Law PL 2026 – ${rg}`;};
+  addEventListener("hashchange",show);show();
+  // zakładki regionów nie dokładają wpisów do historii, więc „wstecz” wraca od razu do raportu głównego
+  $("tabs").addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();history.replaceState(null,"",a.getAttribute("href"));show();scrollTo(0,0)});
+  // link „← Raport główny” wraca w to samo miejsce raportu, jeśli tam byliśmy przed chwilą
+  const wstecz=document.querySelector("header a");
+  wstecz.addEventListener("click",e=>{let z=false;try{z=document.referrer&&new URL(document.referrer).origin===location.origin}catch(x){}if(z&&history.length>1){e.preventDefault();history.back()}});
+}).catch(()=>{$("lede").textContent="Nie udało się wczytać danych."});
+}
+</script>
+</body></html>
