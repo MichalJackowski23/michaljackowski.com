@@ -25,6 +25,8 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:8px;border:1px
 .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px}
 .hb{display:grid;grid-template-columns:minmax(7em,12em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px;padding:4px 0;border-bottom:1px solid var(--line)}
 .hb .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fl{columns:2;column-gap:44px}.fl .hb{break-inside:avoid}
+@media(max-width:760px){.fl{columns:1}}
 .bar{height:12px;border-radius:3px;background:var(--acc)}.bar.b2{background:var(--soft)}
 table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
@@ -39,6 +41,8 @@ td.n{white-space:nowrap}
 .kom small{display:block;font-size:13px;color:var(--sub);font-weight:700}
 .up{color:var(--acc);font-weight:700}.down{color:#c2410c;font-weight:700}
 @media(max-width:600px){.hb{grid-template-columns:7em minmax(0,1fr) 3.6em}table{font-size:13px}th,td{padding:6px 4px}}
+.grid>.lep{position:sticky;top:16px}@media(max-width:860px){.grid>.lep{position:static}}
+.kol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(18px,3vw,40px);align-items:start}@media(max-width:860px){.kol{grid-template-columns:minmax(0,1fr)}}
 </style></head>
 <body>
 <header class="hero band"><div class="in">
@@ -79,7 +83,7 @@ fetch("dane_raportu.json").then(r=>r.json()).then(D=>{
     $("kpis").innerHTML=[[f(r.na1000),`na 1000 absolwentów · ${r.miejsce||"–"}. miejsce`],[pct(u.udzial),"udział wśród prawników dużych kancelarii"],[pct(u.udzial_partnerzy),"udział wśród partnerów"],[fmt(u.n),"absolwentów w bazie"],[k.ela_zarobki?fmt(Math.round(k.ela_zarobki))+" zł":"–","zarobki brutto absolwentów prawa"]].map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join("");
     const reg=u.regiony,mr=Math.max(...reg.map(x=>x.udzial||0),1);
     const fm=Math.max(...u.firmy.map(x=>x.n),1);
-    $("tresc").innerHTML=kom(u)+`<div class="grid"><div>
+    $("tresc").innerHTML=kom(u)+`<div class="kol">
       <section class="box"><h2>Pozycja w rankingu</h2>
         <div class="scroll"><table><thead><tr><th>Grupa kancelarii</th><th class="n">Wynik na 1000 absolwentów</th><th class="n">Udział wśród prawników</th></tr></thead><tbody>${["10","25","50","70"].map(g=>`<tr><td>${g==="70"?"Wszystkie 70":g+" największych"}</td><td class="n">${f(WAR[g].uczelnie[u.u]?.v)}</td><td class="n">${pct((D.udzial_grupy.find(x=>x.u===u.u)||{})[g])}</td></tr>`).join("")}</tbody></table></div>
         <p class="note" style="margin-top:8px">Przedział ufności wyniku dla wszystkich 70 kancelarii: ${f(r.lo)}–${f(r.hi)}. Młodsi prawnicy z tej uczelni w bazie: ${fmt(r.mlodsi||0)}, absolwenci prawa z lat 2014–2024: ${fmt(r.ela||0)}.</p></section>
@@ -88,17 +92,6 @@ fetch("dane_raportu.json").then(r=>r.json()).then(D=>{
         <p class="note" style="margin-top:8px">Według siedziby kancelarii. W kancelariach krajowych ${pct(u.typ.polska)}, w międzynarodowych ${pct(u.typ.miedzynarodowa)}.</p>
         <h3>Udział w praktykach elitarnych</h3>
         <p>Rekomendacje „Rzeczpospolitej” 2025: ${pct(elU("rekomendacje „Rzeczpospolitej” 2025",u.u).elita)} prawników tych praktyk · Tier 1 Legal 500: ${pct(elU("Tier 1 Legal 500 (2026)",u.u).elita)}.</p></section>
-      <section class="box"><h2>Kancelarie, w których pracuje co najmniej 5 absolwentów</h2>
-        ${u.firmy.length?u.firmy.map(x=>`<div class="hb" style="grid-template-columns:minmax(10em,18em) minmax(0,1fr) 3em"><span>${esc(x.k)}</span><div class="bar b2" style="width:${x.n/fm*100}%"></div><span class="v">${x.n}</span></div>`).join(""):"<p class='note'>Żadna kancelaria nie ma co najmniej 5 absolwentów tej uczelni.</p>"}
-        <p class="note" style="margin-top:8px">Liczba absolwentów w bazie, z ustaloną uczelnią. Mniejsze grupy pomijamy.</p></section>
-    </div><div>
-      <section class="box"><h2>Praktyki</h2>
-        <div class="scroll"><table><thead><tr><th>Praktyka</th><th class="n">Wskaźnik</th></tr></thead><tbody>${Object.entries(u.praktyki_lift).sort((a,b)=>b[1]-a[1]).map(([p,l])=>`<tr><td>${esc(p)}</td><td class="n ${l>=1.1?"up":l<=0.9?"down":""}">${f(l.toFixed(2))}</td></tr>`).join("")}</tbody></table></div>
-        <div class="how"><b>Jak czytać.</b> Wartość powyżej 1 oznacza, że absolwenci tej uczelni pracują w danej praktyce częściej, niż wynikałoby z ich udziału w całym rynku (1,30 to o 30% częściej). Pokazujemy praktyki z co najmniej 5 absolwentami.</div></section>
-      <section class="box"><h2>Kariera</h2>
-        <h3>Stanowiska absolwentów w bazie</h3><p>${Object.entries(u.stanowiska).sort((a,b)=>b[1]-a[1]).map(([s,n])=>`${SN[s]||esc(s)}: ${n}`).join(" · ")}</p>
-        <p>Adwokaci wśród adwokatów i radców prawnych: ${pct(u.adwokaci)}.</p>
-        <div class="scroll"><table><thead><tr><th>Cecha</th><th class="n">Absolwenci</th><th class="n">Wszyscy</th><th class="n">Różnica</th></tr></thead><tbody>${CE.map(([kk,l])=>`<tr><td>${l}</td><td class="n">${pct(u.cechy[kk])}</td><td class="n">${pct(D.cechy_ogolem[kk])}</td><td class="n">${roz(u.cechy[kk],D.cechy_ogolem[kk])}</td></tr>`).join("")}</tbody></table></div></section>
       <section class="box"><h2>Uczelnia w danych publicznych</h2>
         <div class="scroll"><table><tbody>
           <tr><td>Absolwenci prawa 2014–2024 (Ekonomiczne Losy Absolwentów)</td><td class="n">${fmt(r.ela||0)}</td></tr>
@@ -110,7 +103,17 @@ fetch("dane_raportu.json").then(r=>r.json()).then(D=>{
       <section class="box"><h2>Roczniki</h2>
         ${u.roczniki.map(x=>`<div class="hb"><span>${esc(x.okres)}</span><div class="bar b2" style="width:${(x.udzial||0)*1.5}%"></div><span class="v">${pct(x.udzial)}</span></div>`).join("")}
         <p class="note" style="margin-top:8px">Udział absolwentów tej uczelni wśród prawników, którzy podali rok ukończenia studiów, w kolejnych okresach. Rok podaje tylko część prawników i nierówno między uczelniami, więc to sygnał, nie pomiar.</p></section>
-    </div></div>`}
+      <section class="box"><h2>Praktyki</h2>
+        <div class="scroll"><table><thead><tr><th>Praktyka</th><th class="n">Wskaźnik</th></tr></thead><tbody>${Object.entries(u.praktyki_lift).sort((a,b)=>b[1]-a[1]).map(([p,l])=>`<tr><td>${esc(p)}</td><td class="n ${l>=1.1?"up":l<=0.9?"down":""}">${f(l.toFixed(2))}</td></tr>`).join("")}</tbody></table></div>
+        <div class="how"><b>Jak czytać.</b> Wartość powyżej 1 oznacza, że absolwenci tej uczelni pracują w danej praktyce częściej, niż wynikałoby z ich udziału w całym rynku (1,30 to o 30% częściej). Pokazujemy praktyki z co najmniej 5 absolwentami.</div></section>
+      <section class="box"><h2>Kariera</h2>
+        <h3>Stanowiska absolwentów w bazie</h3><p>${Object.entries(u.stanowiska).sort((a,b)=>b[1]-a[1]).map(([s,n])=>`${SN[s]||esc(s)}: ${n}`).join(" · ")}</p>
+        <p>Adwokaci wśród adwokatów i radców prawnych: ${pct(u.adwokaci)}.</p>
+        <div class="scroll"><table><thead><tr><th>Cecha</th><th class="n">Absolwenci</th><th class="n">Wszyscy</th><th class="n">Różnica</th></tr></thead><tbody>${CE.map(([kk,l])=>`<tr><td>${l}</td><td class="n">${pct(u.cechy[kk])}</td><td class="n">${pct(D.cechy_ogolem[kk])}</td><td class="n">${roz(u.cechy[kk],D.cechy_ogolem[kk])}</td></tr>`).join("")}</tbody></table></div></section>
+    </div>
+<section class="box"><h2>Kancelarie, w których pracuje co najmniej 5 absolwentów</h2>
+        ${u.firmy.length?`<div class="fl">`+u.firmy.map(x=>`<div class="hb" style="grid-template-columns:minmax(12em,24em) minmax(0,1fr) 3em"><span>${esc(x.k)}</span><div class="bar b2" style="width:${x.n/fm*100}%"></div><span class="v">${x.n}</span></div>`).join("")+`</div>`:"<p class='note'>Żadna kancelaria nie ma co najmniej 5 absolwentów tej uczelni.</p>"}
+        <p class="note" style="margin-top:8px">Liczba absolwentów w bazie, z ustaloną uczelnią. Mniejsze grupy pomijamy.</p></section>`}
   function porownanie(){const us=["p1","p2","p3"].map(i=>UP.find(u=>u.u===$(i).value)).filter(Boolean);
     $("tytul").textContent="Porównanie uczelni";$("kpis").innerHTML="";
     const w=[["Wynik na 1000 absolwentów",u=>f(RK[u.u]?.na1000)],["Miejsce w rankingu",u=>RK[u.u]?.miejsce||"–"],["Udział wśród prawników",u=>pct(u.udzial)],["Udział wśród partnerów",u=>pct(u.udzial_partnerzy)],["W 10 największych kancelariach",u=>pct((D.udzial_grupy.find(x=>x.u===u.u)||{})["10"])],["W kancelariach międzynarodowych",u=>pct(u.typ.miedzynarodowa)],["Elita Legal 500 (udział)",u=>pct(elU("Tier 1 Legal 500 (2026)",u.u).elita)],["Elita „Rzeczpospolitej” (udział)",u=>pct(elU("rekomendacje „Rzeczpospolitej” 2025",u.u).elita)],...CE.map(([kk,l])=>[l,u=>pct(u.cechy[kk])]),["Adwokaci wśród adwokatów i radców",u=>pct(u.adwokaci)],["Zarobki brutto absolwentów prawa",u=>KT[u.u]?.ela_zarobki?fmt(Math.round(KT[u.u].ela_zarobki))+" zł":"–"],["Zdawalność egzaminów na aplikacje",u=>pct(MS[u.u]?.zdawalnosc)]];
@@ -133,5 +136,16 @@ fetch("dane_raportu.json").then(r=>r.json()).then(D=>{
   $("wstecz").addEventListener("click",e=>{let z=false;try{z=document.referrer&&new URL(document.referrer).origin===location.origin}catch(x){}if(z&&history.length>1){e.preventDefault();history.back()}});
 }).catch(e=>{$("tresc").innerHTML="<p>Nie udało się wczytać danych.</p>"});
 }
+
+const lep=()=>document.querySelectorAll(".grid").forEach(g=>{const c=[...(g.children||[])];c.forEach(x=>x.classList.remove("lep"));if(c.length!==2)return;const h=c.map(x=>x.getBoundingClientRect().height),k=h[0]<h[1]?0:1;if(Math.abs(h[0]-h[1])>200&&h[k]<innerHeight-100)c[k].classList.add("lep")});
+new MutationObserver(()=>{clearTimeout(window.__lt);window.__lt=setTimeout(lep,120)}).observe(document.body,{childList:true,subtree:true});addEventListener("resize",()=>{clearTimeout(window.__lt);window.__lt=setTimeout(lep,300)});
+
+const uloz=(wymus)=>document.querySelectorAll(".kol").forEach(k=>{if(k.dataset.ul&&!wymus)return;k.dataset.ul="1";
+  const bx=[...k.querySelectorAll(":scope>.box,:scope>.kc>.box")];k.innerHTML="";
+  if(innerWidth<=860){bx.forEach(b=>k.appendChild(b));return}
+  const c=[document.createElement("div"),document.createElement("div")];c.forEach(x=>{x.className="kc";k.appendChild(x)});
+  bx.forEach(b=>{const t=c[0].offsetHeight<=c[1].offsetHeight?c[0]:c[1];t.appendChild(b)})});
+new MutationObserver(()=>{if(document.querySelector(".kol:not([data-ul])"))uloz()}).observe(document.body,{childList:true,subtree:true});
+addEventListener("resize",()=>{clearTimeout(window.__ut);window.__ut=setTimeout(()=>uloz(true),300)});
 </script>
 </body></html>

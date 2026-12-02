@@ -41,6 +41,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 @media print{.test,.modes,#wybor,.noprint{display:none}body{background:#fff}.hero{background:#fff;color:#000}.kpi{background:#fff}.kpi b{color:#000}}
 th{white-space:normal;line-height:1.25;hyphens:manual;word-break:normal}td{overflow-wrap:normal;word-break:normal;hyphens:manual}td.n{white-space:nowrap}td.krotkie{white-space:nowrap}table{table-layout:auto}h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}
 @media(max-width:900px){table{font-size:13px}th,td{padding:6px 5px}}
+.grid>.lep{position:sticky;top:16px}@media(max-width:860px){.grid>.lep{position:static}}
+.kol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(18px,3vw,40px);align-items:start}@media(max-width:860px){.kol{grid-template-columns:minmax(0,1fr)}}
+.scroll th,.scroll td{padding-left:6px;padding-right:6px}
 </style></head>
 <body>
 <div class="test">Wersja testowa · dane pojedynczych kancelarii · nie udostępniać</div>
@@ -81,7 +84,7 @@ Promise.all([wczytaj(),fetch("dane_raportu.json").then(r=>r.json())]).then(([K,D
     $("kpis").innerHTML=[[fmt(k.prawnikow_rz||0),"prawników według „Rzeczpospolitej”"],[fmt(k.w_bazie),`w bazie (pokrycie ${k.pokrycie??"–"}%)`],[fmt(k.z_uczelnia),"z ustaloną uczelnią"],[pct(k.top1),`dominująca uczelnia: ${esc(nazwaU(k.sklad[0]?.u||"–"))}`],[k.rz_kategorie+" / "+k.l5_tier1,"wyróżnienia Rz / Tier 1 L500"]].map(([b,t])=>`<div class="kpi"><b>${b}</b><span>${t}</span></div>`).join("");
     $("tresc").innerHTML=`
     ${TEST?"":"<!--"}<p class="note noprint" style="margin-bottom:14px">Zgoda kancelarii na publikację profilu: <b style="color:${k.publikacja?"var(--acc)":"var(--warn)"}">${k.publikacja?"jest":"brak"}</b>. Bez zgody profil można przekazać wyłącznie tej kancelarii.</p>${TEST?"":"-->"}
-    <div class="grid"><div>
+    <div class="kol">
       <section class="box"><h2>Skład uczelni na tle rynku</h2>${leg}
         ${pasek(esc(k.kancelaria),s,`${fmt(k.z_uczelnia)} osób`)}
         ${pasek("Wszystkie 70 kancelarii",rynek,`${fmt(rynek.n)} osób`)}
@@ -91,7 +94,6 @@ Promise.all([wczytaj(),fetch("dane_raportu.json").then(r=>r.json())]).then(([K,D
       <section class="box"><h2>Partnerzy i młodsi prawnicy</h2>${leg}
         ${k.partnerzy_sklad.length?pasek("Partnerzy",sk(k.partnerzy_sklad)):""}${k.mlodsi_sklad.length?pasek("Młodsi prawnicy",sk(k.mlodsi_sklad)):""}
         <p class="note">Młodsi to associate, junior i aplikanci. Pokazujemy pięć najczęstszych uczelni w każdej grupie; „pozostałe” obejmują resztę.</p></section>
-    </div><div>
       <section class="box"><h2>Wszystkie uczelnie w zespole</h2><div class="scroll"><table><thead><tr><th>Uczelnia</th><th class="n">Osób</th><th class="n">Udział</th></tr></thead><tbody>${k.sklad_pelny.map(x=>`<tr><td>${esc(nazwaU(x.u))}</td><td class="n">${x.n}</td><td class="n">${pct(Math.round(x.n/k.z_uczelnia*1000)/10)}</td></tr>`).join("")}</tbody></table></div></section>
       <section class="box"><h2>Wykształcenie ponad magisterium</h2><div class="scroll"><table><thead><tr><th>Cecha</th><th class="n">Kancelaria</th><th class="n">Kancelarie ${TY[k.typ]==="krajowa"?"krajowe":"międzynar."}</th><th class="n">Różnica</th></tr></thead><tbody>
         ${[["LL.M.","llm","llm"],["Pełne studia za granicą","zagr","studia_zagr"],["Wymiana studencka","wymiana","wymiana"],["Doktorat","dr","doktorat"],["Stopień z pierwszej setki ARWU","top100","top100_stopien"]].map(([l,a,b])=>`<tr><td>${l}</td><td class="n">${pct(k[a])}</td><td class="n">${pct(cr[b])}</td><td class="n">${roz(k[a],cr[b])}</td></tr>`).join("")}
@@ -101,7 +103,7 @@ Promise.all([wczytaj(),fetch("dane_raportu.json").then(r=>r.json())]).then(([K,D
         <h3>Tytuł zawodowy</h3><p>Adwokaci: ${k.adwokaci} · radcowie prawni: ${k.radcowie}</p>
         <h3>Najczęstsze praktyki</h3><p>${k.praktyki.map(p=>`${esc(p.pr)} (${p.n})`).join(" · ")||"–"}</p>
         <h3>Wyróżnienia</h3><p>Rekomendacje „Rzeczpospolitej” 2025: ${k.rz_kategorie} kategorii (w tym jako lider: ${k.rz_liderzy}) · Legal 500 (2026): Tier 1 w ${k.l5_tier1} praktykach, w rankingach łącznie ${k.l5_rankingi}</p></section>
-    </div></div>
+    </div>
     <p class="note">Źródła i metoda: raport główny, rozdział 15. Dane kancelarii pochodzą z publicznych biogramów na jej stronie, z Legal 500 albo z danych udostępnionych przez kancelarię. Pokrycie poniżej 50% oznacza, że profil opisuje tylko część zespołu.</p>`}
   function porownanie(){const ids=["p1","p2","p3"].map(i=>$(i).value),ks=ids.map(i=>K.find(k=>k.id===i)).filter(Boolean);
     $("tytul").textContent="Porównanie kancelarii";$("kpis").innerHTML="";
@@ -136,5 +138,16 @@ Promise.all([wczytaj(),fetch("dane_raportu.json").then(r=>r.json())]).then(([K,D
   $("wstecz").addEventListener("click",e=>{let z=false;try{z=document.referrer&&new URL(document.referrer).origin===location.origin}catch(x){}if(z&&history.length>1){e.preventDefault();history.back()}});
 }).catch(()=>{$("tresc").innerHTML='<p>Ta zakładka jest dostępna tylko w wersji testowej raportu.</p>'});
 }
+
+const lep=()=>document.querySelectorAll(".grid").forEach(g=>{const c=[...(g.children||[])];c.forEach(x=>x.classList.remove("lep"));if(c.length!==2)return;const h=c.map(x=>x.getBoundingClientRect().height),k=h[0]<h[1]?0:1;if(Math.abs(h[0]-h[1])>200&&h[k]<innerHeight-100)c[k].classList.add("lep")});
+new MutationObserver(()=>{clearTimeout(window.__lt);window.__lt=setTimeout(lep,120)}).observe(document.body,{childList:true,subtree:true});addEventListener("resize",()=>{clearTimeout(window.__lt);window.__lt=setTimeout(lep,300)});
+
+const uloz=(wymus)=>document.querySelectorAll(".kol").forEach(k=>{if(k.dataset.ul&&!wymus)return;k.dataset.ul="1";
+  const bx=[...k.querySelectorAll(":scope>.box,:scope>.kc>.box")];k.innerHTML="";
+  if(innerWidth<=860){bx.forEach(b=>k.appendChild(b));return}
+  const c=[document.createElement("div"),document.createElement("div")];c.forEach(x=>{x.className="kc";k.appendChild(x)});
+  bx.forEach(b=>{const t=c[0].offsetHeight<=c[1].offsetHeight?c[0]:c[1];t.appendChild(b)})});
+new MutationObserver(()=>{if(document.querySelector(".kol:not([data-ul])"))uloz()}).observe(document.body,{childList:true,subtree:true});
+addEventListener("resize",()=>{clearTimeout(window.__ut);window.__ut=setTimeout(()=>uloz(true),300)});
 </script>
 </body></html>
