@@ -99,7 +99,14 @@ footer b{color:#fff}footer a{color:#a0e6b4}
 @media(max-width:600px){.row,.ax{grid-template-columns:5.8em minmax(0,1fr) 5em}.row .v small{display:none}.hb{grid-template-columns:7.5em minmax(0,1fr) 3.4em}table{font-size:13px}th,td{padding:6px 4px}.date{display:block;margin:12px 0 0}dl{grid-template-columns:minmax(0,1fr)}}
 th{white-space:normal;line-height:1.25;hyphens:manual;word-break:normal}td{overflow-wrap:normal;word-break:normal;hyphens:manual}td.n{white-space:nowrap}td.krotkie{white-space:nowrap}table{table-layout:auto}h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}
 @media(max-width:900px){table{font-size:13px}th,td{padding:6px 5px}}
-.kom{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--brand);border-radius:0 12px 12px 0;padding:14px 18px;margin:6px 0 18px;font-size:17px;max-width:82ch}.kom:empty{display:none}.kom small{display:block;font-size:13px;color:var(--sub);font-weight:700;margin-bottom:4px}
+.kom{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--brand);border-radius:0 12px 12px 0;padding:14px 18px;margin:6px 0 18px;font-size:17px;max-width:none}.kom:empty{display:none}
+.panel p,.how,.warn{max-width:none}
+.grid>.lep{position:sticky;top:68px}
+@media(max-width:860px){.grid>.lep{position:static}}
+.poza{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:start}
+.poza ul{margin:0;padding:0;list-style:none;columns:2;column-gap:24px;font-size:14px;line-height:1.35}
+.poza li{break-inside:avoid;padding:4px 0;border-bottom:1px solid var(--pale)}
+@media(max-width:760px){.poza{grid-template-columns:minmax(0,1fr)}.poza ul{columns:1}}.kom small{display:block;font-size:13px;color:var(--sub);font-weight:700;margin-bottom:4px}
 .mapa{position:relative;min-height:520px;background:var(--card);border:1px solid var(--line);border-radius:14px}.mapa svg{position:absolute;inset:0;width:100%;height:100%}
 .strip .in{display:block}.credits{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.cr{padding:16px 20px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:6px}.cr:first-child{border-left:0;padding-left:0}.cr .lab{margin:0}.cr-main{display:flex;align-items:center;gap:10px;min-height:40px}.cr-name{font-size:20px;font-weight:800;letter-spacing:-.01em;line-height:1.15}.lg-al{height:28px;width:auto;max-width:100%}.lg-eq{height:34px;width:auto}:root[data-theme=dark] .lg-al{filter:brightness(0) invert(1)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lg-al{filter:brightness(0) invert(1)}}@media(max-width:860px){.credits{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cr:nth-child(3){border-left:0;padding-left:0}.cr:nth-child(n+3){border-top:1px solid var(--line)}}@media(max-width:480px){.credits{grid-template-columns:minmax(0,1fr)}.cr{border-left:0;padding-left:0;border-top:1px solid var(--line)}.cr:first-child{border-top:0}}
 </style>
@@ -152,9 +159,11 @@ th{white-space:normal;line-height:1.25;hyphens:manual;word-break:normal}td{overf
     <p>Pozostali absolwenci prawie wszyscy pracują. Według Ekonomicznych Losów Absolwentów <b id="l_pr"></b> absolwentów prawa pracowało po uzyskaniu dyplomu, <span id="l_et"></span> na umowę o pracę, a <span id="l_sa"></span> miało za sobą samozatrudnienie, typowe dla prawników współpracujących z kancelariami. Mniej więcej połowa absolwentów (<span id="l_ms"></span> w 2024 r.) od razu przystępuje do egzaminu na aplikację. Większość z nich pracuje potem w małych i średnich kancelariach albo prowadzi własną praktykę: sam rejestr radców prawnych ma około <span id="l_kirp"></span> wpisów. Pozostali trafiają do działów prawnych firm, administracji, sądów i prokuratury, notariatu, doradztwa podatkowego, bankowości albo pracują poza prawem. <span id="l_st"></span> podjęło kolejne studia, a <span id="l_dr"></span> studia doktoranckie.</p>
     <p class="note">Ekonomiczne Losy Absolwentów nie podają, kto jest pracodawcą absolwenta, dlatego nie da się dokładnie rozdzielić tych ścieżek.</p>
   </div></div>
-  <div class="panel" style="margin-top:22px"><h3>Kancelarie, których nie udało się opisać</h3>
-    <p>Części kancelarii z próby nie pokazujemy osobno: ich strony nie publikują biogramów, biogramy nie podają uczelni albo znamy wykształcenie zbyt małej części zespołu (mniej niż 20 osób lub mniej niż 30% prawników). Ich prawnicy, o ile ich mamy, są uwzględnieni w wynikach zbiorczych. Dotyczy to kancelarii: <span id="poza"></span>.</p>
+  <div class="panel poza" style="margin-top:22px">
+    <div><h3>Kancelarie, których nie udało się opisać</h3>
+    <p>Części kancelarii z próby nie pokazujemy osobno: ich strony nie publikują biogramów, biogramy nie podają uczelni albo znamy wykształcenie zbyt małej części zespołu (mniej niż 20 osób lub mniej niż 30% prawników). Ich prawnicy, o ile ich mamy, są uwzględnieni w wynikach zbiorczych.</p>
     <p style="margin:0"><b>Zapraszamy do kontaktu.</b> Jeśli Twoja kancelaria chce zostać ujęta w raporcie albo chce skorygować dane, które zebraliśmy z publicznie dostępnych źródeł, napisz do mnie: <a href="mailto:michal.jackowski@anylawyer.com">michal.jackowski@anylawyer.com</a>.</p></div>
+    <ul id="poza"></ul></div>
   <h3 style="margin-top:26px">Jaką część dużych kancelarii obejmuje badanie</h3>
   <div class="grid" style="margin-top:6px"><div>
     <h3>Od rynku do danych</h3>
@@ -452,7 +461,7 @@ fetch("dane_raportu.json").then(r=>r.json()).then(D=>{
   $("kpis").innerHTML=[[fmt(RY.w_bazie),"prawników w bazie"],["70","kancelarii w próbie"],[fmt(RY.z_uczelnia),"z ustaloną uczelnią"],[pct(D.koncentracja.top3),"z trzech uczelni"],["98%","trafność w audycie"]].map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join("");
   $("t_rz").textContent=fmt(RY.prawnikow_rz);$("t_pr").textContent=fmt(RY.proba_prawnikow);$("t_baza").textContent=`${fmt(RY.w_bazie)} (${Math.round(RY.w_bazie/RY.proba_prawnikow*100)}%)`;$("t_u").textContent=`${fmt(RY.z_uczelnia)} (${Math.round(RY.z_uczelnia/RY.proba_prawnikow*100)}%)`;
   const lj=[["Prawnicy w 327 kancelariach z rankingu",RY.prawnikow_rz],["Prawnicy w 70 badanych kancelariach",RY.proba_prawnikow],["Prawnicy w naszej bazie",RY.w_bazie],["Prawnicy z ustaloną uczelnią",RY.z_uczelnia]];
-  $("lejek").innerHTML=lj.map(([k,v],i)=>`<div class="hb" style="grid-template-columns:minmax(8em,16em) minmax(0,1fr) 4.5em"><span>${k}</span><div class="bar${i?"":" b2"}" style="width:${v/RY.prawnikow_rz*100}%"></div><span class="v">${fmt(v)}</span></div>`).join("");
+  $("lejek").innerHTML=lj.map(([k,v],i)=>`<div class="hb" style="grid-template-columns:minmax(11em,23em) minmax(0,1fr) 4.5em"><span>${k}</span><div class="bar${i?"":" b2"}" style="width:${v/RY.prawnikow_rz*100}%"></div><span class="v">${fmt(v)}</span></div>`).join("");
   {const L=D.losy,E=L.ela,mx=L.absolwenci_2014_2024;
    $("losy").innerHTML=[["Absolwenci prawa 2014–2024",L.absolwenci_2014_2024,""],["Młodsi prawnicy w 327 kancelariach z rankingu (szacunek)",L.mlodsi_rz_szac,` · ${f(L.proc_absolwentow_w_rz)}%`],["Młodsi prawnicy w 70 badanych kancelariach (szacunek)",L.mlodsi_70_szac,` · ${f(L.proc_absolwentow_w_70)}%`]].map(([k,v,p],i)=>`<div class="hb" style="grid-template-columns:minmax(8em,17em) minmax(0,1fr) 6.5em"><span>${k}</span><div class="bar${i?"":" b2"}" style="width:${Math.max(.8,v/mx*100)}%"></div><span class="v">${fmt(v)}${p}</span></div>`).join("");
    $("l_udz").textContent=f(L.udzial_mlodszych)+"%";$("l_abs").textContent=fmt(L.absolwenci_2014_2024);$("l_rzf").textContent=L.rz_firm;$("l_rzp").textContent=fmt(L.rz_prawnikow);$("l_ml").textContent=fmt(L.mlodsi_rz_szac);$("l_proc").textContent=f(L.proc_absolwentow_w_rz)+"%";
@@ -463,17 +472,20 @@ fetch("dane_raportu.json").then(r=>r.json()).then(D=>{
   fetch("kancelarie_pub.json").then(r=>r.ok?r.json():null).then(k=>{if(k)$("npub").textContent=k.length}).catch(()=>{});
   {const K=D.drugi_kierunek;if(K){const o=K.ogolem;$("dk_h").textContent=`Drugi kierunek: ${pct(o.proc)} prawników studiowało coś poza prawem, najczęściej ekonomię`;
    const mx=Math.max(...K.kategorie.map(k=>k.proc));
-   $("dk_kat").innerHTML=K.kategorie.map((k,i)=>`<div class="hb" style="grid-template-columns:minmax(9em,17em) minmax(0,1fr) 3.6em"><span>${esc(k.k)}</span><div class="bar${i?"":" b2"}" style="width:${k.proc/mx*100}%"></div><span class="v">${pct(k.proc)}</span></div>`).join("");
+   $("dk_kat").innerHTML=K.kategorie.map((k,i)=>`<div class="hb" style="grid-template-columns:minmax(10em,19em) minmax(0,1fr) 3.6em"><span>${esc(k.k)}</span><div class="bar${i?"":" b2"}" style="width:${k.proc/mx*100}%"></div><span class="v">${pct(k.proc)}</span></div>`).join("");
    const wr=(l,x)=>`<tr><td>${l}</td><td class="n">${fmt(x.n)}</td><td class="n">${pct(x.proc)}</td><td class="n">${pct(x.ekon)}</td></tr>`;
    $("dk_tab").innerHTML=wr("<b>Wszyscy</b>",o)+Object.entries(K.stanowiska).map(([g,x])=>wr(g[0].toUpperCase()+g.slice(1),x)).join("")+wr("Kancelarie polskie",K.typ.polska)+wr("Kancelarie międzynarodowe",K.typ.miedzynarodowa);
    const mu=Math.max(...K.uczelnie.map(x=>x.proc||0));
    $("dk_ucz").innerHTML=K.uczelnie.map(x=>`<div class="hb"><span>${esc(U(x.u))}</span><div class="bar" style="width:${(x.proc||0)/mu*100}%"></div><span class="v">${pct(x.proc)}</span></div>`).join("");}}
-  $("poza").textContent=(D.kancelarie_poza||[]).join(", ");
+  const lep=()=>document.querySelectorAll(".grid").forEach(g=>{const c=[...g.children];c.forEach(x=>x.classList.remove("lep"));if(c.length!==2)return;
+    const h=c.map(x=>x.getBoundingClientRect().height),k=h[0]<h[1]?0:1;if(Math.abs(h[0]-h[1])>200&&h[k]<innerHeight-100)c[k].classList.add("lep")});
+  setTimeout(lep,400);addEventListener("resize",()=>{clearTimeout(window.__lt);window.__lt=setTimeout(lep,300)});
+  $("poza").innerHTML=(D.kancelarie_poza||[]).map(k=>`<li>${esc(k)}</li>`).join("");
   $("lCo").textContent=Math.round(1000/((R.find(x=>x.u==="UW")||{}).na1000||1000));
   const loc=D.regiony;const r=u=>R.find(x=>x.u===u)||{};
   $("exec").innerHTML=[[f(r("UW").na1000),"młodszych prawników z UW na 1000 absolwentów"],[pct(D.sklad_grupy["top 10"].UW),"absolwentów UW w 10 największych kancelariach"],[pct(loc["Poznań"].lokalna_udzial),"absolwentów UAM w kancelariach z Poznania"],[pct(D.koncentracja.top3),"prawników z trzech uczelni"]].map(([b,s])=>`<div><div class="big">${b}</div><div class="note">${s}</div></div>`).join("");
   const el=D.elita,eR=el["rekomendacje „Rzeczpospolitej” 2025"],eL=el["Tier 1 Legal 500 (2026)"];
-  $("execlist").innerHTML=[`Mniej więcej co 23. absolwent prawa UW z lat 2014–2024 pracuje dziś jako młodszy prawnik w dużej kancelarii. Wynik UW (${f(r("UW").na1000)} na 1000) jest prawie dwa razy wyższy niż UJ (${f(r("UJ").na1000)}) i UAM (${f(r("UAM").na1000)}).`,
+  $("execlist").innerHTML=[`Mniej więcej co ${Math.round(1000/r("UW").na1000)}. absolwent prawa UW z lat 2014–2024 pracuje dziś jako młodszy prawnik w dużej kancelarii. Wynik UW (${f(r("UW").na1000)} na 1000) jest prawie dwa razy wyższy niż UJ (${f(r("UJ").na1000)}) i UAM (${f(r("UAM").na1000)}).`,
    `Akademia Leona Koźmińskiego i UKSW mają wyższy wynik niż duże wydziały regionalne: na 1000 swoich absolwentów mają w dużych kancelariach odpowiednio ${f(r("ALK").na1000)} i ${f(r("UKSW").na1000)} młodszych prawników, a UWr ${f(r("UWr").na1000)} i UŚ ${f(r("UŚ").na1000)}. Absolwent tych mniejszych uczelni częściej trafia do dużej kancelarii niż absolwent dużego uniwersytetu regionalnego.`,
    `W dziesięciu największych kancelariach absolwenci UW to ${pct(D.sklad_grupy["top 10"].UW)} prawników, w całej grupie 70 kancelarii ${pct(D.sklad_grupy["wszystkie 70"].UW)}.`,
    `Polska i zagraniczna ocena kancelarii nagradzają inne zespoły: w praktykach z najwyższego progu Legal 500 absolwenci UW to ${pct(eL.elita.UW)}, a w praktykach wyróżnionych przez „Rzeczpospolitą” ${pct(eR.elita.UW)}.`,
