@@ -81,15 +81,16 @@ fetch("dane_raportu.json").then(r=>r.json()).then(D=>{
   const nazwa=u=>NZ[u]||u;
   const opts=UP.map(u=>`<option value="${esc(u.u)}">${esc(nazwa(u.u))}</option>`).join("");
   let tryb="profil";
+  const prc=v=>v==null?"–":String((v/10).toFixed(1)).replace(".",",")+"%";
   function kom(u){const r=RK[u.u]||{},m=MIG[u.u]||{},mi=MIASTO[u.u];
     const zost=mi&&mi!=="Warszawa"?((u.regiony.find(x=>x.r===(mi==="Gdańsk"?"Trójmiasto":mi==="Katowice"?"Śląsk":mi))||{}).udzial):null;
-    let t=`${esc(nazwa(u.u))} ma ${f(r.na1000)} młodszych prawników w dużych kancelariach na 1000 absolwentów (95-procentowy przedział ufności: ${f(r.lo)}–${f(r.hi)}). `;
+    let t=`Jako młodszy prawnik w dużej kancelarii pracuje ${prc(r.na1000)} absolwentów prawa tej uczelni z lat 2014–2024${r.na1000?`, czyli mniej więcej co ${Math.round(1000/r.na1000)}.`:""} (95-procentowy przedział ufności: ${prc(r.lo)}–${prc(r.hi)}). `;
     t+=mi==="Warszawa"?`Absolwenci pracują niemal wyłącznie w kancelariach warszawskich. `:zost!=null?`W kancelariach z regionu uczelni pracuje ${f(zost)}% absolwentów, a w kancelariach z siedzibą w Warszawie ${f((u.regiony.find(x=>x.r==="Warszawa")||{}).udzial??m.w_warszawie)}%. `:`Absolwenci pracują w dużych kancelariach głównie w kancelariach z siedzibą w Warszawie (${f((u.regiony.find(x=>x.r==="Warszawa")||{}).udzial??m.w_warszawie)}%). `;
     const lp=Object.entries(u.praktyki_lift).sort((a,b)=>b[1]-a[1])[0];if(lp&&lp[1]>1.1)t+=`Praktyka, w której absolwenci są najbardziej nadreprezentowani: ${esc(lp[0].toLowerCase())} (o ${Math.round((lp[1]-1)*100)}% więcej osób, niż wynikałoby z udziału uczelni w rynku; przy mniejszych uczelniach to często kilka osób).`;
     return `<div class="kom"><small>W skrócie</small>${t}</div>`}
   function profil(u){const r=RK[u.u]||{},k=KT[u.u]||{},ms=MS[u.u]||{},m24=MS24[u.u];
     $("tytul").textContent=nazwa(u.u);
-    $("kpis").innerHTML=[[f(r.na1000),`na 1000 absolwentów (przedział ufności ${f(r.lo)}–${f(r.hi)})`],[pct(u.udzial??r.udzial),"udział wśród prawników dużych kancelarii"],[pct(u.udzial_partnerzy),"udział wśród partnerów"],[fmt(u.n),"absolwentów w bazie"],[k.ela_zarobki?fmt(Math.round(k.ela_zarobki))+" zł":"–","zarobki brutto absolwentów prawa"]].map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join("");
+    $("kpis").innerHTML=[[prc(r.na1000),`absolwentów z lat 2014–2024 pracuje jako młodszy prawnik w dużej kancelarii${r.na1000?` (co ${Math.round(1000/r.na1000)}.)`:""}`],[pct(u.udzial??r.udzial),"udział wśród prawników dużych kancelarii"],[pct(u.udzial_partnerzy),"udział wśród partnerów"],[fmt(u.n),"absolwentów w bazie"],[k.ela_zarobki?fmt(Math.round(k.ela_zarobki))+" zł":"–","zarobki brutto absolwentów prawa"]].map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join("");
     const reg=u.regiony,mr=Math.max(...reg.map(x=>x.udzial||0),1);
     const fm=Math.max(...u.firmy.map(x=>x.n),1);
     $("tresc").innerHTML=kom(u)+`<div class="kol">

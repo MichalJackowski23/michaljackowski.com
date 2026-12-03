@@ -440,7 +440,7 @@ table.karty td:first-child::before{content:none}
   </div></div>
   <h3 style="margin-top:22px">Karty uczelni</h3>
   <div class="cards" id="karty"></div>
-  <p class="note">Wynik to liczba młodszych prawników na 1000 absolwentów (rozdział 02).</p>
+  <p class="note">Odsetek absolwentów prawa danej uczelni z lat 2014–2024, którzy pracują w badanych kancelariach jako associate, junior albo aplikant. To wynik z rozdziału 02 podzielony przez 10 i, jak on, dolna granica (zob. metodologia).</p>
 </div></section>
 
 <section class="ch band" id="r14"><div class="in">
@@ -612,7 +612,7 @@ fetch("dane_raportu.json").then(r=>r.json()).then(D=>{
   $("fk").innerHTML=rz_.map(([k,v])=>`<div class="hb"><span>${lab(k)}</span><div class="bar" style="width:${v/mf*100}%"></div><span class="v">${v}</span></div>`).join("");
   $("fkn").textContent=`Liczba kancelarii według udziału uczelni, która ma w nich najwięcej absolwentów (kancelarie z co najmniej 20 osobami z ustaloną uczelnią, ${FK.n_firm} firm). W typowej kancelarii dominująca uczelnia ma ${f(FK.mediana_top1)}% zespołu, a w ${FK.firmy_top1_ponad_50} kancelariach ponad połowę.`;
   $("domtab").innerHTML=D.dominujace.uczelnie.map(x=>`<tr><td>${esc(U(x.u))}</td><td class="n">${x.firm}</td><td class="n">${x.krajowe}</td><td class="n">${x.miedzynarodowe}</td><td class="n">${f(x.mediana_udzialu)}%</td><td class="n">${x.min}–${x.max}%</td></tr>`).join("")+`<tr><td class="note">Razem</td><td class="n note">${D.dominujace.n_firm}</td><td colspan="4"></td></tr>`;
-  $("karty").innerHTML=D.karty.map(k=>`<div class="card"><h3>${esc(U(k.u))} <span>${f(k.na1000)}</span></h3><div class="note">wynik na 1000 absolwentów · ${fmt(k.n)} prawników w bazie</div><p style="margin:8px 0 4px"><b>Gdzie pracują:</b> ${k.regiony.map(x=>`${esc(x.r)} ${pct(x.udzial)}`).join(", ")}; w kancelariach międzynarodowych ${pct(k.miedzynarodowe)}.</p><p style="margin:0 0 4px"><b>Najczęstsze praktyki:</b> ${k.praktyki.map(x=>esc(x.pr)).join(", ")}.</p><p style="margin:0"><b>Kariera:</b> partnerzy ${pct(k.partnerzy)}, LL.M. ${pct(k.llm)}, szkoła prawa obcego ${pct(k.spo)}.</p></div>`).join("");
+  const prc=v=>v==null?"–":String((v/10).toFixed(1)).replace(".",",")+"%";$("karty").innerHTML=D.karty.map(k=>`<div class="card"><h3>${esc(U(k.u))} <span>${prc(k.na1000)}</span></h3><div class="note">absolwentów z lat 2014–2024 pracuje jako młodszy prawnik w dużej kancelarii${k.na1000?` (mniej więcej co ${Math.round(1000/k.na1000)}.)`:""} · ${fmt(k.n)} prawników w bazie</div><p style="margin:8px 0 4px"><b>Gdzie pracują:</b> ${k.regiony.map(x=>`${esc(x.r)} ${pct(x.udzial)}`).join(", ")}; w kancelariach międzynarodowych ${pct(k.miedzynarodowe)}.</p><p style="margin:0 0 4px"><b>Najczęstsze praktyki:</b> ${k.praktyki.map(x=>esc(x.pr)).join(", ")}.</p><p style="margin:0"><b>Kariera:</b> partnerzy ${pct(k.partnerzy)}, LL.M. ${pct(k.llm)}, szkoła prawa obcego ${pct(k.spo)}.</p></div>`).join("");
   $("odp").innerHTML=[["Wszystkie dane",Object.fromEntries(R.map(x=>[x.u,x.na1000]))]].concat(Object.entries(D.odpornosc)).map(([k,v])=>`<tr><td>${esc(k)}</td>${["UW","UJ","UAM","ALK"].map(u=>`<td class="n">${f(v[u])}</td>`).join("")}</tr>`).join("");
   const SR={strona:"Strony kancelarii",zgoda_kancelarii:"Dane za zgodą kancelarii",legal500:"The Legal 500"},tot=Object.values(N.zrodla).reduce((a,b)=>a+b,0);
   $("src").innerHTML=Object.entries(N.zrodla).map(([k,v])=>`<div class="hb"><span>${SR[k]||esc(k)}</span><div class="bar" style="width:${v/tot*100}%"></div><span class="v">${fmt(v)}</span></div>`).join("");
