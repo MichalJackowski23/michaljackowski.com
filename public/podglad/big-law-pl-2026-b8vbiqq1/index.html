@@ -532,7 +532,7 @@ fetch("dane_raportu.json").then(r=>r.json()).then(D=>{
    $("dk_tab").innerHTML=wr("<b>Wszyscy</b>",o)+Object.entries(K.stanowiska).map(([g,x])=>wr(g[0].toUpperCase()+g.slice(1),x)).join("")+wr("Kancelarie krajowe",K.typ.polska)+wr("Kancelarie międzynarodowe",K.typ.miedzynarodowa);
    const mu=Math.max(...K.uczelnie.map(x=>x.proc||0));
    $("dk_ucz").innerHTML=K.uczelnie.map(x=>`<div class="hb"><span>${esc(U(x.u))}</span><div class="bar" style="width:${(x.proc||0)/mu*100}%"></div><span class="v">${pct(x.proc)}</span></div>`).join("");}}
-  const lep=()=>document.querySelectorAll(".grid").forEach(g=>{const c=[...(g.children||[])];c.forEach(x=>x.classList.remove("lep"));if(c.length!==2)return;
+  const lep=()=>document.querySelectorAll(".grid").forEach(g=>{const c=[...(g.children||[])];c.forEach(x=>x.classList.remove("lep"));if(c.length!==2||getComputedStyle(g).gridTemplateColumns.split(" ").length<2)return;
     const h=c.map(x=>x.getBoundingClientRect().height),k=h[0]<h[1]?0:1;if(Math.abs(h[0]-h[1])>200&&h[k]<innerHeight-100)c[k].classList.add("lep")});
   setTimeout(lep,400);addEventListener("resize",()=>{clearTimeout(window.__lt);window.__lt=setTimeout(lep,300)});
   {const T=D.technologia;if(T){const P=T.praktyka,W=T.wyksztalcenie_techniczne,A=T.ai;

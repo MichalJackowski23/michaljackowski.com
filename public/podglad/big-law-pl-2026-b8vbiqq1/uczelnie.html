@@ -146,7 +146,7 @@ fetch("dane_raportu.json").then(r=>r.json()).then(D=>{
 }).catch(e=>{$("tresc").innerHTML="<p>Nie udało się wczytać danych.</p>"});
 }
 
-const lep=()=>document.querySelectorAll(".grid").forEach(g=>{const c=[...(g.children||[])];c.forEach(x=>x.classList.remove("lep"));if(c.length!==2)return;const h=c.map(x=>x.getBoundingClientRect().height),k=h[0]<h[1]?0:1;if(Math.abs(h[0]-h[1])>200&&h[k]<innerHeight-100)c[k].classList.add("lep")});
+const lep=()=>document.querySelectorAll(".grid").forEach(g=>{const c=[...(g.children||[])];c.forEach(x=>x.classList.remove("lep"));if(c.length!==2||getComputedStyle(g).gridTemplateColumns.split(" ").length<2)return;const h=c.map(x=>x.getBoundingClientRect().height),k=h[0]<h[1]?0:1;if(Math.abs(h[0]-h[1])>200&&h[k]<innerHeight-100)c[k].classList.add("lep")});
 new MutationObserver(()=>{clearTimeout(window.__lt);window.__lt=setTimeout(lep,120)}).observe(document.body,{childList:true,subtree:true});addEventListener("resize",()=>{clearTimeout(window.__lt);window.__lt=setTimeout(lep,300)});
 
 const uloz=(wymus)=>document.querySelectorAll(".kol").forEach(k=>{if(k.dataset.ul&&!wymus)return;k.dataset.ul="1";
