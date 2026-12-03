@@ -115,8 +115,17 @@ th{white-space:normal;line-height:1.25;hyphens:manual;word-break:normal}td{overf
 .poza ul{margin:0;padding:0;list-style:none;columns:2;column-gap:24px;font-size:14px;line-height:1.35}
 .poza li{break-inside:avoid;padding:4px 0;border-bottom:1px solid var(--pale)}
 @media(max-width:760px){.poza{grid-template-columns:minmax(0,1fr)}.poza ul{columns:1}}.kom small{display:block;font-size:13px;color:var(--sub);font-weight:700;margin-bottom:4px}
-.mapa{position:relative;min-height:520px;background:var(--card);border:1px solid var(--line);border-radius:14px}.mapa svg{position:absolute;inset:0;width:100%;height:100%}
+.mapa{position:relative;min-height:520px;}@media(max-width:600px){#mapa{min-height:0;aspect-ratio:1/0.92}}.mapa{background:var(--card);border:1px solid var(--line);border-radius:14px}.mapa svg{position:absolute;inset:0;width:100%;height:100%}
 .strip .in{display:block}.credits{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.cr{padding:16px 20px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:6px}.cr:first-child{border-left:0;padding-left:0}.cr .lab{margin:0}.cr-main{display:flex;align-items:center;gap:10px;min-height:40px}.cr-name{font-size:20px;font-weight:800;letter-spacing:-.01em;line-height:1.15}.lg-al{height:28px;width:auto;max-width:100%}.lg-eq{height:34px;width:auto}:root[data-theme=dark] .lg-al{filter:brightness(0) invert(1)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lg-al{filter:brightness(0) invert(1)}}@media(max-width:860px){.credits{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cr:nth-child(3){border-left:0;padding-left:0}.cr:nth-child(n+3){border-top:1px solid var(--line)}}@media(max-width:480px){.credits{grid-template-columns:minmax(0,1fr)}.cr{border-left:0;padding-left:0;border-top:1px solid var(--line)}.cr:first-child{border-top:0}}
+@media(max-width:600px){.kpis>:last-child:nth-child(odd){grid-column:1/-1}}
+table.karty thead{display:none}
+table.karty,table.karty tbody,table.karty tr,table.karty td{display:block;width:100%}
+table.karty tr{border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:0 0 8px;background:var(--card)}
+table.karty td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}
+table.karty td::before{content:attr(data-label);text-align:left;color:var(--sub);font-weight:600}
+table.karty td:first-child{font-weight:700;text-align:left;justify-content:flex-start;border-bottom:1px solid var(--line);padding-bottom:5px;margin-bottom:3px}
+table.karty td:first-child::before{content:none}
+@media(max-width:700px){.top .in{flex-wrap:nowrap;gap:12px}.top b{white-space:nowrap;flex:0 0 auto}.top nav{flex:1 1 auto;min-width:0;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none;gap:14px}.top nav a{flex:0 0 auto}.top nav::-webkit-scrollbar{display:none}}
 </style>
 
 <div class="top band" style="padding-block:10px"><div class="in"><b>Big Law PL 2026</b><nav><a href="#spis">Spis treści</a><a href="#r02">Ranking</a><a href="regiony.html">Raporty regionalne</a><a href="uczelnie.html">Uczelnie</a><a href="#r14">Metodologia</a></nav></div></div>
@@ -612,7 +621,7 @@ fetch("dane_raportu.json").then(r=>r.json()).then(D=>{
    const MU=Object.fromEntries(D.miasta_uczelni.map(m=>[m.miasto,m])),box=$("mapa");let wyb=null;
    const nazwyU=u=>u.map(x=>U(x)).join(", ");
    $("maptab").innerHTML=[...D.miasta_uczelni].sort((a,b)=>b.n-a.n).map(m=>{const inne=D.przeplywy.filter(p=>p.skad===m.miasto&&p.dokad!==m.miasto&&p.dokad!=="Warszawa").sort((a,b)=>b.n-a.n).map(p=>`${esc(p.dokad)} ${Math.round(p.n/m.n*100)}%`).join(", ");return `<tr><td>${esc(m.miasto)}</td><td>${esc(nazwyU(m.uczelnie))}</td><td class="n">${fmt(m.n)}</td><td class="n">${m.miasto==="Warszawa"?pct(m.zostaje):(m.zostaje==null?"0% (brak dużych kancelarii)":pct(m.zostaje))}</td><td class="n">${m.miasto==="Warszawa"?"–":pct(m.warszawa)}</td><td>${inne||"–"}</td></tr>`}).join("");
-   const draw=()=>{const W=box.clientWidth,H=box.clientHeight,pad=24,kx=Math.cos(52*Math.PI/180);
+   const draw=()=>{const W=box.clientWidth,H=box.clientHeight,sm=W<560,pad=sm?14:24,kx=Math.cos(52*Math.PI/180);const LEWO=sm?{Katowice:1,Opole:1,"Zielona Góra":0}:{};
      const xs=PL.map(p=>(p[0]-14)*kx),ys=PL.map(p=>55-p[1]);const sx=(W-2*pad)/Math.max(...xs),sy=(H-2*pad)/Math.max(...ys),s=Math.min(sx,sy),ox=(W-Math.max(...xs)*s)/2,oy=(H-Math.max(...ys)*s)/2;
      const P=([lo,la])=>[ox+(lo-14)*kx*s,oy+(55-la)*s];
      const male=$("mapmale").checked;const fl=D.przeplywy.filter(p=>p.skad!==p.dokad&&C[p.skad]&&C[p.dokad]&&(male||p.n>=10)&&(!wyb||p.skad===wyb));
@@ -622,12 +631,12 @@ fetch("dane_raportu.json").then(r=>r.json()).then(D=>{
      for(const p of fl.sort((a,b)=>b.n-a.n)){const [x1,y1]=P(C[p.skad]),[x2,y2]=P(C[p.dokad]);const dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy)||1;const cx=(x1+x2)/2-dy*0.18,cy=(y1+y2)/2+dx*0.18;
        const w=1.5+12*Math.sqrt(p.n/mx);const r2=8+3;const ex=x2-dx/len*r2,ey=y2-dy/len*r2;
        o+=`<path d="M${x1},${y1} Q${cx},${cy} ${ex},${ey}" fill="none" stroke="var(--acc)" stroke-opacity="${wyb?0.85:0.5}" stroke-width="${w}" stroke-linecap="round" marker-end="url(#gr)"><title>${esc(p.skad)} → ${esc(p.dokad)}: ${p.n} osób</title></path>`;
-       if(wyb||p.n>=40)o+=`<text x="${cx}" y="${cy}" font-size="12" text-anchor="middle" fill="var(--ink)" style="paint-order:stroke;stroke:var(--card);stroke-width:4px">${p.n}</text>`}
+       if(wyb||p.n>=(sm?150:40))o+=`<text x="${cx}" y="${cy}" font-size="${sm?10.5:12}" text-anchor="middle" fill="var(--ink)" style="paint-order:stroke;stroke:var(--card);stroke-width:4px">${p.n}</text>`}
      const nmax=Math.max(...D.miasta_uczelni.map(m=>m.n));
-     for(const [m,ll] of Object.entries(C)){const [x,y]=P(ll),u=MU[m];const r=u?6+20*Math.sqrt(u.n/nmax):4;const dim=wyb&&wyb!==m&&!fl.some(p=>p.dokad===m);
+     for(const [m,ll] of Object.entries(C)){const [x,y]=P(ll),u=MU[m];const r=u?(sm?5:6)+(sm?15:20)*Math.sqrt(u.n/nmax):4;const dim=wyb&&wyb!==m&&!fl.some(p=>p.dokad===m);
        o+=`<g data-m="${esc(m)}" style="cursor:${u?"pointer":"default"};opacity:${dim?0.35:1}"><circle cx="${x}" cy="${y}" r="${r}" fill="${u?"var(--brand)":"var(--soft)"}" stroke="var(--card)" stroke-width="2"/>`;
-       if(u&&r>=13)o+=`<text x="${x}" y="${y+4}" font-size="11" text-anchor="middle" fill="#fff" font-weight="700">${u.zostaje==null?"0%":Math.round(u.zostaje)+"%"}</text>`;
-       o+=`<text x="${x}" y="${y-r-5}" font-size="12.5" text-anchor="middle" font-weight="700" fill="var(--ink)" style="paint-order:stroke;stroke:var(--card);stroke-width:4px">${esc(m)}</text></g>`}
+       if(u&&r>=13)o+=`<text x="${x}" y="${y+4}" font-size="${sm?9.5:11}" text-anchor="middle" fill="#fff" font-weight="700">${u.zostaje==null?"0%":Math.round(u.zostaje)+"%"}</text>`;
+       o+=LEWO[m]?`<text x="${x-r-3}" y="${y+4}" font-size="${sm?10.5:12.5}" text-anchor="end" font-weight="700" fill="var(--ink)" style="paint-order:stroke;stroke:var(--card);stroke-width:4px">${esc(m)}</text></g>`:`<text x="${x}" y="${y-r-4}" font-size="${sm?10.5:12.5}" text-anchor="middle" font-weight="700" fill="var(--ink)" style="paint-order:stroke;stroke:var(--card);stroke-width:4px">${esc(m)}</text></g>`}
      box.innerHTML=o+"</svg>";
      box.querySelectorAll("g[data-m]").forEach(g=>g.onclick=()=>{const m=g.dataset.m;if(!MU[m])return;wyb=wyb===m?null:m;$("mapsel").textContent=wyb?`Pokazujemy przepływy absolwentów uczelni z miasta ${wyb}. Kliknij ponownie, aby wrócić do całości.`:"Kliknij miasto, aby zobaczyć tylko jego przepływy.";draw()})};
    $("mapmale").onchange=draw;const ro=new ResizeObserver(draw);ro.observe(box);}
@@ -640,7 +649,8 @@ fetch("dane_raportu.json").then(r=>r.json()).then(D=>{
    $("sankh").innerHTML=`<tr><th>Szczebel</th><th class="n">Osób</th>${RU.map(u=>`<th class="n">${esc(U(u))}</th>`).join("")}</tr>`;
    $("sankb").innerHTML=LG.map(g=>`<tr><td>${g}</td><td class="n">${fmt(sumL[g])}</td>${RU.map(u=>{const c=(S.find(x=>x.g===g&&x.u===u)||{}).n;return `<td class="n">${c?Math.round(c/sumL[g]*100)+"%":"–"}</td>`}).join("")}</tr>`).join("");
    const box=$("sankey");let sel=null;
-   const draw=()=>{const W=box.clientWidth,H=box.clientHeight,m={t:16,b:16},nw=14,lx=Math.min(190,W*.3),rx=W-Math.min(150,W*.27)-nw,gap=8;
+   const dziel=(t,on)=>{if(!on||t.length<11||!t.includes(" "))return[t];let k=t.indexOf(" ",Math.floor(t.length/2)-3);if(k<0)k=t.lastIndexOf(" ");return[t.slice(0,k),t.slice(k+1)]};
+   const draw=()=>{const W=box.clientWidth,H=box.clientHeight,sm=W<560,fs=sm?11.5:13,m={t:16,b:16},nw=sm?10:14,lx=sm?Math.round(W*.33):Math.min(190,W*.3),rx=W-(sm?Math.round(W*.3):Math.min(150,W*.27))-nw,gap=8;
      const sc=(H-m.t-m.b-gap*(RU.length-1))/tot;let y=m.t,LY={},RY={};
      const gapL=(H-m.t-m.b-tot*sc)/(LG.length-1);for(const g of LG){LY[g]={y,h:sumL[g]*sc,off:0};y+=sumL[g]*sc+gapL}
      y=m.t;for(const u of RU){RY[u]={y,h:sumR[u]*sc,off:0};y+=sumR[u]*sc+gap}
@@ -648,12 +658,18 @@ fetch("dane_raportu.json").then(r=>r.json()).then(D=>{
      for(const g of LG)for(const u of RU){const x=S.find(q=>q.g===g&&q.u===u);if(!x)continue;const h=x.n*sc,y1=LY[g].y+LY[g].off,y2=RY[u].y+RY[u].off;LY[g].off+=h;RY[u].off+=h;
        const on=!sel||sel===g||sel===u;const c=KOL[u]||"var(--soft)";const x1=lx+nw,x2=rx,mx=(x1+x2)/2;
        o+=`<path d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2} L${x2},${y2+h} C${mx},${y2+h} ${mx},${y1+h} ${x1},${y1+h} Z" fill="${c}" fill-opacity="${on?0.55:0.08}"><title>${g} → ${U(u)}: ${x.n} osób (${Math.round(x.n/sumL[g]*100)}% szczebla)</title></path>`}
-     for(const g of LG){const n=LY[g];o+=`<g data-k="${g}" style="cursor:pointer"><rect x="${lx}" y="${n.y}" width="${nw}" height="${Math.max(2,n.h)}" fill="var(--ink)"/><text x="${lx-8}" y="${n.y+n.h/2}" text-anchor="end" font-size="13" font-weight="700" fill="var(--ink)">${g==="Bez podanego stanowiska"?'<tspan x="'+(lx-8)+'" dy="-8">Bez podanego</tspan><tspan x="'+(lx-8)+'" dy="15">stanowiska</tspan>':g}</text><text x="${lx-8}" y="${n.y+n.h/2+(g==="Bez podanego stanowiska"?24:15)}" text-anchor="end" font-size="12" fill="var(--sub)">${fmt(sumL[g])} osób</text></g>`}
-     for(const u of RU){const n=RY[u];o+=`<g data-k="${u}" style="cursor:pointer"><rect x="${rx}" y="${n.y}" width="${nw}" height="${Math.max(2,n.h)}" fill="${KOL[u]||"var(--soft)"}"/><text x="${rx+nw+8}" y="${n.y+n.h/2+4}" font-size="13" font-weight="700" fill="var(--ink)">${esc(U(u))} <tspan font-weight="400" fill="var(--sub)">${fmt(sumR[u])}</tspan></text></g>`}
+     for(const g of LG){const n=LY[g],ls=dziel(g,sm||g==="Bez podanego stanowiska"),cy=n.y+n.h/2;o+=`<g data-k="${g}" style="cursor:pointer"><rect x="${lx}" y="${n.y}" width="${nw}" height="${Math.max(2,n.h)}" fill="var(--ink)"/><text x="${lx-6}" y="${cy}" text-anchor="end" font-size="${fs}" font-weight="700" fill="var(--ink)">${ls.map((l,i)=>`<tspan x="${lx-6}" dy="${i?fs+2:-(ls.length-1)*(fs+2)/2}">${l}</tspan>`).join("")}</text><text x="${lx-6}" y="${cy+(ls.length-1)*(fs+2)/2+fs+3}" text-anchor="end" font-size="${fs-1}" fill="var(--sub)">${fmt(sumL[g])} osób</text></g>`}
+     for(const u of RU){const n=RY[u],cy=n.y+n.h/2;o+=`<g data-k="${u}" style="cursor:pointer"><rect x="${rx}" y="${n.y}" width="${nw}" height="${Math.max(2,n.h)}" fill="${KOL[u]||"var(--soft)"}"/>`+(sm&&n.h>=30?`<text x="${rx+nw+6}" y="${cy-1}" font-size="${fs}" font-weight="700" fill="var(--ink)">${dziel(U(u),true).map((l,i)=>`<tspan x="${rx+nw+6}" dy="${i?fs+1:0}">${esc(l)}</tspan>`).join("")}<tspan x="${rx+nw+6}" dy="${fs+1}" font-weight="400" fill="var(--sub)">${fmt(sumR[u])}</tspan></text></g>`:`<text x="${rx+nw+(sm?6:8)}" y="${cy+4}" font-size="${fs}" font-weight="700" fill="var(--ink)">${esc(U(u))} <tspan font-weight="400" fill="var(--sub)">${fmt(sumR[u])}</tspan></text></g>`)}
      box.innerHTML=o+"</svg>";box.querySelectorAll("g[data-k]").forEach(gg=>gg.onclick=()=>{sel=sel===gg.dataset.k?null:gg.dataset.k;draw()})};
    const ro=new ResizeObserver(draw);ro.observe(box);}
   przywroc();
 }).catch(()=>{$("kpis").innerHTML='<div class="kpi"><span>Nie udało się wczytać danych raportu.</span></div>'});
 fetch("kancelarie.json",{method:"HEAD"}).then(r=>{if(!r.ok)throw 0;$("poufne").hidden=false;document.querySelector(".top nav").insertAdjacentHTML("beforeend",'<a href="kancelarie.html" style="color:#f5b067">Kancelarie (test)</a>')}).catch(()=>fetch("kancelarie_pub.json",{method:"HEAD"}).then(r=>{if(!r.ok)throw 0;document.querySelector(".top nav").insertAdjacentHTML("beforeend",'<a href="kancelarie.html">Kancelarie</a>')}).catch(()=>{}));
 }
+
+const karty=()=>document.querySelectorAll(".scroll table").forEach(t=>{const th=[...t.querySelectorAll("thead th")].map(x=>x.textContent.trim());if(!th.length)return;
+  t.querySelectorAll("tbody tr").forEach(r=>[...r.children].forEach((c,i)=>{if(th[i]!=null)c.dataset.label=th[i]}));
+  t.classList.remove("karty");const s=t.closest(".scroll");if(s&&s.scrollWidth>s.clientWidth+2)t.classList.add("karty")});
+new MutationObserver(()=>{clearTimeout(window.__kt);window.__kt=setTimeout(karty,150)}).observe(document.body,{childList:true,subtree:true});
+addEventListener("resize",()=>{clearTimeout(window.__kt);window.__kt=setTimeout(karty,250)});setTimeout(karty,600);
 </script>

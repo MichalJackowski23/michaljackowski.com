@@ -43,6 +43,15 @@ td.n{white-space:nowrap}
 @media(max-width:600px){.hb{grid-template-columns:7em minmax(0,1fr) 3.6em}table{font-size:13px}th,td{padding:6px 4px}}
 .grid>.lep{position:sticky;top:16px}@media(max-width:860px){.grid>.lep{position:static}}
 .kol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(18px,3vw,40px);align-items:start}@media(max-width:860px){.kol{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.kpis>:last-child:nth-child(odd){grid-column:1/-1}}
+table.karty thead{display:none}
+table.karty,table.karty tbody,table.karty tr,table.karty td{display:block;width:100%}
+table.karty tr{border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:0 0 8px;background:var(--card)}
+table.karty td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}
+table.karty td::before{content:attr(data-label);text-align:left;color:var(--sub);font-weight:600}
+table.karty td:first-child{font-weight:700;text-align:left;justify-content:flex-start;border-bottom:1px solid var(--line);padding-bottom:5px;margin-bottom:3px}
+table.karty td:first-child::before{content:none}
+@media(max-width:700px){.top .in{flex-wrap:nowrap;gap:12px}.top b{white-space:nowrap;flex:0 0 auto}.top nav{flex:1 1 auto;min-width:0;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none;gap:14px}.top nav a{flex:0 0 auto}.top nav::-webkit-scrollbar{display:none}}
 </style></head>
 <body>
 <header class="hero band"><div class="in">
@@ -147,5 +156,11 @@ const uloz=(wymus)=>document.querySelectorAll(".kol").forEach(k=>{if(k.dataset.u
   bx.forEach(b=>{const t=c[0].offsetHeight<=c[1].offsetHeight?c[0]:c[1];t.appendChild(b)})});
 new MutationObserver(()=>{if(document.querySelector(".kol:not([data-ul])"))uloz()}).observe(document.body,{childList:true,subtree:true});
 addEventListener("resize",()=>{clearTimeout(window.__ut);window.__ut=setTimeout(()=>uloz(true),300)});
+
+const karty=()=>document.querySelectorAll(".scroll table").forEach(t=>{const th=[...t.querySelectorAll("thead th")].map(x=>x.textContent.trim());if(!th.length)return;
+  t.querySelectorAll("tbody tr").forEach(r=>[...r.children].forEach((c,i)=>{if(th[i]!=null)c.dataset.label=th[i]}));
+  t.classList.remove("karty");const s=t.closest(".scroll");if(s&&s.scrollWidth>s.clientWidth+2)t.classList.add("karty")});
+new MutationObserver(()=>{clearTimeout(window.__kt);window.__kt=setTimeout(karty,150)}).observe(document.body,{childList:true,subtree:true});
+addEventListener("resize",()=>{clearTimeout(window.__kt);window.__kt=setTimeout(karty,250)});setTimeout(karty,600);
 </script>
 </body></html>
