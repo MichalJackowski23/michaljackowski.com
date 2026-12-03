@@ -56,11 +56,11 @@ table.karty td:first-child::before{content:none}
     <section class="box"><h2>Absolwenci których uczelni pracują w regionie</h2><div id="sklad"></div>
       <div class="how"><b>Jak czytać.</b> Odsetek prawników kancelarii z siedzibą w regionie (spośród osób z ustaloną uczelnią), którzy ukończyli daną uczelnię. Pokazujemy uczelnie z co najmniej 5 absolwentami.</div></section>
     <section class="box"><h2>Partnerzy i młodsi prawnicy</h2>
-      <div class="legend"><span><i style="background:var(--brand)"></i>UW</span><span><i style="background:var(--acc)"></i>UJ</span><span><i style="background:#6bd48d"></i>UAM</span><span><i style="background:var(--pale)"></i>pozostałe polskie</span><span><i style="background:var(--warn)"></i>zagraniczne</span></div>
+      <div class="legend" id="leg_szc"><span><i style="background:var(--brand)"></i>UW</span><span><i style="background:var(--acc)"></i>UJ</span><span><i style="background:#6bd48d"></i>UAM</span><span><i style="background:var(--pale)"></i>pozostałe polskie</span><span><i style="background:var(--warn)"></i>zagraniczne</span></div>
       <div id="szczeble"></div>
       <div class="how"><b>Jak czytać.</b> Każdy pasek to 100% prawników danego szczebla w kancelariach z regionu. Porównanie pokazuje, czy młodsze pokolenie pochodzi z tych samych uczelni co partnerzy. Młodsi to associate, junior i aplikanci.</div></section>
     <section class="box"><h2>Dokąd trafiają absolwenci lokalnej uczelni</h2><div id="odplyw"></div>
-      <div class="how"><b>Jak czytać.</b> Odsetek absolwentów lokalnego wydziału pracujących w dużych kancelariach według regionu siedziby kancelarii. Wysoki udział Warszawy oznacza odpływ do stolicy.</div></section>
+      <div class="how"><b>Jak czytać.</b> Odsetek absolwentów lokalnego wydziału pracujących w dużych kancelariach według regionu siedziby kancelarii. Wysoki udział Warszawy oznacza, że absolwenci pracują głównie w kancelariach z siedzibą w Warszawie (część z nich w regionalnych biurach tych kancelarii).</div></section>
     <section class="box"><h2>Najczęstsze praktyki w regionie</h2><div id="prak"></div>
       <p class="note" id="dod" style="margin-top:12px"></p></section>
   </div>
@@ -82,8 +82,11 @@ fetch("dane_raportu.json").then(r=>r.json()).then(D=>{
     $("kpis").innerHTML=[[fmt(R.n),"prawników z ustaloną uczelnią"],[R.firm,"kancelarii"],[pct(R.lokalna_udzial),`absolwentów ${R.lokalna}`],[pct(R.llm),"z LL.M."],[pct(R.doktorat),"z doktoratem"]].map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join("");
     const mx=Math.max(...R.sklad.map(s=>s.udzial||0));
     $("sklad").innerHTML=R.sklad.map(s=>`<div class="hb"><span>${esc(s.u==="zagraniczna"?"uczelnie zagraniczne":s.u.replace("Łazarski","Uczelnia Łazarskiego"))}</span><div class="bar" style="width:${(s.udzial||0)/mx*100}%"></div><span class="v">${pct(s.udzial)}</span></div>`).join("");
-    const stk=(l,s)=>`<div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;font-size:14px"><b>${l}</b><span class="note">${fmt(s.n)} osób</span></div><div class="stack">${["UW","UJ","UAM","inne_pl","zagr"].map((k,i)=>`<i style="width:${s[k]||0}%;background:${C[i]}"></i>`).join("")}</div><div class="note">UW ${pct(s.UW)} · UJ ${pct(s.UJ)} · UAM ${pct(s.UAM)} · pozostałe polskie ${pct(s.inne_pl)}</div></div>`;
+    const stk=(l,s)=>{const L=R.lokalna,wl=L&&!["UW","UJ","UAM"].includes(L);const inne=wl&&s.inne_pl!=null&&s.lok!=null?Math.max(0,s.inne_pl-s.lok):s.inne_pl;
+      const czesci=wl?[["UW",s.UW,C[0]],[L,s.lok,C[1]],["pozostałe polskie",inne,C[3]],["zagraniczne",s.zagr,C[4]]]:[["UW",s.UW,C[0]],["UJ",s.UJ,C[1]],["UAM",s.UAM,C[2]],["pozostałe polskie",s.inne_pl,C[3]],["zagraniczne",s.zagr,C[4]]];
+      return `<div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;font-size:14px"><b>${l}</b><span class="note">${fmt(s.n)} osób</span></div><div class="stack">${czesci.map(([k,v,c])=>`<i style="width:${v||0}%;background:${c}"></i>`).join("")}</div><div class="note">${czesci.map(([k,v])=>`${esc(k)} ${pct(v)}`).join(" · ")}</div></div>`};
     $("szczeble").innerHTML=stk("Partnerzy",R.partnerzy)+stk("Młodsi prawnicy",R.mlodsi);
+    {const L=R.lokalna,wl=L&&!["UW","UJ","UAM"].includes(L);$("leg_szc").innerHTML=(wl?[["UW",C[0]],[L,C[1]],["pozostałe polskie",C[3]],["zagraniczne",C[4]]]:[["UW",C[0]],["UJ",C[1]],["UAM",C[2]],["pozostałe polskie",C[3]],["zagraniczne",C[4]]]).map(([k,c])=>`<span><i style="background:${c}"></i>${esc(k)}</span>`).join("");}
     $("odplyw").innerHTML=(R.odplyw||[]).map(o=>`<div class="hb"><span>${esc(o.region==="inne"?"inne miasta":o.region)}</span><div class="bar b2" style="width:${o.udzial||0}%"></div><span class="v">${pct(o.udzial)}</span></div>`).join("")+`<p class="note" style="margin-top:8px">Absolwenci: ${esc(R.lokalna)}.</p>`;
     const pm=Math.max(...R.praktyki.map(p=>p.n));
     $("prak").innerHTML=R.praktyki.map(p=>`<div class="hb"><span>${esc(p.pr)}</span><div class="bar" style="width:${p.n/pm*100}%"></div><span class="v">${fmt(p.n)}</span></div>`).join("");
