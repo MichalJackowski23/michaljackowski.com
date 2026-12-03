@@ -49,7 +49,7 @@ table.karty thead{display:none}
 table.karty,table.karty tbody,table.karty tr,table.karty td{display:block;width:100%}
 table.karty tr{border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:0 0 8px;background:var(--card)}
 table.karty td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}
-table.karty td::before{content:attr(data-label);text-align:left;color:var(--sub);font-weight:600}
+table.karty td{white-space:normal!important;flex-wrap:wrap;overflow-wrap:anywhere}table.karty td::before{content:attr(data-label);text-align:left;color:var(--sub);font-weight:600}
 table.karty td:first-child{font-weight:700;text-align:left;justify-content:flex-start;border-bottom:1px solid var(--line);padding-bottom:5px;margin-bottom:3px}
 table.karty td:first-child::before{content:none}
 @media(max-width:700px){.top .in{flex-wrap:nowrap;gap:12px}.top b{white-space:nowrap;flex:0 0 auto}.top nav{flex:1 1 auto;min-width:0;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none;gap:14px}.top nav a{flex:0 0 auto}.top nav::-webkit-scrollbar{display:none}}
