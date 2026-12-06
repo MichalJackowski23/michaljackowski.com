@@ -31,6 +31,7 @@ const speakingAgencies = [
 ];
 
 const mediaAppearances = [
+  { title: 'AI Act: Banned Deepfakes and Safeguards in AI Models', outlet: 'TVN · Fakty, 6 December 2026', url: 'https://player.pl/programy-online,2/fakty-odcinki,37703/odcinek-10566,S45E10566,15188734', type: 'tv', video: '/video/fakty-tvn-2026-12-06.mp4', poster: '/images/media/fakty-tvn-2026-12-06.jpg', linkLabel: 'Full episode on player.pl ↗', description: 'The ban covers creating intimate deepfakes and building apps that generate them. Providers of models such as ChatGPT, Claude and Gemini must put safeguards in place.' },
   { title: 'AI Can Be Challenged: Implementing the AI Act', outlet: 'TVN24 BiS · Dzień na świecie', url: 'https://tvn24.pl/biznes/tech/szczyt-ai-w-warszawie-w-2027-roku-andrzej-domanski-i-donald-tusk-zapowiadaja-spotkanie-st9349577', type: 'tv', description: 'On the Polish AI Act implementing law: how to challenge an AI system and how binding individual opinions from KRiBSI will work.' },
   { title: 'Growing Autonomy of AI and Real Human Oversight', outlet: 'TVN', url: 'https://www.youtube.com/watch?v=hPygZhrrBNs', type: 'tv', description: 'With prof. Dariusz Jemielniak, on AI models that get around the limits of their test environment.' },
   { title: 'Not Controlling AI? You Could Lose Your Job', outlet: 'Dziennik Gazeta Prawna · Rynek Prawniczy', url: 'https://edgp.gazetaprawna.pl/wideo/rynek-prawniczy/artykuly/11262496,nie-kontrolujesz-ai-mozesz-stracic-stanowisko.html', type: 'podcast', description: 'Who answers for a failed AI deployment: legal, IT, compliance or the management board.' },
@@ -272,7 +273,24 @@ const popularArticles = [
         </p>
 
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
-          {mediaAppearances.map((item) => (
+          {mediaAppearances.map((item) => item.video ? (
+            <div id="fakty" class="bg-white rounded-lg border border-gray-200 overflow-hidden">
+              <video
+                src={item.video}
+                poster={item.poster}
+                controls
+                preload="none"
+                playsinline
+                class="w-full aspect-video bg-black"
+              ></video>
+              <div class="p-4">
+                <p class="text-caption text-blue mb-1">{item.outlet}</p>
+                <p class="text-body text-navy font-medium mb-2">{item.title}</p>
+                <p class="text-small text-slate mb-3">{item.description}</p>
+                <a href={item.url} target="_blank" rel="noopener noreferrer" class="text-small text-blue font-medium hover:underline">{item.linkLabel}</a>
+              </div>
+            </div>
+          ) : (
             <a
               href={item.url || undefined}
               target="_blank"
