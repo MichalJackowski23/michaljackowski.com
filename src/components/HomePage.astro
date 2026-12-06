@@ -54,7 +54,7 @@ const content = {
       { id: 'sXZHWLL4-9A', title: 'Inside Harvey, with Gabe Pereyra' }
     ],
     media: [
-      { img: '/images/media/fakty-tvn-2026-12-06.jpg', href: '/en/media/#fakty', title: 'TVN Fakty: AI Act bans intimate deepfakes' },
+      { img: '/images/media/fakty-tvn-2026-12-06.jpg', href: 'https://player.pl/programy-online,2/fakty-odcinki,37703/odcinek-10566,S45E10566,15188734', video: '/video/fakty-tvn-2026-12-06.mp4', linkLabel: 'Full episode on player.pl ↗', title: 'TVN Fakty: AI Act bans intimate deepfakes' },
       { img: '/images/media/tvn24-ai-act.jpg', href: 'https://tvn24.pl/biznes/tech/szczyt-ai-w-warszawie-w-2027-roku-andrzej-domanski-i-donald-tusk-zapowiadaja-spotkanie-st9349577', title: 'TVN24 BiS: AI can be challenged' },
       { img: thumb('hPygZhrrBNs'), href: yt('hPygZhrrBNs'), title: 'TVN: AI autonomy, with prof. Dariusz Jemielniak' }
     ],
@@ -97,7 +97,7 @@ const content = {
       { id: 'sXZHWLL4-9A', title: 'Inside Harvey, z Gabe Pereyrą' }
     ],
     media: [
-      { img: '/images/media/fakty-tvn-2026-12-06.jpg', href: '/pl/media/#fakty', title: 'Fakty TVN: AI Act zakazuje intymnych deepfake’ów' },
+      { img: '/images/media/fakty-tvn-2026-12-06.jpg', href: 'https://player.pl/programy-online,2/fakty-odcinki,37703/odcinek-10566,S45E10566,15188734', video: '/video/fakty-tvn-2026-12-06.mp4', linkLabel: 'Cały odcinek na player.pl ↗', title: 'Fakty TVN: AI Act zakazuje intymnych deepfake’ów' },
       { img: '/images/media/tvn24-ai-act.jpg', href: 'https://tvn24.pl/biznes/tech/szczyt-ai-w-warszawie-w-2027-roku-andrzej-domanski-i-donald-tusk-zapowiadaja-spotkanie-st9349577', title: 'TVN24 BiS: AI można zaskarżyć' },
       { img: thumb('hPygZhrrBNs'), href: yt('hPygZhrrBNs'), title: 'TVN: autonomia AI, z prof. Dariuszem Jemielniakiem' }
     ],
@@ -182,14 +182,20 @@ const t = content[lang];
         ))}
       </div>
     </div>
-    <div class="wrap split second">
+    <div id="w-mediach" class="wrap split second">
       <div>
         <h2>{t.mediaA} <span class="gold">{t.mediaB}</span></h2>
         <p class="muted">{t.mediaText}</p>
         <a class="go" href={t.mediaHref}>{t.mediaMore} →</a>
       </div>
       <div class="eps">
-        {t.media.map((e) => (
+        {t.media.map((e) => e.video ? (
+          <div class="ep">
+            <video src={e.video} poster={e.img} controls preload="none" playsinline></video>
+            <h3>{e.title}</h3>
+            <a class="go src" href={e.href} target="_blank" rel="noopener noreferrer">{e.linkLabel}</a>
+          </div>
+        ) : (
           <a class="ep" href={e.href} target="_blank" rel="noopener noreferrer">
             <img src={e.img} alt="" loading="lazy" />
             <h3>{e.title}</h3>
@@ -266,6 +272,8 @@ const t = content[lang];
   .eps { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
   .ep img { width:100%; aspect-ratio:16/9; object-fit:cover; display:block; filter:saturate(.85); transition:filter .2s; }
   .ep:hover img { filter:none; }
+  .ep video { width:100%; aspect-ratio:16/9; display:block; background:#000; }
+  .ep .src { margin-top:6px; font-size:13px; }
   .ep h3 { font-size:15px; font-weight:500; margin-top:12px; line-height:1.35; }
 
   .roles { display:grid; grid-template-columns:repeat(5,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
